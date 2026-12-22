@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sąsiedzka — Interaktywny Dom 3D &amp; Rzut 2D</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23232528'/%3E%3Cpath d='M12 31L32 14l20 17v19H12V31z' fill='none' stroke='%23e8d8c3' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='26' y='35' width='12' height='15' rx='2' fill='%239b4348'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Minimalist Top Bar -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-badge">SĄSIEDZKA</span>
+        <span class="brand-sub">Projekt wnętrz · pe es studio · 3D / 2D</span>
+      </div>
+
+      <nav class="segmented" id="view-mode-tabs" aria-label="Tryb widoku">
+        <button data-view="3d" class="active">Widok 3D</button>
+        <button data-view="split">3D + 2D</button>
+        <button data-view="2d">Rzut 2D + Miarka</button>
+      </nav>
+
+      <div class="toolbar-right">
+        <div class="segmented segmented-sm" id="floor-tabs" aria-label="Kondygnacja">
+          <button data-floor="all" class="active">Cały dom</button>
+          <button data-floor="parter">Parter</button>
+          <button data-floor="pietro">Piętro</button>
+        </div>
+
+        <button id="btn-fps" class="pill-btn" title="Tryb pierwszoosobowy (WASD + mysz, wejście po schodach)">
+          <span class="icon">🚶</span> Spacer FPS
+        </button>
+        <button id="btn-cutaway" class="pill-btn active" title="Automatyczne wycinanie ścian zasłaniających kamerę">
+          <span class="icon">🧱</span> Auto-przekrój
+        </button>
+        <button id="btn-ceilings" class="pill-btn" title="Pokaż / ukryj sufity i dach">
+          <span class="icon">🏠</span> Sufity
+        </button>
+        <button id="btn-lights-drawer" class="pill-btn" title="Tablica obwodów oświetlenia (wg rys. 11 i 12)">
+          <span class="icon">💡</span> Światła
+        </button>
+        <a class="pill-btn" href="./dokumentacja/" target="_blank" rel="noopener" title="Dokumentacja wykonawcza Faza 4 i 5 + zestawienia CSV (dla wykonawców i elektryka)">
+          <span class="icon">📄</span> Docs
+        </a>
+        <a class="pill-btn" href="https://docs.google.com/document/d/1YKyheeH_D5tpSFFrb7Bk0NkBxSjqMpxl95j6c_cCFro/edit" target="_blank" rel="noopener" title="Centrum Zarządzania Budową — wspólny Google Doc (odlesianie, DUŚ, PnB, media, budżet; dostęp wg uprawnień Drive)">
+          <span class="icon">📋</span> Budowa
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="workspace" data-view="3d">
+      <!-- 3D Viewport -->
+      <section id="viewport-3d">
+        <canvas id="canvas-3d"></canvas>
+
+        <!-- Room Camera Quick-Jump Strip -->
+        <div id="camera-strip" aria-label="Widoki kamer"></div>
+
+        <!-- Time of Day / Ambience Compact Pill (bottom-left) -->
+        <div id="ambience-bar">
+          <span class="amb-label">Pora dnia</span>
+          <div class="segmented segmented-xs" id="time-tabs">
+            <button data-time="day" class="active">Dzień</button>
+            <button data-time="dusk">Zmierzch</button>
+            <button data-time="night">Noc</button>
+          </div>
+          <button id="btn-open-all" class="mini-btn" title="Otwórz lub zamknij wszystkie ruchome elementy">Otwórz szafki</button>
+          <button id="btn-sockets-3d" class="mini-btn active" title="Pokaż lub ukryj gniazda elektryczne 3D (wg rys. 13 i 14)">🔌 Gniazda</button>
+          <button id="btn-plot-3d" class="mini-btn active" title="Pokaż lub ukryj działkę 2001 m² i drzewostan (?plot=0 wyłącza)">🌲 Działka</button>
+          <button id="btn-low-quality" class="mini-btn" title="Tryb lekki: płaskie kolory bez tekstur i cieni do szybkiego poruszania na słabszym sprzęcie (?lq=1)">⚡ Lekki</button>
+          <button id="btn-ikea-closets" class="mini-btn" title="Przełącz zabudowy Spiżarni i Garderób: stolarz pe es studio ↔ modułowe IKEA PAX/METOD (?ikea=1)">IKEA zabudowy</button>
+          <button id="btn-labels" class="mini-btn" title="Pokaż nazwy pomieszczeń i włączniki">Etykiety</button>
+        </div>
+
+        <!-- Hover / Interaction Tooltip -->
+        <div id="hover-toast" class="hidden"></div>
+
+        <!-- FPS Reticle & Controls Overlay -->
+        <div id="fps-hud" class="hidden">
+          <div id="fps-crosshair"></div>
+          <div id="fps-bar">
+            <span><strong>WASD</strong> ruch · <strong>Ctrl/C</strong> kucanie · <strong>Spacja</strong> skok · <strong>Mysz</strong> rozglądanie · <strong>Klik / E</strong> interakcja · <strong>ESC</strong> wyjdź</span>
+            <div class="segmented segmented-xs" id="eye-height-tabs">
+              <button data-eye="1.66" class="active">178 cm</button>
+              <button data-eye="1.86">198 cm</button>
+              <button data-eye="1.15">Dziecko</button>
+            </div>
+            <button id="btn-fps-floor-toggle" class="mini-btn">Przenieś na Piętro</button>
+          </div>
+        </div>
+
+        <!-- Bottom Controls Hint (Orbit mode) -->
+        <div id="orbit-hint">
+          LPM: obrót · PPM / Shift+LPM: przesuwanie · Rolka: zoom · Klik w drzwi/szafkę/włącznik: interakcja
+        </div>
+
+        <!-- Collapsible Lighting & Switchboard Drawer (Floating Right) -->
+        <aside id="lights-drawer" class="hidden" aria-label="Oświetlenie i obwody">
+          <div class="drawer-head">
+            <div>
+              <h2>Obwody oświetlenia</h2>
+              <p>Dokładne mapowanie wg rys. 11 (Parter) i 12 (Piętro)</p>
+            </div>
+            <button id="btn-close-drawer" class="icon-close" aria-label="Zamknij">×</button>
+          </div>
+          <div class="drawer-actions">
+            <button id="btn-all-lights-on" class="mini-btn">Wszystkie WŁ.</button>
+            <button id="btn-all-lights-off" class="mini-btn">Wszystkie WYŁ.</button>
+            <button id="btn-evening-scene" class="mini-btn accent">Scena wieczorna</button>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-show-wiring" />
+              <span>Pokaż obwody w 2D</span>
+            </label>
+          </div>
+          <div id="lights-list"></div>
+        </aside>
+      </section>
+
+      <!-- 2D Interactive Blueprint Viewport -->
+      <section id="viewport-2d">
+        <div id="plan-toolbar">
+          <div class="segmented segmented-xs" id="plan-floor-tabs">
+            <button data-plan-floor="parter" class="active">Parter (0.00)</button>
+            <button data-plan-floor="pietro">Piętro (+3.15)</button>
+          </div>
+          <button id="btn-ruler" class="mini-btn">📏 Miarka</button>
+          <button id="btn-clear-ruler" class="mini-btn hidden">Wyczyść</button>
+          <label class="toggle-chip"><input type="checkbox" id="chk-2d-dims" checked /><span>Wymiary</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="chk-2d-swings" checked /><span>Otwieranie</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="chk-2d-circuits" checked /><span>Oświetlenie (1A–20A)</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="chk-2d-sockets" checked /><span>Gniazda (rys. 13–14)</span></label>
+          <button id="btn-export-svg" class="mini-btn">Eksport SVG</button>
+          <span id="ruler-readout"></span>
+        </div>
+        <div id="plan-canvas-wrap">
+          <svg id="svg-plan" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <div class="loader-title">Budowanie domu Sąsiedzka 3D…</div>
+        <div class="loader-sub">Generowanie tekstur PBR, stolarki i obwodów elektrycznych</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+public/dokumentacja/
+
+# Private project docs, cost estimates & BOM spreadsheets (stored on Google Drive with ACL — never commit to git!)
+docs/
+*.csv
+*.CSV
+*.xlsx
+*.XLSX
+
+# Architect artifacts, CAD files & private media (never back up)
+*.pdf
+*.PDF
+*.dwg
+*.dxf
+*.ifc
+*.skp
+*.psd
+*.ai
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mp4
+*.mov
+
+# Environment & editor files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+{
+  "name": "sasiedzka-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host --port 4173",
+    "build": "node scripts/buildDocsSite.mjs && vite build && node scripts/precompress.mjs",
+    "build:docs": "node scripts/buildDocsSite.mjs",
+    "bake:textures": "node scripts/bakeTextures.mjs",
+    "preview": "vite preview --host --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
