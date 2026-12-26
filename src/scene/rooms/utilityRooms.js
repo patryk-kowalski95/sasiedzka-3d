@@ -143,186 +143,223 @@ export function buildUtilityRooms({ mats, interactives }) {
     K.add(boxBounds(0.0, bbT, 0, bbH, 6.00, 6.85, mats.whiteMdf, false, true));
     K.add(boxBounds(0.0, bbT, 0, bbH, 7.75, 8.15, mats.whiteMdf, false, true));
 
+    // Helper: create a sub-group in Kotłownia and register hover info tooltip (Orbit + FPS walkthrough)
+    const addInfoGroup = (id, label, buildFn) => {
+      const grp = new THREE.Group();
+      grp.name = id;
+      buildFn(grp);
+      K.add(grp);
+      interactives?.registerInfo?.({ id, label, object: grp });
+      return grp;
+    };
+
     // --- 1.0 Masonry 2-Flue Chimney / MEP Shaft (NW corner per 01.pdf: X=0.00..0.36, Z=6.12..6.75, Y=0.00..2.80) ---
-    K.add(boxBounds(0.00, 0.36, 0.0, 2.80, 6.12, 6.75, mats.wallWhite, true, true));
-    // Baseboards wrapping chimney East & South faces + brushed-nickel inspection hatch (wyczystka)
-    K.add(boxBounds(0.36, 0.37, 0.0, bbH, 6.12, 6.76, mats.whiteMdf, false, true));
-    K.add(boxBounds(0.00, 0.37, 0.0, bbH, 6.75, 6.76, mats.whiteMdf, false, true));
-    K.add(boxBounds(0.358, 0.372, 0.38, 0.56, 6.36, 6.52, mats.brushedNickel, false, true));
-    // Clean wall alcove fill behind chimney (Z=6.00..6.12, X=0.00..0.36) as technical pipe chase riser
-    K.add(boxBounds(0.00, 0.36, 0.0, 2.80, 6.00, 6.12, mats.wallWhite, false, true));
+    addInfoGroup('kotlownia_chimney', 'Komin spalinowy + szacht instalacyjny NW (wyczystka + pion czerpni/wyrzutni na strych/dach)', (g) => {
+      g.add(boxBounds(0.00, 0.36, 0.0, 2.80, 6.12, 6.75, mats.wallWhite, true, true));
+      // Baseboards wrapping chimney East & South faces + brushed-nickel inspection hatch (wyczystka)
+      g.add(boxBounds(0.36, 0.37, 0.0, bbH, 6.12, 6.76, mats.whiteMdf, false, true));
+      g.add(boxBounds(0.00, 0.37, 0.0, bbH, 6.75, 6.76, mats.whiteMdf, false, true));
+      g.add(boxBounds(0.358, 0.372, 0.38, 0.56, 6.36, 6.52, mats.brushedNickel, false, true));
+      // Clean wall alcove fill behind chimney (Z=6.00..6.12, X=0.00..0.36) as technical pipe chase riser
+      g.add(boxBounds(0.00, 0.36, 0.0, 2.80, 6.00, 6.12, mats.wallWhite, false, true));
+    });
 
     // --- 1A. Viessmann Vitodens 100-W 19 kW Gas Boiler (40x36x70 cm) + Upgraded Vitocell 100-W 200L DHW Cylinder ---
     // Realistic 200L floor-standing DHW cylinder for 4-person 211 m² house (heat-pump ready: 60x60x126 cm, X=0.43..1.03, Z=6.04..6.64, Y=0.00..1.26)
-    K.add(boxBounds(0.43, 1.03, 0.02, 1.235, 6.04, 6.64, localMats.applianceWhite, true, true));
-    K.add(boxBounds(0.45, 1.01, 0.0, 0.02, 6.06, 6.62, mats.matteBlack, false, true));
-    K.add(boxBounds(0.43, 1.03, 1.235, 1.26, 6.04, 6.64, localMats.applianceGrey, false, true));
+    addInfoGroup('kotlownia_cwu', 'Zasobnik CWU Viessmann Vitocell 100-W 200 L (gotowy pod przyszłą pompę ciepła)', (g) => {
+      g.add(boxBounds(0.43, 1.03, 0.02, 1.235, 6.04, 6.64, localMats.applianceWhite, true, true));
+      g.add(boxBounds(0.45, 1.01, 0.0, 0.02, 6.06, 6.62, mats.matteBlack, false, true));
+      g.add(boxBounds(0.43, 1.03, 1.235, 1.26, 6.04, 6.64, localMats.applianceGrey, false, true));
+    });
     // Viessmann Vitodens 100-W B1HF hanging condensing boiler cleanly above 200L cylinder (40x36x70 cm, X=0.52..0.92, Z=6.02..6.38, Y=1.46..2.16)
-    K.add(boxBounds(0.52, 0.92, 1.46, 2.16, 6.02, 6.38, localMats.applianceWhite, true, true));
-    // Signature Viessmann lower dark-anthracite touch control fascia + cyan OLED + manometer dial
-    K.add(boxBounds(0.54, 0.90, 1.50, 1.65, 6.378, 6.388, localMats.darkControl, false, true));
-    K.add(boxBounds(0.67, 0.77, 1.545, 1.605, 6.386, 6.392, localMats.ledCyan, false, false));
-    K.add(boxBounds(0.84, 0.855, 1.57, 1.585, 6.386, 6.392, localMats.ledGreen, false, false));
-    // Concentric Ø60/100 flue pipe rising from boiler top (X=0.72, Y=2.16..2.38) & elbowing West into NW chimney (X=0.36)!
-    const flueVert = cyl(0.052, 0.052, 0.23, localMats.applianceWhite, 14, false, true);
-    flueVert.position.set(0.72, 2.275, 6.18);
-    const flueHoriz = cyl(0.052, 0.052, 0.38, localMats.applianceWhite, 14, false, true);
-    flueHoriz.rotation.z = Math.PI / 2;
-    flueHoriz.position.set(0.54, 2.38, 6.18);
-    const flueCollar = cyl(0.072, 0.072, 0.018, localMats.applianceWhite, 14, false, false);
-    flueCollar.rotation.z = Math.PI / 2;
-    flueCollar.position.set(0.368, 2.38, 6.18);
-    K.add(flueVert, flueHoriz, flueCollar);
-    // Copper DHW & heating connection pipes between Vitodens boiler & Vitocell 200L cylinder (Y=1.26..1.46)
-    for (const px of [0.58, 0.65, 0.79, 0.86]) {
-      const cPipe = cyl(0.012, 0.012, 0.21, localMats.copperPipe, 8, false, true);
-      cPipe.position.set(px, 1.36, 6.16);
-      K.add(cPipe);
-    }
+    addInfoGroup('kotlownia_boiler', 'Kocioł gazowy kondensacyjny Viessmann Vitodens 100-W (19 kW) + komin Ø60/100', (g) => {
+      g.add(boxBounds(0.52, 0.92, 1.46, 2.16, 6.02, 6.38, localMats.applianceWhite, true, true));
+      // Signature Viessmann lower dark-anthracite touch control fascia + cyan OLED + manometer dial
+      g.add(boxBounds(0.54, 0.90, 1.50, 1.65, 6.378, 6.388, localMats.darkControl, false, true));
+      g.add(boxBounds(0.67, 0.77, 1.545, 1.605, 6.386, 6.392, localMats.ledCyan, false, false));
+      g.add(boxBounds(0.84, 0.855, 1.57, 1.585, 6.386, 6.392, localMats.ledGreen, false, false));
+      // Concentric Ø60/100 flue pipe rising from boiler top (X=0.72, Y=2.16..2.38) & elbowing West into NW chimney (X=0.36)!
+      const flueVert = cyl(0.052, 0.052, 0.23, localMats.applianceWhite, 14, false, true);
+      flueVert.position.set(0.72, 2.275, 6.18);
+      const flueHoriz = cyl(0.052, 0.052, 0.38, localMats.applianceWhite, 14, false, true);
+      flueHoriz.rotation.z = Math.PI / 2;
+      flueHoriz.position.set(0.54, 2.38, 6.18);
+      const flueCollar = cyl(0.072, 0.072, 0.018, localMats.applianceWhite, 14, false, false);
+      flueCollar.rotation.z = Math.PI / 2;
+      flueCollar.position.set(0.368, 2.38, 6.18);
+      g.add(flueVert, flueHoriz, flueCollar);
+      // Copper DHW & heating connection pipes between Vitodens boiler & Vitocell 200L cylinder (Y=1.26..1.46)
+      for (const px of [0.58, 0.65, 0.79, 0.86]) {
+        const cPipe = cyl(0.012, 0.012, 0.21, localMats.copperPipe, 8, false, true);
+        cPipe.position.set(px, 1.36, 6.16);
+        g.add(cPipe);
+      }
+    });
     // Yellow-marked gas supply pipe (g 40) from West/chimney chase (X=0.36..0.72, Y=1.34) + manual yellow shut-off valve!
-    const gasHoriz = cyl(0.013, 0.013, 0.36, localMats.gasYellow, 10, false, true);
-    gasHoriz.rotation.z = Math.PI / 2;
-    gasHoriz.position.set(0.54, 1.34, 6.06);
-    const gasVert = cyl(0.013, 0.013, 0.13, localMats.gasYellow, 10, false, true);
-    gasVert.position.set(0.72, 1.40, 6.06);
-    K.add(boxBounds(0.41, 0.47, 1.315, 1.365, 6.045, 6.085, localMats.gasYellow, false, false));
-    K.add(boxBounds(0.43, 0.45, 1.365, 1.435, 6.065, 6.085, localMats.gasYellow, false, false));
-    K.add(gasHoriz, gasVert);
+    addInfoGroup('kotlownia_gas', 'Przyłącze gazu g40 + zawór odcinający (żółty)', (g) => {
+      const gasHoriz = cyl(0.013, 0.013, 0.36, localMats.gasYellow, 10, false, true);
+      gasHoriz.rotation.z = Math.PI / 2;
+      gasHoriz.position.set(0.54, 1.34, 6.06);
+      const gasVert = cyl(0.013, 0.013, 0.13, localMats.gasYellow, 10, false, true);
+      gasVert.position.set(0.72, 1.40, 6.06);
+      g.add(boxBounds(0.41, 0.47, 1.315, 1.365, 6.045, 6.085, localMats.gasYellow, false, false));
+      g.add(boxBounds(0.43, 0.45, 1.365, 1.435, 6.065, 6.085, localMats.gasYellow, false, false));
+      g.add(gasHoriz, gasVert);
+    });
     // Gazex DK-12 Natural Gas (Methane) Detector mounted high ~28 cm below ceiling (X=0.88..0.965, Y=2.48..2.62)
-    K.add(boxBounds(0.88, 0.965, 2.48, 2.62, 6.002, 6.056, localMats.applianceWhite, false, true));
-    K.add(boxBounds(0.916, 0.928, 2.57, 2.582, 6.054, 6.060, localMats.ledGreen, false, false));
+    addInfoGroup('kotlownia_gazex', 'Detektor metanu Gazex DK-12 (czujnik gazu ziemnego pod sufitem)', (g) => {
+      g.add(boxBounds(0.88, 0.965, 2.48, 2.62, 6.002, 6.056, localMats.applianceWhite, false, true));
+      g.add(boxBounds(0.916, 0.928, 2.57, 2.582, 6.054, 6.060, localMats.ledGreen, false, false));
+    });
     // Future Heat Pump Reserve: sealed Ø110 hydraulic/refrigerant wall sleeve in SW exterior wall (X=0.44, Y=0.35, Z=8.13)
-    const hpSleeve = cyl(0.062, 0.062, 0.036, localMats.applianceGrey, 14, false, true);
-    hpSleeve.rotation.x = Math.PI / 2;
-    hpSleeve.position.set(0.44, 0.35, 8.132);
-    K.add(hpSleeve);
+    addInfoGroup('kotlownia_hp_sleeve', 'Rezerwa pod przyszłą pompę ciepła — zaślepiony przepust Ø110 w ścianie SW', (g) => {
+      const hpSleeve = cyl(0.062, 0.062, 0.036, localMats.applianceGrey, 14, false, true);
+      hpSleeve.rotation.x = Math.PI / 2;
+      hpSleeve.position.set(0.44, 0.35, 8.132);
+      g.add(hpSleeve);
+    });
 
     // --- 1B. Viessmann Aquahome 20-N Water Softener (43.8x52.4x108.6 cm, X=1.08..1.52) ---
     // Bounds: X = 1.08..1.52, Z = 6.04..6.56, Y = 0.00..1.086 (aligned with P_SKT_40 at x=1.30!)
-    K.add(boxBounds(1.08, 1.52, 0.0, 0.94, 6.04, 6.56, localMats.applianceWhite, true, true));
-    K.add(boxBounds(1.08, 1.52, 0.94, 1.086, 6.04, 6.42, localMats.applianceGrey, true, true));
-    K.add(boxBounds(1.09, 1.51, 0.94, 1.03, 6.42, 6.555, localMats.darkControl, false, true));
-    K.add(boxBounds(1.25, 1.35, 0.98, 1.01, 6.552, 6.558, localMats.ledCyan, false, false));
-    // Twin blue pre-filters with wall mounting brackets & 2 vertical copper pipes into Aquahome 20-N
-    for (const fx of [1.14, 1.32]) {
-      const filterCan = cyl(0.048, 0.045, 0.24, localMats.pexBlue, 12, false, true);
-      filterCan.position.set(fx, 1.52, 6.08);
-      const filterCap = cyl(0.052, 0.052, 0.042, mats.matteBlack, 12, false, false);
-      filterCap.position.set(fx, 1.65, 6.08);
-      // Wall mounting bracket connecting filter head cleanly to North wall Z=6.00
-      K.add(boxBounds(fx - 0.03, fx + 0.03, 1.635, 1.69, 6.00, 6.08, mats.matteBlack, false, false));
-      // Vertical copper supply/return drop pipe from filter head down into Aquahome top (Y=1.086..1.66)
-      const dropPipe = cyl(0.011, 0.011, 0.57, localMats.copperPipe, 8, false, true);
-      dropPipe.position.set(fx, 1.37, 6.08);
-      K.add(filterCan, filterCap, dropPipe);
-    }
-    K.add(boxBounds(1.08, 1.38, 1.66, 1.685, 6.05, 6.10, localMats.copperPipe, false, false));
+    addInfoGroup('kotlownia_softener', 'Zmiękczacz wody Viessmann Aquahome 20-N + 2 filtry wstępne narurowe', (g) => {
+      g.add(boxBounds(1.08, 1.52, 0.0, 0.94, 6.04, 6.56, localMats.applianceWhite, true, true));
+      g.add(boxBounds(1.08, 1.52, 0.94, 1.086, 6.04, 6.42, localMats.applianceGrey, true, true));
+      g.add(boxBounds(1.09, 1.51, 0.94, 1.03, 6.42, 6.555, localMats.darkControl, false, true));
+      g.add(boxBounds(1.25, 1.35, 0.98, 1.01, 6.552, 6.558, localMats.ledCyan, false, false));
+      // Twin blue pre-filters with wall mounting brackets & 2 vertical copper pipes into Aquahome 20-N
+      for (const fx of [1.14, 1.32]) {
+        const filterCan = cyl(0.048, 0.045, 0.24, localMats.pexBlue, 12, false, true);
+        filterCan.position.set(fx, 1.52, 6.08);
+        const filterCap = cyl(0.052, 0.052, 0.042, mats.matteBlack, 12, false, false);
+        filterCap.position.set(fx, 1.65, 6.08);
+        // Wall mounting bracket connecting filter head cleanly to North wall Z=6.00
+        g.add(boxBounds(fx - 0.03, fx + 0.03, 1.635, 1.69, 6.00, 6.08, mats.matteBlack, false, false));
+        // Vertical copper supply/return drop pipe from filter head down into Aquahome top (Y=1.086..1.66)
+        const dropPipe = cyl(0.011, 0.011, 0.57, localMats.copperPipe, 8, false, true);
+        dropPipe.position.set(fx, 1.37, 6.08);
+        g.add(filterCan, filterCap, dropPipe);
+      }
+      g.add(boxBounds(1.08, 1.38, 1.66, 1.685, 6.05, 6.10, localMats.copperPipe, false, false));
+    });
 
     // --- 1C. Underfloor Heating (UFH) Collector Manifold Box + Expansion Vessel (N-E lower, X=1.58..2.22, Y=0.50..1.10 clearing P_SKT_45 at Y=0.45!) ---
-    K.add(boxBounds(1.58, 2.04, 0.50, 1.10, 6.00, 6.15, localMats.applianceWhite, true, true));
-    K.add(boxBounds(1.61, 2.01, 0.53, 1.07, 6.145, 6.158, localMats.warmInterior, false, true));
-    K.add(boxBounds(1.65, 1.98, 0.93, 0.97, 6.14, 6.175, mats.brushedNickel, false, false));
-    K.add(boxBounds(1.65, 1.98, 0.75, 0.79, 6.14, 6.175, mats.brushedNickel, false, false));
-    for (let i = 0; i < 6; i++) {
-      const lx = 1.68 + i * 0.054;
-      const pexR = cyl(0.006, 0.006, 0.42, localMats.pexRed, 6, false, false);
-      pexR.position.set(lx, 0.72, 6.16);
-      const pexB = cyl(0.006, 0.006, 0.24, localMats.pexBlue, 6, false, false);
-      pexB.position.set(lx + 0.020, 0.63, 6.16);
-      K.add(pexR, pexB);
-    }
+    addInfoGroup('kotlownia_ufh', 'Rozdzielacz ogrzewania podłogowego CO (6 pętli Parter)', (g) => {
+      g.add(boxBounds(1.58, 2.04, 0.50, 1.10, 6.00, 6.15, localMats.applianceWhite, true, true));
+      g.add(boxBounds(1.61, 2.01, 0.53, 1.07, 6.145, 6.158, localMats.warmInterior, false, true));
+      g.add(boxBounds(1.65, 1.98, 0.93, 0.97, 6.14, 6.175, mats.brushedNickel, false, false));
+      g.add(boxBounds(1.65, 1.98, 0.75, 0.79, 6.14, 6.175, mats.brushedNickel, false, false));
+      for (let i = 0; i < 6; i++) {
+        const lx = 1.68 + i * 0.054;
+        const pexR = cyl(0.006, 0.006, 0.42, localMats.pexRed, 6, false, false);
+        pexR.position.set(lx, 0.72, 6.16);
+        const pexB = cyl(0.006, 0.006, 0.24, localMats.pexBlue, 6, false, false);
+        pexB.position.set(lx + 0.020, 0.63, 6.16);
+        g.add(pexR, pexB);
+      }
+    });
     // Compact vertical white DHW expansion vessel beside manifold (X=2.16, Z=6.20, Y=0.35..0.88) + wall bracket & copper pipe
-    const expTank = cyl(0.105, 0.105, 0.44, localMats.applianceWhite, 16, true, true);
-    expTank.position.set(2.16, 0.64, 6.20);
-    const expCap = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 8), localMats.applianceWhite);
-    expCap.scale.set(1, 0.55, 1);
-    expCap.position.set(2.16, 0.86, 6.20);
-    expCap.castShadow = false;
-    // Steel wall console bracket anchoring expansion vessel to North wall Z=6.00 + copper feed line to manifold
-    K.add(boxBounds(2.12, 2.20, 0.60, 0.68, 6.00, 6.14, mats.matteBlack, false, false));
-    K.add(tubeBetween([2.16, 0.42, 6.20], [2.16, 0.34, 6.14], 0.011, localMats.copperPipe, 8, false));
-    K.add(tubeBetween([2.16, 0.34, 6.14], [1.96, 0.50, 6.14], 0.011, localMats.copperPipe, 8, false));
-    K.add(expTank, expCap);
+    addInfoGroup('kotlownia_exp_cwu', 'Naczynie wzbiorcze CWU (białe, przeponowe)', (g) => {
+      const expTank = cyl(0.105, 0.105, 0.44, localMats.applianceWhite, 16, true, true);
+      expTank.position.set(2.16, 0.64, 6.20);
+      const expCap = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 8), localMats.applianceWhite);
+      expCap.scale.set(1, 0.55, 1);
+      expCap.position.set(2.16, 0.86, 6.20);
+      expCap.castShadow = false;
+      // Steel wall console bracket anchoring expansion vessel to North wall Z=6.00 + copper feed line to manifold
+      g.add(boxBounds(2.12, 2.20, 0.60, 0.68, 6.00, 6.14, mats.matteBlack, false, false));
+      g.add(tubeBetween([2.16, 0.42, 6.20], [2.16, 0.34, 6.14], 0.011, localMats.copperPipe, 8, false));
+      g.add(tubeBetween([2.16, 0.34, 6.14], [1.96, 0.50, 6.14], 0.011, localMats.copperPipe, 8, false));
+      g.add(expTank, expCap);
+    });
 
     // --- 1D. Upgraded Zehnder ComfoAir Q450 Central Recuperator (72.5x57x85 cm for 211 m²!) + Overhead Silencers & Plenums ---
     // Bounds: X = 1.48..2.21, Z = 6.02..6.59, Y = 1.38..2.23
-    K.add(boxBounds(1.48, 2.21, 1.38, 2.23, 6.02, 6.59, localMats.applianceWhite, true, true));
-    // Sculpted Zehnder dark-grey front diamond/panel accent + filter access doors
-    K.add(boxBounds(1.50, 2.19, 1.42, 2.19, 6.588, 6.598, localMats.applianceGrey, false, true));
-    K.add(boxBounds(1.56, 1.78, 1.68, 1.94, 6.596, 6.602, localMats.applianceWhite, false, false));
-    K.add(boxBounds(1.90, 2.12, 1.68, 1.94, 6.596, 6.602, localMats.applianceWhite, false, false));
-    K.add(boxBounds(1.80, 1.88, 2.00, 2.07, 6.596, 6.604, localMats.ledCyan, false, false));
-    // 4 insulated Ø160/200 rigid graphite EPP ventilation risers from Zehnder top (Y=2.23) up to ceiling routing level (Y=2.62)
-    //   - Ports 1 & 2 (X=1.58, 1.75): Czerpnia & Wyrzutnia -> 90° EPP elbows -> horizontal runs South of NW chimney (Z=6.88, 7.12)
-    //     all the way to West exterior wall (X=0.00) with wall collars (above exterior door Y=2.10, zero mid-air cutoffs!)
-    //   - Ports 3 & 4 (X=1.92, 2.09): Nawiew & Wywiew -> straight UP into ceiling-flush EPP distribution plenum box (Y=2.56..2.80)
-    //     + 2 inline acoustic silencers tucked cleanly between risers and plenum (flush into ceiling slab Y=2.80)
-    for (const [dx, dz] of [[1.58, 6.18], [1.75, 6.18], [1.92, 6.18], [2.09, 6.18]]) {
-      const duct = cyl(0.080, 0.080, 0.42, localMats.eppGraphite, 16, false, true);
-      duct.position.set(dx, 2.44, dz);
-      K.add(duct);
-    }
+    addInfoGroup('kotlownia_rekuperator', 'Rekuperator centralny Zehnder ComfoAir Q450 (wentylacja mechaniczna)', (g) => {
+      g.add(boxBounds(1.48, 2.21, 1.38, 2.23, 6.02, 6.59, localMats.applianceWhite, true, true));
+      // Sculpted Zehnder dark-grey front diamond/panel accent + filter access doors
+      g.add(boxBounds(1.50, 2.19, 1.42, 2.19, 6.588, 6.598, localMats.applianceGrey, false, true));
+      g.add(boxBounds(1.56, 1.78, 1.68, 1.94, 6.596, 6.602, localMats.applianceWhite, false, false));
+      g.add(boxBounds(1.90, 2.12, 1.68, 1.94, 6.596, 6.602, localMats.applianceWhite, false, false));
+      g.add(boxBounds(1.80, 1.88, 2.00, 2.07, 6.596, 6.604, localMats.ledCyan, false, false));
+    });
 
-    // Ports 1 & 2 (Czerpnia + Wyrzutnia): connect North-South from Z=6.18 to Z=6.88 / 7.12, then West to exterior wall X=0.00
-    for (const [dx, zRun] of [[1.58, 6.88], [1.75, 7.12]]) {
-      // Short North-South leg (Z = 6.18..zRun) at Y = 2.62
-      const legLen = zRun - 6.18;
-      const legZ = cyl(0.080, 0.080, legLen, localMats.eppGraphite, 16, false, true);
-      legZ.rotation.x = Math.PI / 2;
-      legZ.position.set(dx, 2.62, 6.18 + legLen * 0.5);
-      K.add(legZ);
-      // 90° elbow spheres at (dx, 2.62, 6.18) and (dx, 2.62, zRun)
-      for (const ez of [6.18, zRun]) {
-        const elb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), localMats.eppGraphite);
-        elb.position.set(dx, 2.62, ez);
-        K.add(elb);
+    // 4 insulated Ø160/200 rigid graphite EPP ducts routed cleanly with ZERO lintel penetrations & ZERO mid-air cutoffs:
+    //   - Ports 1 & 2 (X=1.58, 1.75): Czerpnia & Wyrzutnia -> run West at Y=2.62 (Z=6.28, 6.52) into NW chimney/MEP shaft (X=0.36)
+    //     to rise vertically to the attic/roof (clear of 250 cm door lintel ext_p_w3 and clear of carport car exhaust!)
+    //   - Ports 3 & 4 (X=1.92, 2.09): Nawiew & Wywiew -> inline acoustic silencers -> ceiling-flush EPP distribution plenum (Y=2.54..2.80)
+    addInfoGroup('kotlownia_epp', 'Kanały EPP + tłumiki + skrzynka rozdzielcza (czerpnia/wyrzutnia w szacht NW na dach; PE-Flex w strop)', (g) => {
+      for (const [dx, dz] of [[1.58, 6.18], [1.75, 6.18], [1.92, 6.18], [2.09, 6.18]]) {
+        const duct = cyl(0.080, 0.080, 0.42, localMats.eppGraphite, 16, false, true);
+        duct.position.set(dx, 2.44, dz);
+        g.add(duct);
       }
-      // Horizontal EPP duct running West all the way into West exterior wall X = 0.00 (clears NW chimney Z<=6.75!)
-      const runW = cyl(0.080, 0.080, dx, localMats.eppGraphite, 16, false, true);
-      runW.rotation.z = Math.PI / 2;
-      runW.position.set(dx * 0.5, 2.62, zRun);
-      K.add(runW);
-      // Wall-entry collar flange flush on West exterior wall X = 0.00
-      const flange = cyl(0.105, 0.105, 0.025, mats.matteBlack, 16, false, true);
-      flange.rotation.z = Math.PI / 2;
-      flange.position.set(0.012, 2.62, zRun);
-      K.add(flange);
-    }
 
-    // Ports 3 & 4 (Nawiew + Wywiew): 2 inline acoustic silencers connecting directly from risers (Z=6.18) into ceiling-flush plenum box
-    for (const dx of [1.92, 2.09]) {
-      const elb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), localMats.eppGraphite);
-      elb.position.set(dx, 2.62, 6.18);
-      K.add(elb);
-      const sil = cyl(0.095, 0.095, 0.34, localMats.eppGraphite, 16, false, true);
-      sil.rotation.x = Math.PI / 2;
-      sil.position.set(dx, 2.62, 6.35);
-      K.add(sil);
-    }
+      // Ports 1 & 2 (Czerpnia + Wyrzutnia): elbow into horizontal runs West directly into NW MEP/chimney shaft East face (X = 0.36)
+      for (const [dx, zRun] of [[1.58, 6.28], [1.75, 6.52]]) {
+        const legLen = zRun - 6.18;
+        const legZ = cyl(0.080, 0.080, legLen, localMats.eppGraphite, 16, false, true);
+        legZ.rotation.x = Math.PI / 2;
+        legZ.position.set(dx, 2.62, 6.18 + legLen * 0.5);
+        g.add(legZ);
+        for (const ez of [6.18, zRun]) {
+          const elb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), localMats.eppGraphite);
+          elb.position.set(dx, 2.62, ez);
+          g.add(elb);
+        }
+        const runLen = dx - 0.36;
+        const runW = cyl(0.080, 0.080, runLen, localMats.eppGraphite, 16, false, true);
+        runW.rotation.z = Math.PI / 2;
+        runW.position.set(0.36 + runLen * 0.5, 2.62, zRun);
+        g.add(runW);
+        // Shaft-entry collar flange flush on NW chimney/MEP shaft East face (X = 0.36)
+        const flange = cyl(0.105, 0.105, 0.025, mats.matteBlack, 16, false, true);
+        flange.rotation.z = Math.PI / 2;
+        flange.position.set(0.372, 2.62, zRun);
+        g.add(flange);
+      }
 
-    // Ceiling-flush EPP distribution plenum box (X=1.80..2.24, Y=2.54..2.80, Z=6.46..6.86 — directly against ceiling slab Y=2.80!)
-    K.add(boxBounds(1.80, 2.24, 2.54, 2.80, 6.46, 6.86, localMats.eppGraphite, false, true));
-    // Molded EPP plenum seam line
-    K.add(boxBounds(1.80, 2.24, 2.668, 2.674, 6.458, 6.862, mats.matteBlack, false, false));
+      // Ports 3 & 4 (Nawiew + Wywiew): 2 inline acoustic silencers connecting directly from risers (Z=6.18) into ceiling-flush plenum box
+      for (const dx of [1.92, 2.09]) {
+        const elb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), localMats.eppGraphite);
+        elb.position.set(dx, 2.62, 6.18);
+        g.add(elb);
+        const sil = cyl(0.095, 0.095, 0.34, localMats.eppGraphite, 16, false, true);
+        sil.rotation.x = Math.PI / 2;
+        sil.position.set(dx, 2.62, 6.35);
+        g.add(sil);
+      }
+
+      // Ceiling-flush EPP distribution plenum box (X=1.80..2.24, Y=2.54..2.80, Z=6.46..6.86 — directly against ceiling slab Y=2.80!)
+      g.add(boxBounds(1.80, 2.24, 2.54, 2.80, 6.46, 6.86, localMats.eppGraphite, false, true));
+      // Molded EPP plenum seam line
+      g.add(boxBounds(1.80, 2.24, 2.668, 2.674, 6.458, 6.862, mats.matteBlack, false, false));
+    });
+
     // Secondary red CO heating expansion vessel (18L, Ø28 cm) wall-mounted cleanly beside boiler (X=1.22, Y=2.02, Z=6.20)
-    const coExp = cyl(0.125, 0.125, 0.34, localMats.pexRed, 14, false, true);
-    coExp.position.set(1.22, 2.02, 6.18);
-    K.add(coExp);
-    K.add(boxBounds(1.18, 1.26, 1.98, 2.06, 6.00, 6.12, mats.matteBlack, false, false));
+    addInfoGroup('kotlownia_exp_co', 'Naczynie wzbiorcze CO 18 L (czerwone, instalacja grzewcza)', (g) => {
+      const coExp = cyl(0.125, 0.125, 0.34, localMats.pexRed, 14, false, true);
+      coExp.position.set(1.22, 2.02, 6.18);
+      g.add(coExp);
+      g.add(boxBounds(1.18, 1.26, 1.98, 2.06, 6.00, 6.12, mats.matteBlack, false, false));
+    });
     // 2x 25 kg softener salt bags tucked cleanly on floor directly below UFH manifold (X=1.58..2.14, Z=6.06..6.36, Y=0..0.34)
-    K.add(boxBounds(1.58, 1.84, 0.0, 0.32, 6.06, 6.34, localMats.saltBagBlue, false, true));
-    K.add(boxBounds(1.88, 2.14, 0.0, 0.30, 6.06, 6.34, localMats.saltBagBlue, false, true));
+    addInfoGroup('kotlownia_salt', 'Sól tabletkowana do zmiękczacza wody (2 × 25 kg)', (g) => {
+      g.add(boxBounds(1.58, 1.84, 0.0, 0.32, 6.06, 6.34, localMats.saltBagBlue, false, true));
+      g.add(boxBounds(1.88, 2.14, 0.0, 0.30, 6.06, 6.34, localMats.saltBagBlue, false, true));
+    });
 
     // --- 1E. Huawei SUN2000-10KTL-M1 Hybrid PV Inverter (52.5x16.6x47.0 cm, East wall) ---
     // Bounds: X = 2.13..2.30, Z = 7.00..7.52, Y = 1.24..1.71 (right beside P_SKT_34 at Z=6.85!)
-    K.add(boxBounds(2.134, 2.30, 1.24, 1.71, 7.00, 7.525, localMats.applianceWhite, true, true));
-    // Matte-black Huawei bottom heatsink fin skirt + 3 glowing green LED status dots
-    K.add(boxBounds(2.14, 2.29, 1.22, 1.27, 7.02, 7.50, mats.matteBlack, false, true));
-    for (let i = 0; i < 3; i++) {
-      K.add(boxBounds(2.129, 2.135, 1.38, 1.394, 7.16 + i * 0.045, 7.174 + i * 0.045, localMats.ledGreen, false, false));
-    }
-    // DC surge arrester & AC conduit below inverter (Y=1.10..1.22 cleanly clears 3-phase P_SKT_42 Y=1.007..1.093!)
-    K.add(boxBounds(2.24, 2.30, 1.10, 1.22, 7.22, 7.30, mats.whiteMdf, false, false));
+    addInfoGroup('kotlownia_inverter', 'Falownik hybrydowy PV Huawei SUN2000-10KTL-M1 (3F 400V)', (g) => {
+      g.add(boxBounds(2.134, 2.30, 1.24, 1.71, 7.00, 7.525, localMats.applianceWhite, true, true));
+      // Matte-black Huawei bottom heatsink fin skirt + 3 glowing green LED status dots
+      g.add(boxBounds(2.14, 2.29, 1.22, 1.27, 7.02, 7.50, mats.matteBlack, false, true));
+      for (let i = 0; i < 3; i++) {
+        g.add(boxBounds(2.129, 2.135, 1.38, 1.394, 7.16 + i * 0.045, 7.174 + i * 0.045, localMats.ledGreen, false, false));
+      }
+      // DC surge arrester & AC conduit below inverter (Y=1.10..1.22 cleanly clears 3-phase P_SKT_42 Y=1.007..1.093!)
+      g.add(boxBounds(2.24, 2.30, 1.10, 1.22, 7.22, 7.30, mats.whiteMdf, false, false));
+    });
 
     // --- 1F. Hager Golf VF418PD Main Electrical Board RG (46.0x9.8x68.8 cm, East wall SE) ---
     // Bounds: X = 2.20..2.30, Z = 7.58..8.04, Y = 1.22..1.91 (interactive door swings outward West!)

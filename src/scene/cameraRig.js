@@ -378,10 +378,12 @@ export class CameraRig {
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     const hit = this._pick(nx, ny, 28);
-    const label = hit ? (hit.kind === 'switch' ? `💡 Przełącz: ${hit.label}` : `🚪 Kliknij: ${hit.label}`) : null;
+    const label = hit
+      ? (hit.kind === 'switch' ? `💡 Przełącz: ${hit.label}` : hit.kind === 'info' ? `ℹ️ ${hit.label}` : `🚪 Kliknij: ${hit.label}`)
+      : null;
     if (label !== this.hovered) {
       this.hovered = label;
-      this.domElement.style.cursor = label ? 'pointer' : '';
+      this.domElement.style.cursor = hit && hit.kind !== 'info' ? 'pointer' : '';
       this.store.set({ hoverText: label });
     }
   }
@@ -580,7 +582,9 @@ export class CameraRig {
       if (now - this._lastFpsPickMs >= 85) {
         this._lastFpsPickMs = now;
         const hit = this._pick(0, 0, 3.6);
-        const label = hit ? (hit.kind === 'switch' ? `💡 [Klik / E] ${hit.label}` : `🚪 [Klik / E] ${hit.label}`) : null;
+        const label = hit
+          ? (hit.kind === 'switch' ? `💡 [Klik / E] ${hit.label}` : hit.kind === 'info' ? `ℹ️ ${hit.label}` : `🚪 [Klik / E] ${hit.label}`)
+          : null;
         if (label !== this.hovered) {
           this.hovered = label;
           this.store.set({ hoverText: label });

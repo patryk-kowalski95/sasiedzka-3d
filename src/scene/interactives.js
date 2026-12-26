@@ -44,6 +44,18 @@ export class InteractiveRegistry {
     return entry;
   }
 
+  registerInfo({ id, label, object, hitMeshes = [] }) {
+    const targets = hitMeshes.length ? hitMeshes : [object];
+    for (const root of targets) {
+      root.traverse((child) => {
+        if (child.isMesh && !child.userData.interactive) {
+          child.userData.interactive = { kind: 'info', id, label };
+          this.hitMeshes.push(child);
+        }
+      });
+    }
+  }
+
   getAllOpenableIds() {
     return Array.from(this.openables.keys());
   }
