@@ -583,7 +583,7 @@ function buildFrontEntryDoor({ parent, opening, mats, interactives }) {
     { castShadow: false, receiveShadow: false }
   ));
 
-  // Right swinging oak entrance door (hinged on East jamb, swings North into Wiatrołap)
+  // Right swinging oak entrance door (hinged on East jamb, swings OUTWARD to the South per architect drawings)
   const hingeX = a1 - 0.065;
   const hingeZ = zMid - 0.04;
   const leafW = hingeX - (splitX + 0.04);
@@ -643,7 +643,7 @@ function buildFrontEntryDoor({ parent, opening, mats, interactives }) {
     type: 'hingeY',
     object: pivot,
     closedVal: 0,
-    openVal: -Math.PI * 0.48, // Swings North into Wiatrołap
+    openVal: Math.PI * 0.48, // Swings OUTWARD (South, under the carport roof) per PEES.STUDIO sheets 01/03/05/07
   });
 
   parent.add(group);

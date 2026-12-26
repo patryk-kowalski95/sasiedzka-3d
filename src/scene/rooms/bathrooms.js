@@ -941,10 +941,10 @@ function buildParterBathroom(mats, interactives, extraMats) {
   // Shower column swapped to Z = 7.65; recessed terrazzo niche moved South (Z = 7.85..8.12, Y = 0.86..1.18) strictly BELOW unbroken Y = 1.20..1.225 glossy olive bullnose!
   const shZ0 = 7.25;
   const shZ1 = Z1;
-  const nicheZ0 = 7.85;
-  const nicheZ1 = 8.12;
-  const nicheY0 = 0.86;
-  const nicheY1 = 1.18;
+  const nicheZ0 = 7.93; // 20 cm wide niche, 2 cm from South wall (71 + 20 + 2 = 93 cm per sheet 07 DETAL)
+  const nicheZ1 = 8.13;
+  const nicheY0 = 0.80; // h = 80..120 cm (40 cm tall) per sheet 07
+  const nicheY1 = 1.19;
   const nicheBackX = 3.88; // 14 cm deep recess
 
   // Lower terrazzo shower wet wall around recessed South niche (strictly below Y = 1.20)
@@ -964,7 +964,7 @@ function buildParterBathroom(mats, interactives, extraMats) {
   addBoxBounds(group, wetX, nicheBackX, nicheY0, nicheY1, nicheZ0, nicheZ0 + 0.012, mats.terrazzoGround, false, true);
   addBoxBounds(group, wetX, nicheBackX, nicheY0, nicheY1, nicheZ1 - 0.012, nicheZ1, mats.terrazzoGround, false, true);
   // Bottles in South shower niche
-  buildAmenityBottles(group, 3.80, nicheY0 + 0.014, 7.95, mats, extraMats.amberGlass);
+  buildAmenityBottles(group, 3.80, nicheY0 + 0.014, 8.03, mats, extraMats.amberGlass);
 
   // Curbless terrazzo floor linear drain (80 cm)
   // Linear drain 80 cm along X, centered in shower axis (X = 3.08, 47 cm from South wall -> Z = 7.68) per WOD-KAN sheet 15

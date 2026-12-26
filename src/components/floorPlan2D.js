@@ -831,8 +831,8 @@ export function createFloorPlan2D({ svgEl, store, sockets = [] }) {
 
       if (showSwings) {
         if (op.kind === 'entry-door') {
-          // East-hinged solid oak door leaf (647..744) swinging inward North into Wiatrołap
-          drawSwingArc(g, { hx: 744, hy: D, r: 95, startDeg: 180, endDeg: 270, stroke: '#e2b678' });
+          // East-hinged solid oak door leaf (647..744) swinging OUTWARD South under the carport (per architect plans)
+          drawSwingArc(g, { hx: 744, hy: D, r: 95, startDeg: 90, endDeg: 180, stroke: '#e2b678' });
         } else if (op.kind === 'door-double') {
           // Outward-swinging balcony double doors (ext_p_n1 Warsztat -> North garden, hinged on exterior reveal -22)
           const half = span / 2;
