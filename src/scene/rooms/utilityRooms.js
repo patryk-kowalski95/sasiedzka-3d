@@ -252,22 +252,58 @@ export function buildUtilityRooms({ mats, interactives }) {
     K.add(boxBounds(1.56, 1.78, 1.68, 1.94, 6.596, 6.602, localMats.applianceWhite, false, false));
     K.add(boxBounds(1.90, 2.12, 1.68, 1.94, 6.596, 6.602, localMats.applianceWhite, false, false));
     K.add(boxBounds(1.80, 1.88, 2.00, 2.07, 6.596, 6.604, localMats.ledCyan, false, false));
-    // 4 insulated Ø160/200 ventilation risers + 2 ceiling acoustic silencers + 2 distribution plenum boxes (Y=2.23..2.78!)
+    // 4 insulated Ø160/200 rigid graphite EPP ventilation risers from Zehnder top (Y=2.23) up to ceiling routing level (Y=2.62)
+    //   - Ports 1 & 2 (X=1.58, 1.75): Czerpnia & Wyrzutnia -> 90° EPP elbows -> horizontal runs South of NW chimney (Z=6.88, 7.12)
+    //     all the way to West exterior wall (X=0.00) with wall collars (above exterior door Y=2.10, zero mid-air cutoffs!)
+    //   - Ports 3 & 4 (X=1.92, 2.09): Nawiew & Wywiew -> straight UP into ceiling-flush EPP distribution plenum box (Y=2.56..2.80)
+    //     + 2 inline acoustic silencers tucked cleanly between risers and plenum (flush into ceiling slab Y=2.80)
     for (const [dx, dz] of [[1.58, 6.18], [1.75, 6.18], [1.92, 6.18], [2.09, 6.18]]) {
-      const duct = cyl(0.082, 0.082, 0.56, localMats.eppGraphite, 12, false, true);
-      duct.position.set(dx, 2.51, dz);
+      const duct = cyl(0.080, 0.080, 0.42, localMats.eppGraphite, 16, false, true);
+      duct.position.set(dx, 2.44, dz);
       K.add(duct);
     }
-    // 2 horizontal acoustic silencers & galvanized PE-Flex distribution plenums tucked tightly against ceiling (Y=2.48..2.76)
-    for (const [sx, sz] of [[1.35, 6.46], [1.35, 6.72]]) {
-      const sil = cyl(0.105, 0.105, 0.62, localMats.eppGraphite, 12, false, true);
-      sil.rotation.z = Math.PI / 2;
-      sil.position.set(sx, 2.60, sz);
+
+    // Ports 1 & 2 (Czerpnia + Wyrzutnia): connect North-South from Z=6.18 to Z=6.88 / 7.12, then West to exterior wall X=0.00
+    for (const [dx, zRun] of [[1.58, 6.88], [1.75, 7.12]]) {
+      // Short North-South leg (Z = 6.18..zRun) at Y = 2.62
+      const legLen = zRun - 6.18;
+      const legZ = cyl(0.080, 0.080, legLen, localMats.eppGraphite, 16, false, true);
+      legZ.rotation.x = Math.PI / 2;
+      legZ.position.set(dx, 2.62, 6.18 + legLen * 0.5);
+      K.add(legZ);
+      // 90° elbow spheres at (dx, 2.62, 6.18) and (dx, 2.62, zRun)
+      for (const ez of [6.18, zRun]) {
+        const elb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), localMats.eppGraphite);
+        elb.position.set(dx, 2.62, ez);
+        K.add(elb);
+      }
+      // Horizontal EPP duct running West all the way into West exterior wall X = 0.00 (clears NW chimney Z<=6.75!)
+      const runW = cyl(0.080, 0.080, dx, localMats.eppGraphite, 16, false, true);
+      runW.rotation.z = Math.PI / 2;
+      runW.position.set(dx * 0.5, 2.62, zRun);
+      K.add(runW);
+      // Wall-entry collar flange flush on West exterior wall X = 0.00
+      const flange = cyl(0.105, 0.105, 0.025, mats.matteBlack, 16, false, true);
+      flange.rotation.z = Math.PI / 2;
+      flange.position.set(0.012, 2.62, zRun);
+      K.add(flange);
+    }
+
+    // Ports 3 & 4 (Nawiew + Wywiew): 2 inline acoustic silencers connecting directly from risers (Z=6.18) into ceiling-flush plenum box
+    for (const dx of [1.92, 2.09]) {
+      const elb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), localMats.eppGraphite);
+      elb.position.set(dx, 2.62, 6.18);
+      K.add(elb);
+      const sil = cyl(0.095, 0.095, 0.34, localMats.eppGraphite, 16, false, true);
+      sil.rotation.x = Math.PI / 2;
+      sil.position.set(dx, 2.62, 6.35);
       K.add(sil);
     }
-    K.add(boxBounds(1.58, 2.22, 2.54, 2.77, 6.38, 6.86, localMats.eppGraphite, false, true));
-    // Rigid EPP plenum seams (flat joint lines) to read as molded EPP boxes, not flex
-    K.add(boxBounds(1.58, 2.22, 2.652, 2.658, 6.378, 6.862, mats.matteBlack, false, false));
+
+    // Ceiling-flush EPP distribution plenum box (X=1.80..2.24, Y=2.54..2.80, Z=6.46..6.86 — directly against ceiling slab Y=2.80!)
+    K.add(boxBounds(1.80, 2.24, 2.54, 2.80, 6.46, 6.86, localMats.eppGraphite, false, true));
+    // Molded EPP plenum seam line
+    K.add(boxBounds(1.80, 2.24, 2.668, 2.674, 6.458, 6.862, mats.matteBlack, false, false));
     // Secondary red CO heating expansion vessel (18L, Ø28 cm) wall-mounted cleanly beside boiler (X=1.22, Y=2.02, Z=6.20)
     const coExp = cyl(0.125, 0.125, 0.34, localMats.pexRed, 14, false, true);
     coExp.position.set(1.22, 2.02, 6.18);
