@@ -416,10 +416,10 @@ function buildAntresola(root, { mats }) {
   root.add(g);
 
   // Pure warm-white gallery walls (green cladding REMOVED!) with crisp 8 cm white MDF skirting boards
-  // Exact doorway cutouts matching shellAndStairs.js: [6.35..7.25], [8.98..9.88], [11.30..12.20]
+  // Exact doorway cutouts matching shellAndStairs.js: [6.30..7.20], [8.98..9.88], [11.30..12.20]
   const southSolids = [
-    [5.55, 6.35],
-    [7.25, 8.98],
+    [5.55, 6.30],
+    [7.20, 8.98],
     [9.88, 11.30],
     [12.20, 12.40],
   ];
@@ -630,10 +630,10 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   addWallpaperBox(g, 0.008, CLEAR_H, 1.78, mats.wallpaperLinen, 15.144, Y0 + CLEAR_H * 0.5, 7.26); // Z = 6.37..8.15
   addWallpaperBox(g, 0.008, 0.25, 1.50, mats.wallpaperLinen, 15.144, 5.625, 5.62); // above East window (Y = 5.50..5.75)
 
-  // West wall (X = 11.106): exact Master Bath doorway cutout Z = 7.05..7.95 (Y = 3.15..5.25)
-  addWallpaperBox(g, 0.008, CLEAR_H, 2.88, mats.wallpaperLinen, 11.106, Y0 + CLEAR_H * 0.5, 5.61); // Z = 4.17..7.05
-  addWallpaperBox(g, 0.008, CLEAR_H, 0.20, mats.wallpaperLinen, 11.106, Y0 + CLEAR_H * 0.5, 8.05); // Z = 7.95..8.15
-  addWallpaperBox(g, 0.008, 0.50, 0.90, mats.wallpaperLinen, 11.106, Y_CEIL - 0.25, 7.50); // header over bath door (Y = 5.25..5.75)
+  // West wall (X = 11.106): exact 80 cm Master Bath doorway cutout Z = 7.10..7.90 (Y = 3.15..5.25)
+  addWallpaperBox(g, 0.008, CLEAR_H, 2.93, mats.wallpaperLinen, 11.106, Y0 + CLEAR_H * 0.5, 5.635); // Z = 4.17..7.10
+  addWallpaperBox(g, 0.008, CLEAR_H, 0.25, mats.wallpaperLinen, 11.106, Y0 + CLEAR_H * 0.5, 8.025); // Z = 7.90..8.15
+  addWallpaperBox(g, 0.008, 0.50, 0.80, mats.wallpaperLinen, 11.106, Y_CEIL - 0.25, 7.50); // header over bath door (Y = 5.25..5.75)
 
   // South wall below window ext_f_s6 (X = 11.10..12.00, Y = 3.15..4.00) & above window (Y = 5.50..5.75)
   addWallpaperBox(g, 0.90, 0.85, 0.008, mats.wallpaperLinen, 11.55, Y0 + 0.425, 8.144);
@@ -661,8 +661,8 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   // 10 cm crisp white skirting boards (mats.whiteMdf) along wallpapered bedroom walls
   addBox(g, 0.014, 0.10, 0.28, mats.whiteMdf, 15.134, Y0 + 0.05, 4.73, { cast: false });
   addBox(g, 0.014, 0.10, 1.762, mats.whiteMdf, 15.134, Y0 + 0.05, 7.251, { cast: false });
-  addBox(g, 0.014, 0.10, 2.88, mats.whiteMdf, 11.116, Y0 + 0.05, 5.61, { cast: false }); // full West wall Z = 4.17..7.05
-  addBox(g, 0.014, 0.10, 0.20, mats.whiteMdf, 11.116, Y0 + 0.05, 8.05, { cast: false });
+  addBox(g, 0.014, 0.10, 2.93, mats.whiteMdf, 11.116, Y0 + 0.05, 5.635, { cast: false }); // full West wall Z = 4.17..7.10
+  addBox(g, 0.014, 0.10, 0.25, mats.whiteMdf, 11.116, Y0 + 0.05, 8.025, { cast: false }); // Z = 7.90..8.15
   addBox(g, 0.90, 0.10, 0.014, mats.whiteMdf, 11.55, Y0 + 0.05, 8.134, { cast: false });
   addBox(g, 1.695, 0.10, 0.014, mats.whiteMdf, 13.2475, Y0 + 0.05, 4.602, { cast: false });
   addBox(g, 0.145, 0.10, 0.014, mats.whiteMdf, 15.0775, Y0 + 0.05, 4.602, { cast: false });

@@ -158,10 +158,10 @@ export function buildMartaKoniecznyGallery({ mats, onTextureLoad } = {}) {
   // 1. PARTER — HOL 2×2 GALLERY FRAMES ABOVE SMOKED-OAK SIDEBOARD (Z=5.3055 facing -Z into Hol!)
   //    Replaces generic sepia prints & keeps Salon East olive disc sconces 100% unobstructed!
   const holFrames = [
-    { name: 'Art_PoswiataZlota_Hol1', url: './textures/art/poswiata-zlota.jpg', hex: 0xa7a688, x: 8.28, y: 2.13, w: 0.43, h: 0.36, rough: 0.58 },
-    { name: 'Art_Mykolas_Hol2',       url: './textures/art/mykolas.jpg',        hex: 0xc58c42, x: 8.96, y: 2.13, w: 0.43, h: 0.36, rough: 0.58 },
-    { name: 'Art_Skrzypy_Hol3',       url: './textures/art/skrzypy.jpg',        hex: 0xc29e68, x: 8.28, y: 1.45, w: 0.34, h: 0.43, rough: 0.82 },
-    { name: 'Art_Botannica_Hol4',     url: './textures/art/botannica.jpg',      hex: 0xd5c8b6, x: 8.96, y: 1.45, w: 0.34, h: 0.43, rough: 0.82 },
+    { name: 'Art_PoswiataZlota_Hol1', url: './textures/art/poswiata-zlota.jpg', hex: 0xa7a688, x: 8.44, y: 2.13, w: 0.43, h: 0.36, rough: 0.58 },
+    { name: 'Art_Mykolas_Hol2',       url: './textures/art/mykolas.jpg',        hex: 0xc58c42, x: 9.12, y: 2.13, w: 0.43, h: 0.36, rough: 0.58 },
+    { name: 'Art_Skrzypy_Hol3',       url: './textures/art/skrzypy.jpg',        hex: 0xc29e68, x: 8.44, y: 1.45, w: 0.34, h: 0.43, rough: 0.82 },
+    { name: 'Art_Botannica_Hol4',     url: './textures/art/botannica.jpg',      hex: 0xd5c8b6, x: 9.12, y: 1.45, w: 0.34, h: 0.43, rough: 0.82 },
   ];
   for (const hf of holFrames) {
     const artMat = createArtFrontMaterial(hf.url, hf.hex, hf.rough);
@@ -199,7 +199,7 @@ export function buildMartaKoniecznyGallery({ mats, onTextureLoad } = {}) {
     style: 'oil-float',
     w: 1.00,
     h: 0.84,
-    x: 8.12,
+    x: 8.09,
     y: 4.73,
     z: 4.045,
     rotY: Math.PI,
