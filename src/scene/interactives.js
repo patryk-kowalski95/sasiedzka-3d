@@ -74,10 +74,12 @@ export class InteractiveRegistry {
   }
 
   update(dt) {
-    const speed = Math.min(1, dt * 7.5);
+    const baseSpeed = Math.min(1, dt * 7.5);
+    const customSpeed = Math.min(1, dt * 3.8);
     let moved = false;
     for (const entry of this.openables.values()) {
       if (entry.current === entry.target) continue;
+      const speed = entry.type === 'custom' ? customSpeed : baseSpeed;
       if (Math.abs(entry.target - entry.current) < 0.001) {
         entry.current = entry.target;
       } else {

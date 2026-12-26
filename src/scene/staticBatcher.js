@@ -516,7 +516,8 @@ export function batchStaticHouseScene({
     const allOpenableRoots = Array.from(interactives.openables.values()).map((e) => e.object).filter(Boolean);
 
     for (const entry of interactives.openables.values()) {
-      if (!entry?.object || entry.object.isMesh) continue;
+      // Skip articulated/custom openables (e.g. 3-section unfolding Fakro attic ladder with nested sub-pivots!)
+      if (!entry?.object || entry.object.isMesh || entry.type === 'custom' || entry.object.userData?.noInternalBatch) continue;
       const otherRoots = allOpenableRoots.filter((r) => r !== entry.object);
       const res = batchStaticScope(entry.object, {
         skipObjects: otherRoots,
