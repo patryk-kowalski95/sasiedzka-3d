@@ -539,11 +539,11 @@ function boot() {
     atticZone: {
       openableId: 'pietro_ws_attic_hatch',
       minX: 5.65,
-      maxX: 8.35,
+      maxX: 7.25,
       minZ: 2.90,
       maxZ: 3.66,
       getY: (px) => {
-        const t = Math.max(0, Math.min(1, (8.12 - px) / (8.12 - 5.95)));
+        const t = Math.max(0, Math.min(1, (7.05 - px) / (7.05 - 5.85)));
         return 3.15 + t * (5.95 - 3.15);
       },
     },

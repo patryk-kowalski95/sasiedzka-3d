@@ -2405,65 +2405,65 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
     wsGroup.add(makeBox(wsX1 - gapW, wsX1, yCeil - 0.001, yCeil + 0.006, wsZ0 + gapW, wsZ1 - gapW, atticDarkMat, { castShadow: false }));
 
     // 3) Interactive Fakro LWT Super Thermo 70×120 cm (H=280 cm) 3-Section Unfolding Pine Attic Ladder
-    //    Hinged on EAST short edge (X = wsX1 - frameT - 0.003 = 6.915, Z = 3.28):
-    //    - Closed (t=0): insulated 8 cm white hatch flush with ceiling; 3 ladder sections stacked neatly in Z-accordion on top.
-    //    - Open (t=1): hatch swings 115° (65° slope down-East into Antresola), sections 2 & 3 unfold smoothly all the way
-    //      down to the Antresola floor (X = 8.13, Y = 3.15, Z = 3.09..3.47) with red Fakro LXH handrail & rubber foot caps!
-    const leafW = (wsX1 - wsX0) - frameT * 2 - 0.006; // 1.146 m (along X)
+    //    Hinged on WEST short edge (X = wsX0 + frameT + 0.003 = 5.785, Z = 3.28), extending EAST (+X):
+    //    - Closed (t=0): insulated white hatch flush with ceiling; 3 ladder sections stacked in Z-accordion ON TOP (+Y).
+    //    - Open (t=1): rotation.z = -65° swings trapdoor DOWN-EAST with the ladder facing UP-EAST toward the climber!
+    //      Feet land flush on Antresola floor at X = 7.00, Y = 3.15 — climber ascends straight UP through the 5.75..6.95 opening!
+    const leafW = (wsX1 - wsX0) - frameT * 2 - 0.006; // 1.146 m (along +X)
     const leafD = (wsZ1 - wsZ0) - frameT * 2 - 0.006; // 0.646 m (along Z)
     const leafPivot = new THREE.Group();
     leafPivot.name = 'ws_attic_hatch_pivot';
-    leafPivot.position.set(wsX1 - frameT - 0.003, yCeil + 0.002, (wsZ0 + wsZ1) * 0.5);
+    leafPivot.position.set(wsX0 + frameT + 0.003, yCeil + 0.002, (wsZ0 + wsZ1) * 0.5);
     wsGroup.add(leafPivot);
 
-    // 8 cm super-insulated white trapdoor panel (extends local x = -leafW..0, z = -leafD/2..+leafD/2)
-    const panel = makeBox(-leafW, 0, 0, 0.068, -leafD * 0.5, leafD * 0.5, mats.whiteMdf, { castShadow: false, name: 'ws_hatch_leaf' });
+    // 8 cm super-insulated white trapdoor panel (extends local x = 0..leafW, z = -leafD/2..+leafD/2)
+    const panel = makeBox(0, leafW, 0, 0.068, -leafD * 0.5, leafD * 0.5, mats.whiteMdf, { castShadow: false, name: 'ws_hatch_leaf' });
     leafPivot.add(panel);
-    // Subtle recessed brushed-nickel push-latch keyhole ring on underside near West edge
+    // Subtle recessed brushed-nickel push-latch keyhole ring on underside near East edge
     const latch = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.006, 14), mats.brushedNickel);
-    latch.position.set(-leafW + 0.085, -0.002, 0);
+    latch.position.set(leafW - 0.085, -0.002, 0);
     latch.castShadow = false;
     leafPivot.add(latch);
     const latchPin = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.007, 0.004), mats.matteBlack);
-    latchPin.position.set(-leafW + 0.085, -0.003, 0);
+    latchPin.position.set(leafW - 0.085, -0.003, 0);
     leafPivot.add(latchPin);
 
-    // Helper: build one pine ladder section extending along local -X from x=0 to x=-secLen (width ladW=0.38 m along Z)
-    const secLen = 0.957; // 3 × 0.957 = 2.871 m -> at 65° slope reaches exact Y = 3.150 m on Antresola floor!
+    // Helper: build one pine ladder section extending along local +X from x=0 to x=+secLen (width ladW=0.38 m along Z)
+    const secLen = 0.957; // 3 × 0.957 = 2.871 m -> at -65° slope reaches exact Y = 3.150 m at X = 7.00 m!
     const ladW = 0.38;
     const stringerH = 0.072;
     const stringerT = 0.022;
     const buildLadderSection = (parent, len, { addHandrail = false, addFeet = false } = {}) => {
       for (const sz of [-ladW * 0.5, ladW * 0.5]) {
-        parent.add(makeBox(-len, 0, 0, stringerH, sz - stringerT * 0.5, sz + stringerT * 0.5, mats.naturalOak, { castShadow: false }));
+        parent.add(makeBox(0, len, 0, stringerH, sz - stringerT * 0.5, sz + stringerT * 0.5, mats.naturalOak, { castShadow: false }));
       }
       for (let i = 0; i < 4; i++) {
-        const tx = -len * ((i + 0.5) / 4);
+        const tx = len * ((i + 0.5) / 4);
         parent.add(makeBox(tx - 0.042, tx + 0.042, 0.014, 0.042, -ladW * 0.5 + stringerT * 0.5, ladW * 0.5 - stringerT * 0.5, mats.naturalOak, { castShadow: false }));
       }
       for (const sz of [-ladW * 0.5 - 0.014, ladW * 0.5 + 0.014]) {
-        parent.add(makeBox(-len - 0.015, -len + 0.045, 0.01, stringerH - 0.01, sz - 0.004, sz + 0.004, mats.matteBlack, { castShadow: false }));
+        parent.add(makeBox(len - 0.045, len + 0.015, 0.01, stringerH - 0.01, sz - 0.004, sz + 0.004, mats.matteBlack, { castShadow: false }));
       }
       if (addHandrail) {
         const railZ = ladW * 0.5 + 0.032;
-        parent.add(makeBox(-len + 0.08, -0.06, stringerH + 0.06, stringerH + 0.086, railZ - 0.012, railZ + 0.012, fakroRedMat, { castShadow: false }));
-        parent.add(makeBox(-0.10, -0.06, stringerH * 0.5, stringerH + 0.07, railZ - 0.010, railZ + 0.010, fakroRedMat, { castShadow: false }));
-        parent.add(makeBox(-len + 0.08, -len + 0.12, stringerH * 0.5, stringerH + 0.07, railZ - 0.010, railZ + 0.010, fakroRedMat, { castShadow: false }));
+        parent.add(makeBox(0.06, len - 0.08, stringerH + 0.06, stringerH + 0.086, railZ - 0.012, railZ + 0.012, fakroRedMat, { castShadow: false }));
+        parent.add(makeBox(0.06, 0.10, stringerH * 0.5, stringerH + 0.07, railZ - 0.010, railZ + 0.010, fakroRedMat, { castShadow: false }));
+        parent.add(makeBox(len - 0.12, len - 0.08, stringerH * 0.5, stringerH + 0.07, railZ - 0.010, railZ + 0.010, fakroRedMat, { castShadow: false }));
       }
       if (addFeet) {
         for (const sz of [-ladW * 0.5, ladW * 0.5]) {
-          parent.add(makeBox(-len - 0.016, -len + 0.025, -0.005, stringerH + 0.005, sz - 0.016, sz + 0.016, fakroRedMat, { castShadow: false }));
+          parent.add(makeBox(len - 0.025, len + 0.016, -0.005, stringerH + 0.005, sz - 0.016, sz + 0.016, fakroRedMat, { castShadow: false }));
         }
       }
     };
 
     const sec1Group = new THREE.Group();
-    sec1Group.position.set(-0.04, 0.072, 0);
+    sec1Group.position.set(0.04, 0.072, 0);
     leafPivot.add(sec1Group);
     buildLadderSection(sec1Group, secLen, { addHandrail: true });
 
     const sec2Pivot = new THREE.Group();
-    sec2Pivot.position.set(-secLen, stringerH, 0);
+    sec2Pivot.position.set(secLen, stringerH, 0);
     sec1Group.add(sec2Pivot);
     const sec2Inner = new THREE.Group();
     sec2Inner.position.set(0, -stringerH, 0);
@@ -2471,7 +2471,7 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
     buildLadderSection(sec2Inner, secLen);
 
     const sec3Pivot = new THREE.Group();
-    sec3Pivot.position.set(-secLen, 0, 0);
+    sec3Pivot.position.set(secLen, 0, 0);
     sec2Inner.add(sec3Pivot);
     buildLadderSection(sec3Pivot, secLen, { addFeet: true });
 
@@ -2481,9 +2481,9 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
       const pLeaf = smooth(clamp01(t / 0.42));
       const pSec2 = smooth(clamp01((t - 0.28) / 0.44));
       const pSec3 = smooth(clamp01((t - 0.54) / 0.46));
-      leafPivot.rotation.z = pLeaf * THREE.MathUtils.degToRad(115);
-      sec2Pivot.rotation.z = -(1 - pSec2) * Math.PI;
-      sec3Pivot.rotation.z = (1 - pSec3) * Math.PI;
+      leafPivot.rotation.z = -pLeaf * THREE.MathUtils.degToRad(65); // 0° -> -65° (top ladder faces UP-EAST!)
+      sec2Pivot.rotation.z = (1 - pSec2) * Math.PI;                 // +180° -> 0°
+      sec3Pivot.rotation.z = -(1 - pSec3) * Math.PI;                // -180° -> 0°
     };
     applyAtticLadderPose(0);
 

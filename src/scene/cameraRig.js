@@ -519,8 +519,8 @@ export class CameraRig {
         const pz = this.camera.position.z;
         const inAtticBounds = px >= az.minX && px <= az.maxX && pz >= az.minZ && pz <= az.maxZ;
         const isMidLadder = yNow > 3.30 && yNow < 5.80;
-        const canClimbFromPietro = yNow >= 2.85 && yNow <= 3.35 && px >= 7.35;
-        const canDescendFromStrych = yNow >= 5.75 && px <= 6.25;
+        const canClimbFromPietro = yNow >= 2.85 && yNow <= 3.35 && px >= 6.75;
+        const canDescendFromStrych = yNow >= 5.75 && px <= 6.15;
         if (inAtticBounds && (isMidLadder || canClimbFromPietro || canDescendFromStrych)) {
           onAtticLadder = true;
           const targetY = az.getY(px, pz, yNow);
@@ -592,7 +592,7 @@ export class CameraRig {
       if (isIndoors) {
         const inDoubleVoid = px >= 7.75 && px <= 15.15 && pz >= 0.0 && pz <= 5.35;
         const inOpenHatch = this.atticZone && this.store.get().openables?.[this.atticZone.openableId]
-          && px >= 5.65 && px <= 7.05 && pz >= 2.85 && pz <= 3.70;
+          && px >= 5.65 && px <= 7.25 && pz >= 2.85 && pz <= 3.70;
         let maxCamY;
         if (this.currentFloorY >= 4.6 || inOpenHatch) {
           maxCamY = 8.62 - Math.abs(pz - 4.075) * 0.62487; // 32° gable roof underside clearance
