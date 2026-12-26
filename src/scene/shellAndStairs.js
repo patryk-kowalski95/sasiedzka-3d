@@ -2019,7 +2019,7 @@ function buildFloorsAndSlab({ parterGroup, pietroGroup, mats }) {
     [10.98, 11.10, 7.05, 7.95, 'oakHerringbone'], // Master Bath secret door
     [14.10, 15.00, 4.47, 4.59, 'oakHerringbone'], // Master Closet R45 arch
     [3.38, 3.50, 2.28, 3.18, 'oakHerringbone'], // OOS NW door (02.pdf)
-    [3.38, 3.50, 4.25, 5.15, 'oakHerringbone'], // OOS SW door
+    [3.38, 3.50, 4.40, 5.30, 'oakHerringbone'], // OOS SW door (opening Z=4.40..5.30)
     [4.20, 5.10, 2.01, 2.13, 'oakHerringbone'], // Schowek door (02.pdf)
     [6.35, 7.25, 4.05, 4.17, 'oakHerringbone'], // Gabinet door
     [8.98, 9.88, 4.05, 4.17, 'oakHerringbone'], // Pralnia door (02.pdf)

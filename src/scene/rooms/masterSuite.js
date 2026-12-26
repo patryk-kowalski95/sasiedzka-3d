@@ -1045,13 +1045,13 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   });
   const fCons = new THREE.Group();
   fCons.name = 'MasterFootConsole';
-  fCons.position.set(13.25, Y0, 4.78);
+  fCons.position.set(13.29, Y0, 4.74); // 100x30 cm, 39 cm from corridor, flush to North wall Z=4.59 (sheet 04)
   g.add(fCons);
 
   // Rounded-end glossy olive top deck (1.00 x 0.055 x 0.30 m at Y_rel = 0.745..0.80)
-  addBox(fCons, 0.90, 0.055, 0.30, glossOliveMat, 0, 0.772, 0);
-  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, -0.45, 0.772, 0);
-  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, 0.45, 0.772, 0);
+  addBox(fCons, 0.70, 0.055, 0.30, glossOliveMat, 0, 0.772, 0);
+  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, -0.35, 0.772, 0);
+  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, 0.35, 0.772, 0);
 
   // Thicker asymmetric tubular U-legs (r = 0.036 m): West leg parallel to Z, East leg parallel to X (bottom stretcher REMOVED!)
   const westLegPts = [

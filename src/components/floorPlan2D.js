@@ -1168,7 +1168,7 @@ export function createFloorPlan2D({ svgEl, store, sockets = [] }) {
       el('rect', { x: 812, y: 632, width: 96, height: 183, fill: 'rgba(124,196,245,0.08)' }, g);
       el('line', { x1: 812, y1: 632, x2: 908, y2: 815, opacity: '0.28' }, g);
       el('line', { x1: 908, y1: 632, x2: 812, y2: 815, opacity: '0.28' }, g);
-      el('rect', { x: 821, y: 672, width: 6, height: 100, rx: 2, fill: 'rgba(148,163,184,0.28)' }, g); // Linear drain
+      el('rect', { x: 857, y: 672, width: 6, height: 100, rx: 2, fill: 'rgba(148,163,184,0.28)' }, g); // Linear drain
       el('circle', { cx: 850, cy: 720, r: 8, fill: 'none', opacity: '0.65' }, g); // Rainhead
       // Clear glass enclosure on East side of shower (X=908): fixed Z=740..815, hinged door Z=660..740
       el('line', { x1: 908, y1: 740, x2: 908, y2: 815, stroke: '#7cc4f5', 'stroke-width': 2.2 }, g);

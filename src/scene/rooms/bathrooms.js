@@ -309,7 +309,7 @@ function buildShowerColumn(parent, x, yFloor, z, facingDir, mats, rainHeadH = 2.
   g.rotation.y = rotMap[facingDir] ?? 0;
 
   // Thermostatic bar mixer at Y = 1.05
-  const mixerY = 1.05;
+  const mixerY = 1.10; // 110 cm per WOD-KAN sheets 15/16
   // Two wall rosettes + unions
   for (const sx of [-0.075, 0.075]) {
     const ros = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.014, 16), mats.brushedNickel);
@@ -967,7 +967,8 @@ function buildParterBathroom(mats, interactives, extraMats) {
   buildAmenityBottles(group, 3.80, nicheY0 + 0.014, 7.95, mats, extraMats.amberGlass);
 
   // Curbless terrazzo floor linear drain (80 cm)
-  buildLinearDrain(group, 3.64, Y0, 7.70, 0.80, 'z', mats);
+  // Linear drain 80 cm along X, centered in shower axis (X = 3.08, 47 cm from South wall -> Z = 7.68) per WOD-KAN sheet 15
+  buildLinearDrain(group, 3.08, Y0, 7.68, 0.80, 'x', mats);
 
   // Exposed brushed-nickel thermostatic shower column swapped to Z = 7.65 (rainhead at Y = 2.20)
   buildShowerColumn(group, wetX, Y0, 7.65, '-x', mats, 2.20);
@@ -1831,8 +1832,8 @@ function buildMasterBathroom(mats, interactives, extraMats) {
   // North tiled G-K hydro niche wall (Z = 6.10..6.32, X = 8.12..9.08, depth 22 cm)
   // Full-height shower niche flush to East edge (X = 8.74..9.06), starting at Y = 3.65 and running OPEN all the way to ceiling Y = 5.75!
   const nhZ1 = 6.32;
-  const bayX0 = 8.74, bayX1 = 9.06;
-  const bayY0 = 3.65;
+  const bayX0 = 8.74, bayX1 = 8.98; // 62 | 24 niche | 10 cm East G-K jamb (sheet 08)
+  const bayY0 = 3.82; // lower closed part 67 cm, open niche above (193 cm)
   // Base ledge below niche (Y = 3.15..3.65)
   addBoxBounds(group, X0, 9.08, Y0, bayY0, Z0, nhZ1, mats.tileWaveMoodyBlue);
   // Solid tiled pier West of niche (X = 8.12..8.74, Y = 3.65..5.55) + white band (5.55..5.75) + scalloped top
@@ -1857,8 +1858,11 @@ function buildMasterBathroom(mats, interactives, extraMats) {
   buildAmenityBottles(group, 8.85, 3.99, 6.21, mats, extraMats.amberGlass);
   buildAmenityBottles(group, 8.87, 4.35, 6.21, mats, extraMats.amberGlass);
 
+  // Full-height G-K return arm (X = 8.98..9.08, Z = 6.32..6.60) closing the shower from the 30 cm hanging cabinet (sheet 04/08)
+  addBoxBounds(group, bayX1, 9.08, Y0, TILE_TOP, nhZ1, 6.60, mats.tileWaveMoodyBlue);
+  addBoxBounds(group, bayX1, 9.08, TILE_TOP, Y1, nhZ1, 6.60, mats.wallWhite);
   // Linear floor drain (100 cm, lifted +2 mm above floor_f_laz_master Y=3.152 to avoid z-shimmer)
-  buildLinearDrain(group, 8.24, Y0 + 0.002, 7.22, 1.00, 'z', mats);
+  buildLinearDrain(group, 8.60, Y0 + 0.002, 7.22, 1.00, 'z', mats); // shower axis X = 8.60 (48 cm from West wall) per WOD-KAN sheet 16
 
   // Exposed brushed-nickel thermostatic rain shower column on West wall (X = 8.14, Z = 7.20)
   buildShowerColumn(group, X0 + T, Y0, 7.20, '+x', mats, 2.20);
