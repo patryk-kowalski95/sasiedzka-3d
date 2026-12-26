@@ -29,6 +29,7 @@ export class CameraRig {
     this.keys = new Set();
     this.colliders = [];   // { floor, minX, maxX, minZ, maxZ, yMin, yMax }
     this.stairZone = null; // { minX, maxX, minZ, maxZ, getY(x,z) }
+    this.atticZone = null; // { minX, maxX, minZ, maxZ, openableId, getY(x,z) }
     this.currentFloorY = 0;
     this.pointerLocked = false;
     this.crouchToggle = false;
@@ -72,9 +73,10 @@ export class CameraRig {
     );
   }
 
-  setNavigationData({ colliders = [], stairZone = null }) {
+  setNavigationData({ colliders = [], stairZone = null, atticZone = null }) {
     this.colliders = colliders;
     this.stairZone = stairZone;
+    this.atticZone = atticZone;
   }
 
   jumpToPreset(preset, instant = false) {
@@ -103,7 +105,7 @@ export class CameraRig {
     this.crouchAmount = 0;
     this.jumpOffset = 0;
     this.jumpVel = 0;
-    this.currentFloorY = floor === 'pietro' ? 3.15 : 0;
+    this.currentFloorY = floor === 'strych' ? 5.95 : floor === 'pietro' ? 3.15 : 0;
     const eye = this.store.get().eyeHeight || 1.66;
     this.camera.position.set(spawnPos[0], this.currentFloorY + eye, spawnPos[2]);
     this.yaw = yaw;
@@ -121,7 +123,7 @@ export class CameraRig {
     this.crouchAmount = 0;
     this.jumpOffset = 0;
     this.jumpVel = 0;
-    this.currentFloorY = floor === 'pietro' ? 3.15 : 0;
+    this.currentFloorY = floor === 'strych' ? 5.95 : floor === 'pietro' ? 3.15 : 0;
     const eye = this.store.get().eyeHeight || 1.66;
     this.camera.position.set(spawnPos[0], this.currentFloorY + eye, spawnPos[2]);
     this.yaw = yaw;
@@ -508,8 +510,29 @@ export class CameraRig {
         this.camera.position.z = res.z;
       }
 
-      // Walkable stairs elevation interpolation (guarded by currentFloorY so neither floor can teleport)
-      if (this.stairZone) {
+      // Walkable stairs & unfolding Fakro attic ladder elevation interpolation
+      const yNow = this.currentFloorY;
+      let onAtticLadder = false;
+      if (this.atticZone && this.store.get().openables?.[this.atticZone.openableId]) {
+        const az = this.atticZone;
+        const px = this.camera.position.x;
+        const pz = this.camera.position.z;
+        const inAtticBounds = px >= az.minX && px <= az.maxX && pz >= az.minZ && pz <= az.maxZ;
+        const isMidLadder = yNow > 3.30 && yNow < 5.80;
+        const canClimbFromPietro = yNow >= 2.85 && yNow <= 3.35 && px >= 7.35;
+        const canDescendFromStrych = yNow >= 5.75 && px <= 6.25;
+        if (inAtticBounds && (isMidLadder || canClimbFromPietro || canDescendFromStrych)) {
+          onAtticLadder = true;
+          const targetY = az.getY(px, pz, yNow);
+          this.currentFloorY += (targetY - this.currentFloorY) * Math.min(1, dt * 10);
+          const nextFloor = this.currentFloorY > 4.6 ? 'strych' : 'pietro';
+          if (this.store.get().fpsFloor !== nextFloor) {
+            this.store.set({ fpsFloor: nextFloor });
+          }
+        }
+      }
+
+      if (!onAtticLadder && this.stairZone) {
         const sz = this.stairZone;
         const px = this.camera.position.x;
         const pz = this.camera.position.z;
@@ -519,7 +542,7 @@ export class CameraRig {
         const y = this.currentFloorY;
         const isMidStair = y > 0.2 && y < 2.95;
         const canEngageFromParter = y < 0.35 && px >= midX && pz >= 2.25;
-        const canEngageFromPietro = y >= 1.5 && px < midX;
+        const canEngageFromPietro = y >= 1.5 && y < 4.6 && px < midX;
 
         if (inBounds && (isMidStair || canEngageFromParter || canEngageFromPietro)) {
           const targetY = sz.getY(px, pz, y);
@@ -531,15 +554,15 @@ export class CameraRig {
             this.store.set({ fpsFloor: nextFloor });
           }
         } else {
-          // Settle cleanly onto Parter (0.0) or Piętro (3.15) when outside engaged stair flight
-          const floorTarget = y >= 1.5 ? 3.15 : 0;
+          // Settle cleanly onto Parter (0.0), Piętro (3.15), or Strych (5.95) when outside engaged flight
+          const floorTarget = y >= 4.6 ? 5.95 : y >= 1.5 ? 3.15 : 0;
           if (Math.abs(this.currentFloorY - floorTarget) > 0.0005) {
             this.currentFloorY += (floorTarget - this.currentFloorY) * Math.min(1, dt * 12);
             if (Math.abs(this.currentFloorY - floorTarget) < 0.002) {
               this.currentFloorY = floorTarget;
             }
           }
-          const nextFloor = this.currentFloorY > 1.6 ? 'pietro' : 'parter';
+          const nextFloor = this.currentFloorY > 4.6 ? 'strych' : this.currentFloorY > 1.6 ? 'pietro' : 'parter';
           if (this.store.get().fpsFloor !== nextFloor) {
             this.store.set({ fpsFloor: nextFloor });
           }
@@ -562,13 +585,22 @@ export class CameraRig {
       const eye = baseEye + (crouchEye - baseEye) * this.crouchAmount;
       let camY = this.currentFloorY + eye + this.jumpOffset;
 
-      // Ceiling safety cap inside house footprint (Parter <= 2.65 m except Salon double-height void; Piętro <= 5.60 m)
+      // Ceiling safety cap inside house footprint (Parter <= 2.65 m; Piętro <= 5.60 m unless climbing open hatch; Strych sloped 32° roof)
       const px = this.camera.position.x;
       const pz = this.camera.position.z;
       const isIndoors = px > -0.20 && px < 15.35 && pz > -0.20 && pz < 8.35;
       if (isIndoors) {
         const inDoubleVoid = px >= 7.75 && px <= 15.15 && pz >= 0.0 && pz <= 5.35;
-        const maxCamY = (this.currentFloorY >= 1.5 || inDoubleVoid) ? 5.60 : 2.65;
+        const inOpenHatch = this.atticZone && this.store.get().openables?.[this.atticZone.openableId]
+          && px >= 5.65 && px <= 7.05 && pz >= 2.85 && pz <= 3.70;
+        let maxCamY;
+        if (this.currentFloorY >= 4.6 || inOpenHatch) {
+          maxCamY = 8.62 - Math.abs(pz - 4.075) * 0.62487; // 32° gable roof underside clearance
+        } else if (this.currentFloorY >= 1.5 || inDoubleVoid) {
+          maxCamY = 5.60;
+        } else {
+          maxCamY = 2.65;
+        }
         if (camY > maxCamY) {
           camY = maxCamY;
           this.jumpOffset = Math.max(0, maxCamY - (this.currentFloorY + eye));

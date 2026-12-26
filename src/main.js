@@ -310,6 +310,7 @@ function boot() {
     pietroRoot,
     shell.ceilingParterGroup,
     shell.ceilingPietroGroup,
+    shell.atticGroup,
     shell.roofGroup
   );
 
@@ -535,6 +536,17 @@ function boot() {
       z1: STAIRCASE.z1,
       getY: STAIRCASE.getY,
     },
+    atticZone: {
+      openableId: 'pietro_ws_attic_hatch',
+      minX: 5.65,
+      maxX: 8.35,
+      minZ: 2.90,
+      maxZ: 3.66,
+      getY: (px) => {
+        const t = Math.max(0, Math.min(1, (8.12 - px) / (8.12 - 5.95)));
+        return 3.15 + t * (5.95 - 3.15);
+      },
+    },
   });
   cameraRig.jumpToPreset(CAMERA_PRESETS[0], true);
 
@@ -639,11 +651,15 @@ function boot() {
     parterRoot.visible = showParter;
     pietroRoot.visible = showPietro;
 
-    // Ceilings & Roof visibility
+    // Ceilings, Attic & Roof visibility
     const showCeils = state.showCeilings || state.fpsMode;
+    const inAttic = state.fpsMode && state.fpsFloor === 'strych';
     shell.ceilingParterGroup.visible = showCeils && showParter;
     shell.ceilingPietroGroup.visible = showCeils && showPietro;
-    shell.roofGroup.visible = state.showCeilings && state.floorFilter === 'all' && !state.fpsMode;
+    if (shell.atticGroup) {
+      shell.atticGroup.visible = (showCeils && showPietro) || inAttic;
+    }
+    shell.roofGroup.visible = (state.showCeilings && state.floorFilter === 'all' && !state.fpsMode) || inAttic;
 
     // Environment intensity & tone mapping calibrated to warm editorial renders
     if (state.timeOfDay === 'day') {

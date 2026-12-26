@@ -232,7 +232,7 @@ export function initHUD({ store, cameraRig, interactives, floorPlan2D }) {
     if (st.viewMode === '2d') {
       store.set({ viewMode: '3d' });
     }
-    const floor = st.fpsFloor === 'pietro' ? 'pietro' : 'parter';
+    const floor = st.fpsFloor === 'strych' ? 'strych' : st.fpsFloor === 'pietro' ? 'pietro' : 'parter';
     const spawn = FPS_SPAWNS[floor];
     cameraRig.enterFPS(spawn.pos, spawn.yaw, floor);
   });
@@ -247,10 +247,10 @@ export function initHUD({ store, cameraRig, interactives, floorPlan2D }) {
     }
   });
 
-  // FPS Floor teleport toggle
+  // FPS Floor teleport toggle (cycles Parter -> Piętro -> Strych -> Parter)
   btnFpsFloorToggle?.addEventListener('click', () => {
     const st = store.get();
-    const nextFloor = st.fpsFloor === 'pietro' ? 'parter' : 'pietro';
+    const nextFloor = st.fpsFloor === 'parter' ? 'pietro' : st.fpsFloor === 'pietro' ? 'strych' : 'parter';
     const spawn = FPS_SPAWNS[nextFloor];
     cameraRig.teleportFPSFloor(nextFloor, spawn.pos, spawn.yaw);
   });
@@ -420,9 +420,11 @@ export function initHUD({ store, cameraRig, interactives, floorPlan2D }) {
       }
     }
     if (btnFpsFloorToggle) {
-      btnFpsFloorToggle.textContent = state.fpsFloor === 'pietro'
+      btnFpsFloorToggle.textContent = state.fpsFloor === 'strych'
         ? 'Przenieś na Parter'
-        : 'Przenieś na Piętro';
+        : state.fpsFloor === 'pietro'
+          ? 'Przenieś na Strych'
+          : 'Przenieś na Piętro';
     }
 
     // Toggle pills

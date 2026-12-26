@@ -6,7 +6,7 @@ export class InteractiveRegistry {
     this.hitMeshes = [];        // meshes with userData.interactive
   }
 
-  registerOpenable({ id, label, type = 'hingeY', object, openVal, closedVal = 0, axis = 'y', hitMeshes = [] }) {
+  registerOpenable({ id, label, type = 'hingeY', object, openVal, closedVal = 0, axis = 'y', hitMeshes = [], onUpdate = null }) {
     const entry = {
       id,
       label,
@@ -15,6 +15,7 @@ export class InteractiveRegistry {
       openVal,
       closedVal,
       axis,
+      onUpdate,
       current: 0, // normalized 0..1
       target: 0,
     };
@@ -94,6 +95,8 @@ export class InteractiveRegistry {
         entry.object.position.z = val;
       } else if (entry.type === 'slideY') {
         entry.object.position.y = val;
+      } else if (entry.type === 'custom' && typeof entry.onUpdate === 'function') {
+        entry.onUpdate(entry.current);
       }
     }
     return moved;

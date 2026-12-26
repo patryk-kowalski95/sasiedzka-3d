@@ -2388,14 +2388,14 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
     const frameT = 0.024;
     const trimW = 0.036;
     const atticDarkMat = new THREE.MeshStandardMaterial({ color: 0x1d1c1a, roughness: 0.96, metalness: 0 });
+    const fakroRedMat = new THREE.MeshStandardMaterial({ color: 0xb92b27, roughness: 0.42, metalness: 0.35 });
 
-    // 1) Pine-wood interior box lining inside the 18 cm RC slab cutout + dark attic shaft cap above
-    wsGroup.add(makeBox(wsX0, wsX0 + frameT, yCeil, yBoxTop, wsZ0, wsZ1, mats.naturalOak, { castShadow: false }));
-    wsGroup.add(makeBox(wsX1 - frameT, wsX1, yCeil, yBoxTop, wsZ0, wsZ1, mats.naturalOak, { castShadow: false }));
-    wsGroup.add(makeBox(wsX0 + frameT, wsX1 - frameT, yCeil, yBoxTop, wsZ0, wsZ0 + frameT, mats.naturalOak, { castShadow: false }));
-    wsGroup.add(makeBox(wsX0 + frameT, wsX1 - frameT, yCeil, yBoxTop, wsZ1 - frameT, wsZ1, mats.naturalOak, { castShadow: false }));
-    // Dark cold-attic interior cap above opening so looking up when open shows real attic depth
-    wsGroup.add(makeBox(wsX0 - 0.04, wsX1 + 0.04, yBoxTop, yBoxTop + 0.03, wsZ0 - 0.04, wsZ1 + 0.04, atticDarkMat, { castShadow: false }));
+    // 1) Pine-wood interior box lining inside the 20 cm RC slab cutout (open straight up into walkable attic!)
+    const yAtticFloor = 5.95;
+    wsGroup.add(makeBox(wsX0, wsX0 + frameT, yCeil, yAtticFloor, wsZ0, wsZ1, mats.naturalOak, { castShadow: false }));
+    wsGroup.add(makeBox(wsX1 - frameT, wsX1, yCeil, yAtticFloor, wsZ0, wsZ1, mats.naturalOak, { castShadow: false }));
+    wsGroup.add(makeBox(wsX0 + frameT, wsX1 - frameT, yCeil, yAtticFloor, wsZ0, wsZ0 + frameT, mats.naturalOak, { castShadow: false }));
+    wsGroup.add(makeBox(wsX0 + frameT, wsX1 - frameT, yCeil, yAtticFloor, wsZ1 - frameT, wsZ1, mats.naturalOak, { castShadow: false }));
 
     // 2) Flush GK-integrated perimeter shadow-gap reveal ("właz zlicowany z płytą G-K", crisp 4 mm recessed reveal at Y=5.749..5.756)
     const gapW = 0.005;
@@ -2404,55 +2404,98 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
     wsGroup.add(makeBox(wsX0, wsX0 + gapW, yCeil - 0.001, yCeil + 0.006, wsZ0 + gapW, wsZ1 - gapW, atticDarkMat, { castShadow: false }));
     wsGroup.add(makeBox(wsX1 - gapW, wsX1, yCeil - 0.001, yCeil + 0.006, wsZ0 + gapW, wsZ1 - gapW, atticDarkMat, { castShadow: false }));
 
-    // 3) Interactive Hinged White Thermo-Insulated Trapdoor Leaf + 3-Section Folded Pine Attic Ladder
-    //    Pivots along South edge (Z = wsZ1 - frameT = 3.756); negative rotation.x swings North edge DOWN into corridor!
-    const leafW = (wsX1 - wsX0) - frameT * 2 - 0.006; // 1.146 m
-    const leafD = (wsZ1 - wsZ0) - frameT * 2 - 0.006; // 0.646 m
+    // 3) Interactive Fakro LWT Super Thermo 70×120 cm (H=280 cm) 3-Section Unfolding Pine Attic Ladder
+    //    Hinged on EAST short edge (X = wsX1 - frameT - 0.003 = 6.915, Z = 3.28):
+    //    - Closed (t=0): insulated 8 cm white hatch flush with ceiling; 3 ladder sections stacked neatly in Z-accordion on top.
+    //    - Open (t=1): hatch swings 115° (65° slope down-East into Antresola), sections 2 & 3 unfold smoothly all the way
+    //      down to the Antresola floor (X = 8.13, Y = 3.15, Z = 3.09..3.47) with red Fakro LXH handrail & rubber foot caps!
+    const leafW = (wsX1 - wsX0) - frameT * 2 - 0.006; // 1.146 m (along X)
+    const leafD = (wsZ1 - wsZ0) - frameT * 2 - 0.006; // 0.646 m (along Z)
     const leafPivot = new THREE.Group();
     leafPivot.name = 'ws_attic_hatch_pivot';
-    leafPivot.position.set((wsX0 + wsX1) * 0.5, yCeil + 0.002, wsZ1 - frameT - 0.003);
+    leafPivot.position.set(wsX1 - frameT - 0.003, yCeil + 0.002, (wsZ0 + wsZ1) * 0.5);
     wsGroup.add(leafPivot);
 
-    // Insulated white trapdoor panel (4.2 cm thick, extends local z = -leafD..0)
-    const panel = makeBox(-leafW * 0.5, leafW * 0.5, 0, 0.042, -leafD, 0, mats.whiteMdf, { castShadow: false, name: 'ws_hatch_leaf' });
+    // 8 cm super-insulated white trapdoor panel (extends local x = -leafW..0, z = -leafD/2..+leafD/2)
+    const panel = makeBox(-leafW, 0, 0, 0.068, -leafD * 0.5, leafD * 0.5, mats.whiteMdf, { castShadow: false, name: 'ws_hatch_leaf' });
     leafPivot.add(panel);
-    // Subtle recessed brushed-nickel push-latch keyhole ring on underside near North edge
+    // Subtle recessed brushed-nickel push-latch keyhole ring on underside near West edge
     const latch = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.006, 14), mats.brushedNickel);
-    latch.position.set(0, -0.002, -leafD + 0.085);
+    latch.position.set(-leafW + 0.085, -0.002, 0);
     latch.castShadow = false;
     leafPivot.add(latch);
-    const latchPin = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.007, 0.012), mats.matteBlack);
-    latchPin.position.set(0, -0.003, -leafD + 0.085);
+    const latchPin = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.007, 0.004), mats.matteBlack);
+    latchPin.position.set(-leafW + 0.085, -0.003, 0);
     leafPivot.add(latchPin);
 
-    // 3-Section Folded Pine-Wood Attic Ladder mounted on TOP face of trapdoor (visible immediately when opened!)
+    // Helper: build one pine ladder section extending along local -X from x=0 to x=-secLen (width ladW=0.38 m along Z)
+    const secLen = 0.957; // 3 × 0.957 = 2.871 m -> at 65° slope reaches exact Y = 3.150 m on Antresola floor!
     const ladW = 0.38;
-    const ladL = 0.96;
-    for (let tier = 0; tier < 3; tier++) {
-      const ty0 = 0.046 + tier * 0.068;
-      // Twin longitudinal pine side stringers (oriented along X inside the 120 cm hatch)
+    const stringerH = 0.072;
+    const stringerT = 0.022;
+    const buildLadderSection = (parent, len, { addHandrail = false, addFeet = false } = {}) => {
       for (const sz of [-ladW * 0.5, ladW * 0.5]) {
-        leafPivot.add(makeBox(-ladL * 0.5, ladL * 0.5, ty0, ty0 + 0.056, -leafD * 0.5 + sz - 0.012, -leafD * 0.5 + sz + 0.012, mats.naturalOak, { castShadow: false }));
+        parent.add(makeBox(-len, 0, 0, stringerH, sz - stringerT * 0.5, sz + stringerT * 0.5, mats.naturalOak, { castShadow: false }));
       }
-      // 3 anti-slip pine treads per folded ladder segment
-      for (const tx of [-0.32, 0.0, 0.32]) {
-        leafPivot.add(makeBox(tx - 0.040, tx + 0.040, ty0 + 0.016, ty0 + 0.042, -leafD * 0.5 - ladW * 0.5 + 0.012, -leafD * 0.5 + ladW * 0.5 - 0.012, mats.naturalOak, { castShadow: false }));
+      for (let i = 0; i < 4; i++) {
+        const tx = -len * ((i + 0.5) / 4);
+        parent.add(makeBox(tx - 0.042, tx + 0.042, 0.014, 0.042, -ladW * 0.5 + stringerT * 0.5, ladW * 0.5 - stringerT * 0.5, mats.naturalOak, { castShadow: false }));
       }
-    }
-    // Twin matte-black steel folding pivot brackets & red/black safety handrail bar
-    for (const sx of [-0.47, 0.47]) {
-      leafPivot.add(makeBox(sx - 0.012, sx + 0.012, 0.042, 0.245, -leafD * 0.5 - ladW * 0.5 - 0.016, -leafD * 0.5 - ladW * 0.5 - 0.004, mats.matteBlack, { castShadow: false }));
-      leafPivot.add(makeBox(sx - 0.012, sx + 0.012, 0.042, 0.245, -leafD * 0.5 + ladW * 0.5 + 0.004, -leafD * 0.5 + ladW * 0.5 + 0.016, mats.matteBlack, { castShadow: false }));
-    }
+      for (const sz of [-ladW * 0.5 - 0.014, ladW * 0.5 + 0.014]) {
+        parent.add(makeBox(-len - 0.015, -len + 0.045, 0.01, stringerH - 0.01, sz - 0.004, sz + 0.004, mats.matteBlack, { castShadow: false }));
+      }
+      if (addHandrail) {
+        const railZ = ladW * 0.5 + 0.032;
+        parent.add(makeBox(-len + 0.08, -0.06, stringerH + 0.06, stringerH + 0.086, railZ - 0.012, railZ + 0.012, fakroRedMat, { castShadow: false }));
+        parent.add(makeBox(-0.10, -0.06, stringerH * 0.5, stringerH + 0.07, railZ - 0.010, railZ + 0.010, fakroRedMat, { castShadow: false }));
+        parent.add(makeBox(-len + 0.08, -len + 0.12, stringerH * 0.5, stringerH + 0.07, railZ - 0.010, railZ + 0.010, fakroRedMat, { castShadow: false }));
+      }
+      if (addFeet) {
+        for (const sz of [-ladW * 0.5, ladW * 0.5]) {
+          parent.add(makeBox(-len - 0.016, -len + 0.025, -0.005, stringerH + 0.005, sz - 0.016, sz + 0.016, fakroRedMat, { castShadow: false }));
+        }
+      }
+    };
+
+    const sec1Group = new THREE.Group();
+    sec1Group.position.set(-0.04, 0.072, 0);
+    leafPivot.add(sec1Group);
+    buildLadderSection(sec1Group, secLen, { addHandrail: true });
+
+    const sec2Pivot = new THREE.Group();
+    sec2Pivot.position.set(-secLen, stringerH, 0);
+    sec1Group.add(sec2Pivot);
+    const sec2Inner = new THREE.Group();
+    sec2Inner.position.set(0, -stringerH, 0);
+    sec2Pivot.add(sec2Inner);
+    buildLadderSection(sec2Inner, secLen);
+
+    const sec3Pivot = new THREE.Group();
+    sec3Pivot.position.set(-secLen, 0, 0);
+    sec2Inner.add(sec3Pivot);
+    buildLadderSection(sec3Pivot, secLen, { addFeet: true });
+
+    const applyAtticLadderPose = (t) => {
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const smooth = (v) => v * v * (3 - 2 * v);
+      const pLeaf = smooth(clamp01(t / 0.42));
+      const pSec2 = smooth(clamp01((t - 0.28) / 0.44));
+      const pSec3 = smooth(clamp01((t - 0.54) / 0.46));
+      leafPivot.rotation.z = pLeaf * THREE.MathUtils.degToRad(115);
+      sec2Pivot.rotation.z = -(1 - pSec2) * Math.PI;
+      sec3Pivot.rotation.z = (1 - pSec3) * Math.PI;
+    };
+    applyAtticLadderPose(0);
 
     if (interactives) {
       interactives.registerOpenable({
         id: 'pietro_ws_attic_hatch',
-        label: 'Wyłaz strychowy WS 70×120 cm ze schodami (Korytarz Piętro)',
-        type: 'hingeX',
+        label: 'Schody strychowe Fakro LWT 70×120 (otwórz, aby wejść na strych)',
+        type: 'custom',
         object: leafPivot,
         closedVal: 0,
-        openVal: -1.16, // Swings North edge smoothly DOWNWARD into corridor (~66 deg) revealing folded pine ladder!
+        openVal: 1,
+        onUpdate: applyAtticLadderPose,
       });
     }
   }
@@ -2640,6 +2683,168 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
     addCorridorPaintSkin(3.501, 3.503, cwY0, cwY1, 5.30, 5.35, ceilWaveGreenMat, 'wall_pietro_corr_green_w_s');
     addCorridorPaintSkin(3.501, 3.503, doorTopY, cwY1, 4.40, 5.30, ceilWaveGreenMat, 'wall_pietro_corr_green_w_lintel');
   }
+}
+
+/**
+ * Builds the walkable unheated storage attic ("Strych", Y = 5.95..8.83 m):
+ * OSB-3 floor deck with cutout around the 70×120 Fakro hatch, Fakro LXB-U pine guardrail,
+ * exposed timber roof structure (rafters, collar ties, ridge beam, purlins), NW chimney + EPP ducts,
+ * PE-Flex Ø75 bundles, seasonal storage shelves/bins, warm LED work lights, and FPS colliders.
+ */
+function buildAttic({ atticGroup, colliders, mats, interactives }) {
+  const yFloor = 5.95;
+  const ridgeZ = HOUSE.D * 0.5; // 4.075 m
+  const ridgeY = 8.80;
+  const pitchRad = THREE.MathUtils.degToRad(LEVELS.ROOF_PITCH_DEG); // 32 deg
+  const tanP = Math.tan(pitchRad);
+
+  const osbMat = new THREE.MeshStandardMaterial({ color: 0xc5a26d, roughness: 0.88, metalness: 0.0 });
+  const timberMat = new THREE.MeshStandardMaterial({ color: 0xb78b54, roughness: 0.82, metalness: 0.0 });
+  const roofLiningMat = new THREE.MeshStandardMaterial({ color: 0xd9d2c5, roughness: 0.94, metalness: 0.0, side: THREE.DoubleSide });
+  const eppMat = new THREE.MeshStandardMaterial({ color: 0x4a4d52, roughness: 0.90, metalness: 0.02 });
+  const peFlexMat = new THREE.MeshStandardMaterial({ color: 0x3b8a6b, roughness: 0.55, metalness: 0.08 });
+  const boxCardboardMat = new THREE.MeshStandardMaterial({ color: 0xb89668, roughness: 0.86, metalness: 0.0 });
+  const boxBinMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.52, metalness: 0.12 });
+  const ledMat = new THREE.MeshStandardMaterial({ color: 0xfff7e2, emissive: 0xffefc8, emissiveIntensity: 1.4, roughness: 0.3 });
+
+  const registerAtticInfo = (id, label, buildFn) => {
+    const grp = new THREE.Group();
+    grp.name = id;
+    buildFn(grp);
+    atticGroup.add(grp);
+    interactives?.registerInfo?.({ id, label, object: grp });
+    return grp;
+  };
+
+  // 1. OSB-3 Walkable Floor Deck (Y = 5.91..5.95) cleanly split around hatch (X=5.75..6.95, Z=2.93..3.63) & Salon void (X>=8.00, Z<2.86)
+  atticGroup.add(makeBox(0.02, 5.75, yFloor - 0.04, yFloor, 0.05, 8.10, osbMat, { castShadow: false, name: 'attic_osb_west' }));
+  atticGroup.add(makeBox(5.75, 6.95, yFloor - 0.04, yFloor, 0.05, 2.93, osbMat, { castShadow: false, name: 'attic_osb_hatch_n' }));
+  atticGroup.add(makeBox(5.75, 6.95, yFloor - 0.04, yFloor, 3.63, 8.10, osbMat, { castShadow: false, name: 'attic_osb_hatch_s' }));
+  atticGroup.add(makeBox(6.95, 8.00, yFloor - 0.04, yFloor, 0.05, 8.10, osbMat, { castShadow: false, name: 'attic_osb_mid' }));
+  atticGroup.add(makeBox(8.00, 15.13, yFloor - 0.04, yFloor, 2.86, 8.10, osbMat, { castShadow: false, name: 'attic_osb_east' }));
+
+  // 2. Interior warm-grey roof slope lining (underside of 32° roof slopes)
+  const eaveZ = 0.02;
+  const runZ = ridgeZ - eaveZ;
+  const slopeLen = runZ / Math.cos(pitchRad);
+  const midY = ridgeY - (runZ * 0.5) * tanP;
+  for (const [sign, x0, x1, nm] of [
+    [-1, 0.02, 8.00, 'attic_lining_n_w'],
+    [1, 0.02, 15.13, 'attic_lining_s'],
+  ]) {
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, slopeLen), roofLiningMat);
+    plane.position.set((x0 + x1) * 0.5, midY, ridgeZ + sign * runZ * 0.5);
+    plane.rotation.x = sign < 0 ? (Math.PI * 0.5 - pitchRad) : (Math.PI * 0.5 + pitchRad);
+    plane.receiveShadow = true;
+    plane.name = nm;
+    atticGroup.add(plane);
+  }
+  const runNE = ridgeZ - 2.86;
+  const lenNE = runNE / Math.cos(pitchRad);
+  const planeNE = new THREE.Mesh(new THREE.PlaneGeometry(15.13 - 8.00, lenNE), roofLiningMat);
+  planeNE.position.set((8.00 + 15.13) * 0.5, ridgeY - (runNE * 0.5) * tanP, ridgeZ - runNE * 0.5);
+  planeNE.rotation.x = Math.PI * 0.5 - pitchRad;
+  planeNE.name = 'attic_lining_n_e';
+  atticGroup.add(planeNE);
+
+  // 3. Exposed Structural Timber Roof Framing: Ridge beam, Collar ties (jętki at Y=8.20), Purlins & Knee posts
+  atticGroup.add(makeBox(0.02, 15.13, ridgeY - 0.16, ridgeY, ridgeZ - 0.07, ridgeZ + 0.07, timberMat, { castShadow: false, name: 'attic_ridge_beam' }));
+  for (const pz of [2.12, 6.03]) {
+    const py = ridgeY - Math.abs(pz - ridgeZ) * tanP - 0.12;
+    const xEnd = pz < 2.86 ? 7.98 : 15.13;
+    atticGroup.add(makeBox(0.02, xEnd, py - 0.14, py, pz - 0.06, pz + 0.06, timberMat, { castShadow: false }));
+  }
+  for (let rx = 0.45; rx <= 14.85; rx += 1.20) {
+    const collarHalfSpan = (ridgeY - 8.20) / tanP;
+    atticGroup.add(makeBox(rx - 0.035, rx + 0.035, 8.16, 8.28, ridgeZ - collarHalfSpan, ridgeZ + collarHalfSpan, timberMat, { castShadow: false }));
+    if (Math.round((rx - 0.45) / 1.20) % 2 === 0) {
+      const postTop = ridgeY - Math.abs(6.03 - ridgeZ) * tanP - 0.24;
+      atticGroup.add(makeBox(rx - 0.055, rx + 0.055, yFloor, postTop, 5.97, 6.08, timberMat, { castShadow: false }));
+      if (rx < 7.80) {
+        atticGroup.add(makeBox(rx - 0.055, rx + 0.055, yFloor, postTop, 2.06, 2.17, timberMat, { castShadow: false }));
+      }
+    }
+  }
+
+  // 4. Fakro LXB-U Wooden Safety Guardrail around 3 closed sides of the 70×120 hatch (West X=5.75 open for ladder entry!)
+  registerAtticInfo('attic_guardrail', 'Barierka ochronna wyłazu strychowego Fakro LXB-U (wys. 105 cm)', (g) => {
+    const rh = 1.05;
+    for (const [px, pz] of [[5.73, 2.91], [6.97, 2.91], [6.97, 3.65], [5.73, 3.65]]) {
+      g.add(makeBox(px - 0.025, px + 0.025, yFloor, yFloor + rh, pz - 0.025, pz + 0.025, timberMat, { castShadow: false }));
+    }
+    for (const ry of [yFloor + 0.52, yFloor + rh - 0.04]) {
+      g.add(makeBox(5.73, 6.97, ry, ry + 0.045, 2.89, 2.93, timberMat, { castShadow: false }));
+      g.add(makeBox(5.73, 6.97, ry, ry + 0.045, 3.63, 3.67, timberMat, { castShadow: false }));
+      g.add(makeBox(6.95, 6.99, ry, ry + 0.045, 2.91, 3.65, timberMat, { castShadow: false }));
+    }
+  });
+
+  // 5. NW Chimney Masonry Stack + 2 Graphite EPP Czerpnia/Wyrzutnia Risers rising cleanly to the roof!
+  registerAtticInfo('attic_chimney_epp', 'Komin NW + piony EPP czerpni i wyrzutni rekuperacji wychodzące na dach (z Kotłowni)', (g) => {
+    g.add(makeBox(0.02, 0.38, yFloor, 7.30, 6.12, 6.75, mats.wallWhite, { castShadow: false }));
+    for (const [ez, roofY] of [[6.28, 7.22], [6.52, 7.06]]) {
+      const h = roofY - yFloor;
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, h, 14), eppMat);
+      pipe.position.set(0.48, yFloor + h * 0.5, ez);
+      g.add(pipe);
+    }
+  });
+
+  // 6. PE-Flex Ø75 Ventilation Distribution Manifold Bundles along South knee-wall
+  registerAtticInfo('attic_peflex', 'Wiązki rur PE-Flex Ø75 rekuperacji (rozprowadzenie po strychu do anemostatów Piętra)', (g) => {
+    for (let i = 0; i < 4; i++) {
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 12.6, 10), peFlexMat);
+      pipe.rotation.z = Math.PI / 2;
+      pipe.position.set(6.95, yFloor + 0.045 + (i % 2) * 0.08, 5.78 + Math.floor(i / 2) * 0.09);
+      g.add(pipe);
+    }
+  });
+
+  // 7. Seasonal Storage Zones (West & East)
+  registerAtticInfo('attic_storage_w', 'Strefa magazynowa Zachód — regały sezonowe (ozdoby świąteczne, walizki, narty)', (g) => {
+    for (const sz of [2.58, 3.90, 5.22]) {
+      for (const sx of [0.28, 0.82]) {
+        g.add(makeBox(sx - 0.02, sx + 0.02, yFloor, yFloor + 1.65, sz - 0.02, sz + 0.02, timberMat, { castShadow: false }));
+      }
+    }
+    for (const sy of [yFloor + 0.45, yFloor + 1.02, yFloor + 1.58]) {
+      g.add(makeBox(0.26, 0.84, sy, sy + 0.03, 2.55, 5.25, osbMat, { castShadow: false }));
+    }
+    g.add(makeBox(0.32, 0.78, yFloor + 0.48, yFloor + 0.82, 2.68, 3.22, boxBinMat, { castShadow: false }));
+    g.add(makeBox(0.32, 0.78, yFloor + 0.48, yFloor + 0.86, 3.30, 3.82, boxCardboardMat, { castShadow: false }));
+    g.add(makeBox(0.32, 0.78, yFloor + 1.05, yFloor + 1.42, 2.75, 3.35, boxCardboardMat, { castShadow: false }));
+    g.add(makeBox(0.32, 0.78, yFloor + 1.05, yFloor + 1.38, 4.05, 4.65, boxBinMat, { castShadow: false }));
+    g.add(makeBox(0.34, 0.78, yFloor, yFloor + 0.68, 4.10, 4.44, mats.burgundyLacquer, { castShadow: false }));
+    g.add(makeBox(0.34, 0.72, yFloor, yFloor + 0.56, 4.52, 4.82, mats.matteBlack, { castShadow: false }));
+  });
+
+  registerAtticInfo('attic_storage_e', 'Strefa magazynowa Wschód — zapasowe materiały budowlane (dachówki, deski, kartony)', (g) => {
+    g.add(makeBox(13.65, 14.85, yFloor, yFloor + 0.42, 3.25, 4.15, boxCardboardMat, { castShadow: false }));
+    g.add(makeBox(13.80, 14.85, yFloor + 0.42, yFloor + 0.78, 3.32, 3.95, boxCardboardMat, { castShadow: false }));
+    g.add(makeBox(13.65, 14.85, yFloor, yFloor + 0.36, 4.35, 5.15, boxBinMat, { castShadow: false }));
+    g.add(makeBox(12.20, 13.45, yFloor, yFloor + 0.18, 5.15, 5.58, mats.naturalOak, { castShadow: false }));
+  });
+
+  // 8. Two Warm LED Work-Light Bulkheads along the ridge
+  for (const lx of [4.20, 10.60]) {
+    atticGroup.add(makeBox(lx - 0.32, lx + 0.32, 8.56, 8.62, ridgeZ - 0.06, ridgeZ + 0.06, ledMat, { castShadow: false }));
+    const pt = new THREE.PointLight(0xfff1d6, 14, 13, 1.6);
+    pt.position.set(lx, 8.38, ridgeZ);
+    atticGroup.add(pt);
+  }
+
+  // 9. Attic FPS Colliders (strictly Y = 5.90..8.90 so they NEVER affect Parter or Piętro!)
+  const addAtticCol = (minX, maxX, minZ, maxZ) => {
+    colliders.push({ minX, maxX, minZ, maxZ, yMin: 5.90, yMax: 8.90 });
+  };
+  addAtticCol(-0.30, 0.25, 0.00, 8.15);   // West gable wall
+  addAtticCol(14.85, 15.40, 0.00, 8.15);  // East gable wall
+  addAtticCol(0.00, 15.15, 0.00, 2.00);   // North low-eave slope limit
+  addAtticCol(0.00, 15.15, 6.10, 8.15);   // South low-eave slope limit
+  addAtticCol(7.85, 15.15, 1.95, 2.95);   // Salon double-height void bulkhead
+  addAtticCol(5.72, 7.00, 2.86, 2.96);    // North guardrail
+  addAtticCol(5.72, 7.00, 3.60, 3.70);    // South guardrail
+  addAtticCol(6.92, 7.02, 2.88, 3.68);    // East guardrail
 }
 
 /**
@@ -3039,6 +3244,9 @@ export function buildShellAndStairs({ mats, interactives }) {
   const ceilingPietroGroup = new THREE.Group();
   ceilingPietroGroup.name = 'ceiling_pietro';
 
+  const atticGroup = new THREE.Group();
+  atticGroup.name = 'shell_attic';
+
   const roofGroup = new THREE.Group();
   roofGroup.name = 'shell_roof';
 
@@ -3077,8 +3285,9 @@ export function buildShellAndStairs({ mats, interactives }) {
   // 4. Exact 18-step U-turn oak winder staircase + burgundy spindle balustrades + interactive baby safety gates
   buildStaircaseAndBalustrades({ parterGroup, pietroGroup, colliders, mats, interactives });
 
-  // 5. Ceilings (with interactive WS attic hatch per 02.pdf), 32-deg gable roof & Modern Barn exterior
+  // 5. Ceilings (with interactive unfolding Fakro LWT attic stairs), walkable Attic, 32-deg gable roof & Modern Barn exterior
   buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interactives });
+  buildAttic({ atticGroup, colliders, mats, interactives });
   buildRoof({ roofGroup, mats });
   buildExterior({ exteriorGroup, colliders, mats });
   const fallbackLawn = exteriorGroup.getObjectByName('exterior_lawn') || null;
@@ -3090,6 +3299,7 @@ export function buildShellAndStairs({ mats, interactives }) {
     fallbackLawn,
     ceilingParterGroup,
     ceilingPietroGroup,
+    atticGroup,
     roofGroup,
     cutawayWalls,
     colliders,

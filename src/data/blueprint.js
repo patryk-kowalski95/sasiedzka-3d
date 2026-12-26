@@ -173,9 +173,11 @@ export const CAMERA_PRESETS = [
   { id: 'sypialnia', label: 'Sypialnia Master', floor: 'pietro', pos: [11.6, 4.9, 5.1], target: [13.7, 4.1, 7.2] },
   { id: 'laz_master', label: 'Łazienka Master', floor: 'pietro', pos: [10.85, 4.78, 7.65], target: [9.35, 4.45, 6.45] },
   { id: 'laz_dzieci', label: 'Łazienka Dzieci', floor: 'pietro', pos: [5.05, 4.72, 5.65], target: [3.85, 4.35, 6.65] },
+  { id: 'strych', label: 'Strych', floor: 'all', pos: [4.2, 7.45, 4.05], target: [8.8, 6.75, 4.05] },
 ];
 
 export const FPS_SPAWNS = {
   parter: { pos: [6.65, 0, 7.1], yaw: 0 },        // Inside Wiatrołap facing North into Hol & Salon
   pietro: { pos: [6.65, 3.15, 3.45], yaw: -1.57 }, // Top of stairs on Gallery facing East
+  strych: { pos: [4.85, 5.95, 3.28], yaw: -1.57 }, // Walkable OSB attic deck West of Fakro hatch facing East
 };
