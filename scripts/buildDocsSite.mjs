@@ -43,6 +43,12 @@ const DRIVE_LINKS = [
     url: 'https://docs.google.com/document/d/1OtIYpgNYaBgN7Spqf-jKTCZiCxDpBEstqHaiK-eU0Qw/edit',
   },
   {
+    badge: 'GOOGLE DOC · ACL',
+    title: 'Lekcje i wiedza budowlana',
+    desc: 'Wnioski z cudzych realizacji i własnych doświadczeń — baza wiedzy na etap budowy.',
+    url: 'https://docs.google.com/document/d/1SKY1vwop_rNgosrecntekEH_6M1ixpU2C89oussAp3o/edit',
+  },
+  {
     badge: 'GOOGLE DRIVE · ACL',
     title: 'Folder główny projektu (Google Drive)',
     desc: 'Wszystkie dokumenty, projekty, mapy i faktury w jednym folderze z kontrolą dostępu.',

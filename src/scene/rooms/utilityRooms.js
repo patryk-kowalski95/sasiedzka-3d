@@ -50,6 +50,8 @@ export function buildUtilityRooms({ mats, interactives }) {
     drumSteel: new THREE.MeshStandardMaterial({ color: 0xadb4bc, roughness: 0.28, metalness: 0.84 }),
     copperPipe: new THREE.MeshStandardMaterial({ color: 0xb6724c, roughness: 0.34, metalness: 0.82 }),
     ductSilver: new THREE.MeshStandardMaterial({ color: 0x9aa2aa, roughness: 0.44, metalness: 0.64 }),
+    // Rigid graphite EPP ventilation ducts (lesson from real boiler room: avoid silver flex/"harmonijki")
+    eppGraphite: new THREE.MeshStandardMaterial({ color: 0x4a4d52, roughness: 0.92, metalness: 0.02 }),
     pipeInsul: new THREE.MeshStandardMaterial({ color: 0x383c42, roughness: 0.88, metalness: 0.04 }),
     pexRed: new THREE.MeshStandardMaterial({ color: 0xb04538, roughness: 0.55, metalness: 0.04 }),
     pexBlue: new THREE.MeshStandardMaterial({ color: 0x3b6fa0, roughness: 0.55, metalness: 0.04 }),
@@ -252,18 +254,20 @@ export function buildUtilityRooms({ mats, interactives }) {
     K.add(boxBounds(1.80, 1.88, 2.00, 2.07, 6.596, 6.604, localMats.ledCyan, false, false));
     // 4 insulated Ø160/200 ventilation risers + 2 ceiling acoustic silencers + 2 distribution plenum boxes (Y=2.23..2.78!)
     for (const [dx, dz] of [[1.58, 6.18], [1.75, 6.18], [1.92, 6.18], [2.09, 6.18]]) {
-      const duct = cyl(0.082, 0.082, 0.56, localMats.ductSilver, 12, false, true);
+      const duct = cyl(0.082, 0.082, 0.56, localMats.eppGraphite, 12, false, true);
       duct.position.set(dx, 2.51, dz);
       K.add(duct);
     }
     // 2 horizontal acoustic silencers & galvanized PE-Flex distribution plenums tucked tightly against ceiling (Y=2.48..2.76)
     for (const [sx, sz] of [[1.35, 6.46], [1.35, 6.72]]) {
-      const sil = cyl(0.105, 0.105, 0.62, localMats.ductSilver, 12, false, true);
+      const sil = cyl(0.105, 0.105, 0.62, localMats.eppGraphite, 12, false, true);
       sil.rotation.z = Math.PI / 2;
       sil.position.set(sx, 2.60, sz);
       K.add(sil);
     }
-    K.add(boxBounds(1.58, 2.22, 2.54, 2.77, 6.38, 6.86, localMats.ductSilver, false, true));
+    K.add(boxBounds(1.58, 2.22, 2.54, 2.77, 6.38, 6.86, localMats.eppGraphite, false, true));
+    // Rigid EPP plenum seams (flat joint lines) to read as molded EPP boxes, not flex
+    K.add(boxBounds(1.58, 2.22, 2.652, 2.658, 6.378, 6.862, mats.matteBlack, false, false));
     // Secondary red CO heating expansion vessel (18L, Ø28 cm) wall-mounted cleanly beside boiler (X=1.22, Y=2.02, Z=6.20)
     const coExp = cyl(0.125, 0.125, 0.34, localMats.pexRed, 14, false, true);
     coExp.position.set(1.22, 2.02, 6.18);
