@@ -117,7 +117,7 @@ export const ELECTRICAL_SOCKETS = [
     y: 0.30,
     z: 1.50,
     wall: 'W',
-    label: 'Gniazdo podwójne przy jadalni na białej ściance pod schodami (155 cm od płn., H=30)',
+    label: 'Gniazdo podwójne przy jadalni na białej ściance pod schodami (150 cm od płn., H=30)',
     heightCm: 30,
   },
   {
@@ -129,7 +129,7 @@ export const ELECTRICAL_SOCKETS = [
     y: 0.30,
     z: 5.350,
     wall: 'S',
-    label: 'Gniazdo pojedyncze przy komodzie / wejściu do kuchni (15 cm od naroża, H=30)',
+    label: 'Gniazdo pojedyncze przy komodzie / wejściu do kuchni (13 cm od naroża, H=30)',
     heightCm: 30,
   },
 
@@ -221,7 +221,7 @@ export const ELECTRICAL_SOCKETS = [
     y: 1.10,
     z: 8.134,
     wall: 'S',
-    label: 'Gniazdo podwójne poziome 2H robocze nad blatem (108+69 cm od okna, H=110)',
+    label: 'Gniazdo podwójne poziome 2H robocze nad blatem (189 cm od okna, H=110)',
     heightCm: 110,
   },
   {
@@ -259,7 +259,7 @@ export const ELECTRICAL_SOCKETS = [
     y: 0.82,
     z: 6.32,
     wall: 'E',
-    label: 'Gniazdo meblowe wyspy kuchennej — strona zachodnia (199 cm od zach., H=82)',
+    label: 'Gniazdo meblowe wyspy kuchennej — strona zachodnia (bok zach. wyspy, 180 cm od ściany zach. kuchni, H=82)',
     heightCm: 82,
   },
   {
@@ -271,7 +271,7 @@ export const ELECTRICAL_SOCKETS = [
     y: 0.82,
     z: 6.32,
     wall: 'W',
-    label: 'Gniazdo meblowe wyspy kuchennej — strona wschodnia (129 cm od wsch., H=82)',
+    label: 'Gniazdo meblowe wyspy kuchennej — strona wschodnia (bok wsch. wyspy, 110 cm od ściany wsch., H=82)',
     heightCm: 82,
   },
 
@@ -889,7 +889,7 @@ export const ELECTRICAL_SOCKETS = [
     y: +(PIETRO_Y + 1.05).toFixed(2),
     z: 6.122,
     wall: 'N',
-    label: 'Gniazdo bryzgoszczelne IP44 lewa umywalka (w ramce H2 z 15C, 43 cm, H=105)',
+    label: 'Gniazdo bryzgoszczelne IP44 lewa umywalka (w ramce H2 z 15C, 45 cm od lewego boku szafki, H=105)',
     heightCm: 105,
   },
   {
@@ -925,7 +925,7 @@ export const ELECTRICAL_SOCKETS = [
     y: +(PIETRO_Y + 1.05).toFixed(2),
     z: 8.140,
     wall: 'S',
-    label: 'Gniazdo IP44 do grzejnika elektrycznego Łazienka Master (48 cm od wsch., poza rośliną, H=105)',
+    label: 'Gniazdo IP44 do grzejnika elektrycznego Łazienka Master (46 cm od wsch., poza rośliną, H=105)',
     heightCm: 105,
   },
 

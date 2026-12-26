@@ -2602,6 +2602,43 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
     ribMesh.receiveShadow = true;
     ribMesh.name = 'ceil_pietro_wave_burgundy';
     ceilingPietroGroup.add(ribMesh);
+
+    // 3) Piętro Corridor Green Painted Walls + 11 cm Vertical Burgundy Transition Stripe (RZUTY Sheet 20 & WIDOKI Sheet 35)
+    //    Matches ceilWaveGreenMat & ceilWaveBurgundyMat seamlessly from ceiling down to FFL (+3.15 m), cleanly cut around doors.
+    const cwY0 = 3.15;
+    const cwY1 = 5.75;
+    const doorTopY = cwY0 + 2.10; // 5.25 m
+    const addCorridorPaintSkin = (x0, x1, y0, y1, z0, z1, mat, name) => {
+      ceilingPietroGroup.add(makeBox(x0, x1, y0, y1, z0, z1, mat, {
+        castShadow: false, receiveShadow: true, name,
+      }));
+    };
+
+    // 3a) Antresola South wall (Z=4.05 face, X=5.55..12.40) around Gabinet (6.30..7.20), Pralnia (8.98..9.88), Master (11.30..12.20)
+    for (const [xa, xb, idx] of [[5.55, 6.30, 1], [7.20, 8.98, 2], [9.88, 11.30, 3], [12.20, 12.40, 4]]) {
+      addCorridorPaintSkin(xa, xb, cwY0, cwY1, 4.047, 4.049, ceilWaveGreenMat, `wall_pietro_corr_green_s_${idx}`);
+    }
+    for (const [xa, xb, idx] of [[6.30, 7.20, 1], [8.98, 9.88, 2], [11.30, 12.20, 3]]) {
+      addCorridorPaintSkin(xa, xb, doorTopY, cwY1, 4.047, 4.049, ceilWaveGreenMat, `wall_pietro_corr_green_s_lintel_${idx}`);
+    }
+
+    // 3b) Korytarz Dzieci East wall South of sliding doors (X=5.30 face, Z=4.05..5.35)
+    addCorridorPaintSkin(5.297, 5.299, cwY0, cwY1, 4.05, 5.35, ceilWaveGreenMat, 'wall_pietro_corr_green_e');
+
+    // 3c) Korytarz Dzieci South wall (Z=5.35 face, X=3.50..5.30) around Łazienka Dzieci door (4.10..5.00)
+    addCorridorPaintSkin(3.50, 4.10, cwY0, cwY1, 5.347, 5.349, ceilWaveGreenMat, 'wall_pietro_corr_green_kids_s_w');
+    addCorridorPaintSkin(5.00, 5.30, cwY0, cwY1, 5.347, 5.349, ceilWaveGreenMat, 'wall_pietro_corr_green_kids_s_e');
+    addCorridorPaintSkin(4.10, 5.00, doorTopY, cwY1, 5.347, 5.349, ceilWaveGreenMat, 'wall_pietro_corr_green_kids_s_lintel');
+
+    // 3d) Korytarz Dzieci West wall (X=3.50 face): 11 cm vertical burgundy transition stripe aligned with ceiling wave
+    //     at waveCenterZ(3.502) = 3.925 m (Z=3.870..3.980) + green wall South of stripe (Z=3.980..5.350) around Boy 2 door (4.40..5.30)
+    const westWaveZ = waveCenterZ(waveX0); // ~3.925 m
+    const stripeZ0 = +(westWaveZ - 0.055).toFixed(3); // 3.870 m
+    const stripeZ1 = +(westWaveZ + 0.055).toFixed(3); // 3.980 m
+    addCorridorPaintSkin(3.501, 3.503, cwY0, cwY1, stripeZ0, stripeZ1, ceilWaveBurgundyMat, 'wall_pietro_corr_burgundy_stripe_w');
+    addCorridorPaintSkin(3.501, 3.503, cwY0, cwY1, stripeZ1, 4.40, ceilWaveGreenMat, 'wall_pietro_corr_green_w_n');
+    addCorridorPaintSkin(3.501, 3.503, cwY0, cwY1, 5.30, 5.35, ceilWaveGreenMat, 'wall_pietro_corr_green_w_s');
+    addCorridorPaintSkin(3.501, 3.503, doorTopY, cwY1, 4.40, 5.30, ceilWaveGreenMat, 'wall_pietro_corr_green_w_lintel');
   }
 }
 

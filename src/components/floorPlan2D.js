@@ -915,9 +915,13 @@ export function createFloorPlan2D({ svgEl, store, sockets = [] }) {
       }
       el('rect', { x: 970, y: 92, width: 36, height: 18, rx: 4 }, g);
       el('rect', { x: 970, y: 322, width: 36, height: 18, rx: 4 }, g);
-      // HOL — Carved dark oak sideboard on South wall (172 cm: X=776..948, Z=494..534) & undulating burgundy stair-foot console (X=556..661, Z=280..325)
-      el('rect', { x: 776, y: 494, width: 172, height: 40, rx: 3, fill: 'rgba(148, 118, 88, 0.18)', stroke: 'rgba(186, 156, 124, 0.52)' }, g);
-      el('rect', { x: 556, y: 280, width: 105, height: 45, rx: 18, fill: 'rgba(138, 42, 58, 0.24)', stroke: 'rgba(204, 118, 132, 0.65)' }, g);
+      // HOL — Carved dark oak sideboard on South wall (200 cm: X=778..978, Z=494..534) & angled 45° undulating burgundy corner console (RZUTY Sheet 03)
+      el('rect', { x: 778, y: 494, width: 200, height: 40, rx: 3, fill: 'rgba(148, 118, 88, 0.18)', stroke: 'rgba(186, 156, 124, 0.52)' }, g);
+      el('rect', {
+        x: -52.5, y: -22.5, width: 105, height: 45, rx: 18,
+        transform: 'translate(604 329) rotate(-45)',
+        fill: 'rgba(138, 42, 58, 0.24)', stroke: 'rgba(204, 118, 132, 0.65)',
+      }, g);
       // TV console on North wall
       el('rect', { x: 1118, y: 2, width: 297, height: 42, rx: 2 }, g);
       el('line', { x1: 1210, y1: 10, x2: 1375, y2: 10, stroke: '#94a3b8', 'stroke-width': 3 }, g);

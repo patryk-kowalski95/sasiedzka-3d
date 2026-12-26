@@ -1277,7 +1277,8 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   // Tucked cleanly against under-stair spine corner (X = 5.565..6.615, Z = 2.805..3.255, clearing East stair flight & open dining view)
   const bCons = new THREE.Group();
   bCons.name = 'SculpturalBurgundyConsole';
-  bCons.position.set(6.09, 0, 3.03);
+  bCons.position.set(6.04, 0, 3.29);
+  bCons.rotation.y = Math.PI / 4; // Angled 45 deg facing SE into Hol (RZUTY Sheet 03)
   g.add(bCons);
 
   // True C1-smooth peanut/wave plan profile: W = 1.05, rounded outer ends R = 0.225, center waist pinch depth 0.45 -> 0.35
