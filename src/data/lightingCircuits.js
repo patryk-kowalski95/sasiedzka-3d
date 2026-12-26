@@ -18,7 +18,7 @@ export const LIGHTING_CIRCUITS = [
     distance: 5.5,
     switches: [
       { id: 'sw_P1A_s', x: 7.62, y: 1.20, z: 8.150, wall: 'S', type: 'podwójny schodowy', group: 'V2 [1A/1B | oś. zew.]' },
-      { id: 'sw_P1A_n', x: 7.60, y: 1.20, z: 5.600, wall: 'N', type: 'podwójny schodowy', group: 'V3 [1A/1B | 3A | 5A]' },
+      { id: 'sw_P1A_n', x: 7.60, y: 1.20, z: 5.342, wall: 'S', type: 'podwójny schodowy', group: 'V3 [1A/1B | 3A | 5A]' },
     ],
     fixtures: [
       { kind: 'pendant-ufo', x: 6.66, y: 2.80, z: 6.88, drop: 0.45 },
@@ -37,11 +37,11 @@ export const LIGHTING_CIRCUITS = [
     distance: 4.0,
     switches: [
       { id: 'sw_P1B_s', x: 7.62, y: 1.20, z: 8.150, wall: 'S', type: 'podwójny schodowy', offset: 0.025, group: 'V2 [1A/1B | oś. zew.]' },
-      { id: 'sw_P1B_n', x: 7.60, y: 1.20, z: 5.600, wall: 'N', type: 'podwójny schodowy', offset: 0.025, group: 'V3 [1A/1B | 3A | 5A]' },
+      { id: 'sw_P1B_n', x: 7.60, y: 1.20, z: 5.342, wall: 'S', type: 'podwójny schodowy', offset: 0.025, group: 'V3 [1A/1B | 3A | 5A]' },
     ],
     fixtures: [
-      { kind: 'sconce-fluted', x: 7.74, y: 1.70, z: 5.88, wall: 'E' },
-      { kind: 'sconce-fluted', x: 7.74, y: 1.70, z: 7.89, wall: 'E' },
+      { kind: 'sconce-fluted', x: 7.74, y: 1.70, z: 5.86, wall: 'E' },
+      { kind: 'sconce-fluted', x: 7.74, y: 1.70, z: 7.88, wall: 'E' },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const LIGHTING_CIRCUITS = [
     switches: [
       { id: 'sw_P3A_w', x: 3.56, y: 1.20, z: 5.350, wall: 'S', type: 'krzyżowy', group: 'V2 [3A | 10A]' },
       { id: 'sw_P3A_c', x: 7.60, y: 1.12, z: 5.342, wall: 'S', type: 'schodowy', group: 'V3 [1A/1B | 3A | 5A]' },
-      { id: 'sw_P3A_e', x: 9.89, y: 1.12, z: 5.349, wall: 'S', type: 'schodowy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
+      { id: 'sw_P3A_e', x: 9.73, y: 1.12, z: 5.349, wall: 'S', type: 'schodowy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
     ],
     fixtures: [
       { kind: 'globe-ceiling', x: 3.44, y: 2.80, z: 4.65 },
@@ -171,7 +171,7 @@ export const LIGHTING_CIRCUITS = [
     distance: 6.0,
     switches: [
       { id: 'sw_P5A_w', x: 7.60, y: 1.04, z: 5.342, wall: 'S', type: 'schodowy', group: 'V3 [1A/1B | 3A | 5A]' },
-      { id: 'sw_P5A_e', x: 9.89, y: 1.04, z: 5.349, wall: 'S', type: 'schodowy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
+      { id: 'sw_P5A_e', x: 9.73, y: 1.04, z: 5.349, wall: 'S', type: 'schodowy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
     ],
     fixtures: [
       { kind: 'spot-tube', x: 9.00, y: 2.79, z: 4.45 },
@@ -216,9 +216,9 @@ export const LIGHTING_CIRCUITS = [
       { id: 'sw_P6B', x: 10.05, y: 1.20, z: 5.349, wall: 'S', type: 'podwójny', offset: 0.025, group: 'V1 [6A/6B]' },
     ],
     fixtures: [
-      { kind: 'pendant-burgundy-sphere', x: 11.85, y: 2.80, z: 5.90, drop: 1.05 },
+      { kind: 'pendant-burgundy-sphere', x: 11.97, y: 2.80, z: 5.90, drop: 1.05 },
       { kind: 'pendant-burgundy-sphere', x: 12.67, y: 2.80, z: 5.90, drop: 1.05 },
-      { kind: 'pendant-burgundy-sphere', x: 13.49, y: 2.80, z: 5.90, drop: 1.05 },
+      { kind: 'pendant-burgundy-sphere', x: 13.37, y: 2.80, z: 5.90, drop: 1.05 },
     ],
   },
   {
@@ -249,10 +249,10 @@ export const LIGHTING_CIRCUITS = [
     intensity: 3.4,
     distance: 8.5,
     switches: [
-      { id: 'sw_P7A', x: 9.89, y: 1.20, z: 5.349, wall: 'S', type: 'pojedynczy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
+      { id: 'sw_P7A', x: 9.73, y: 1.20, z: 5.349, wall: 'S', type: 'pojedynczy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
     ],
     fixtures: [
-      { kind: 'pendant-dining-cluster', x: 9.88, y: 7.20, z: 2.16, drop: 4.95 },
+      { kind: 'pendant-dining-cluster', x: 9.63, y: 7.20, z: 2.16, drop: 4.95 },
     ],
   },
   {
@@ -267,7 +267,7 @@ export const LIGHTING_CIRCUITS = [
     intensity: 1.8,
     distance: 4.5,
     switches: [
-      { id: 'sw_P7B_w', x: 9.89, y: 1.28, z: 5.349, wall: 'S', type: 'podwójny schodowy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
+      { id: 'sw_P7B_w', x: 9.73, y: 1.28, z: 5.349, wall: 'S', type: 'podwójny schodowy', group: 'V4 [7B/7C | 7A | 3A | 5A]' },
       { id: 'sw_P7B_e', x: 15.150, y: 1.20, z: 3.40, wall: 'E', type: 'podwójny schodowy', group: 'V2 [7B/7C | oś. zew.]' },
     ],
     fixtures: [
@@ -289,12 +289,12 @@ export const LIGHTING_CIRCUITS = [
     intensity: 1.8,
     distance: 4.8,
     switches: [
-      { id: 'sw_P7C_w', x: 9.89, y: 1.28, z: 5.349, wall: 'S', type: 'podwójny schodowy', offset: 0.025, group: 'V4 [7B/7C | 7A | 3A | 5A]' },
+      { id: 'sw_P7C_w', x: 9.73, y: 1.28, z: 5.349, wall: 'S', type: 'podwójny schodowy', offset: 0.025, group: 'V4 [7B/7C | 7A | 3A | 5A]' },
       { id: 'sw_P7C_e', x: 15.150, y: 1.20, z: 3.40, wall: 'E', type: 'podwójny schodowy', offset: 0.025, group: 'V2 [7B/7C | oś. zew.]' },
     ],
     fixtures: [
-      { kind: 'sconce-olive-disc', x: 15.14, y: 1.78, z: 2.12, wall: 'E' },
-      { kind: 'sconce-olive-disc', x: 15.14, y: 2.42, z: 2.12, wall: 'E' },
+      { kind: 'sconce-olive-disc', x: 15.14, y: 1.70, z: 2.00, wall: 'E' },
+      { kind: 'sconce-olive-disc', x: 15.14, y: 2.30, z: 2.00, wall: 'E' },
     ],
   },
   {
@@ -309,7 +309,7 @@ export const LIGHTING_CIRCUITS = [
     intensity: 1.7,
     distance: 4.0,
     switches: [
-      { id: 'sw_P8A', x: 9.370, y: 1.20, z: 6.38, wall: 'E', type: 'pojedynczy', group: 'V1 [8A]' },
+      { id: 'sw_P8A', x: 9.370, y: 1.20, z: 6.42, wall: 'E', type: 'pojedynczy', group: 'V1 [8A]' },
     ],
     fixtures: [
       { kind: 'spot-tube', x: 8.87, y: 2.80, z: 6.56 },
@@ -333,13 +333,13 @@ export const LIGHTING_CIRCUITS = [
     ],
     fixtures: [
       // 3 lower step lights on spine wall (X=6.650)
-      { kind: 'step-light', x: 6.650, y: 0.65, z: 2.40, wall: 'W' },
-      { kind: 'step-light', x: 6.650, y: 1.00, z: 1.86, wall: 'W' },
-      { kind: 'step-light', x: 6.650, y: 1.35, z: 1.32, wall: 'W' },
+      { kind: 'step-light', x: 6.650, y: 0.65, z: 2.29, wall: 'W' },
+      { kind: 'step-light', x: 6.650, y: 1.00, z: 1.75, wall: 'W' },
+      { kind: 'step-light', x: 6.650, y: 1.35, z: 1.21, wall: 'W' },
       // 3 upper step lights on west stair wall (X=5.56)
-      { kind: 'step-light', x: 5.56, y: 2.58, z: 1.32, wall: 'W' },
-      { kind: 'step-light', x: 5.56, y: 2.93, z: 1.86, wall: 'W' },
-      { kind: 'step-light', x: 5.56, y: 3.28, z: 2.40, wall: 'W' },
+      { kind: 'step-light', x: 5.56, y: 2.58, z: 1.23, wall: 'W' },
+      { kind: 'step-light', x: 5.56, y: 2.93, z: 1.77, wall: 'W' },
+      { kind: 'step-light', x: 5.56, y: 3.28, z: 2.31, wall: 'W' },
     ],
   },
   {
@@ -508,7 +508,7 @@ export const LIGHTING_CIRCUITS = [
     distance: 3.2,
     switches: [],
     fixtures: [
-      { kind: 'led-mirror-round', x: 12.37, y: 4.70, z: 3.42, r: 0.45 },
+      { kind: 'led-mirror-round', x: 12.37, y: 4.70, z: 3.30, r: 0.45 },
     ],
   },
   {
@@ -524,7 +524,7 @@ export const LIGHTING_CIRCUITS = [
     distance: 4.8,
     switches: [
       { id: 'sw_F11A_n', x: 5.550, y: 4.19, z: 2.65, wall: 'W', type: 'schodowy', group: 'V3 [9A | 10A | 11A]' },
-      { id: 'sw_F11A_w', x: 3.500, y: 4.35, z: 3.48, wall: 'W', type: 'schodowy', group: 'V1 [11A]' },
+      { id: 'sw_F11A_w', x: 3.500, y: 4.35, z: 3.33, wall: 'W', type: 'schodowy', group: 'V1 [11A]' },
       { id: 'sw_F11A_s', x: 3.95, y: 4.35, z: 5.350, wall: 'S', type: 'krzyżowy', group: 'V2 [11A | 12A]' },
     ],
     fixtures: [
@@ -582,8 +582,8 @@ export const LIGHTING_CIRCUITS = [
     distance: 6.2,
     switches: [
       { id: 'sw_F13A_d', x: 12.400, y: 4.35, z: 4.38, wall: 'E', type: 'schodowy', group: 'V1 [13A]' },
-      { id: 'sw_F13A_l', x: 12.19, y: 3.80, z: 8.132, wall: 'S', type: 'krzyżowy', dark: true, group: 'H4 [13A | 13B | 2×gn]' },
-      { id: 'sw_F13A_r', x: 14.96, y: 3.80, z: 8.132, wall: 'S', type: 'schodowy', dark: true, group: 'H4 [13A | 13C | 2×gn]' },
+      { id: 'sw_F13A_l', x: 12.19, y: 3.80, z: 8.132, wall: 'S', type: 'schodowy', dark: true, group: 'H4 [13A | 13B | 2×gn]' },
+      { id: 'sw_F13A_r', x: 14.96, y: 3.80, z: 8.132, wall: 'S', type: 'krzyżowy', dark: true, group: 'H4 [13A | 13C | 2×gn]' },
     ],
     fixtures: [
       { kind: 'pendant-bedroom-drum', x: 13.58, y: 5.75, z: 6.38, drop: 0.55 },
@@ -637,7 +637,7 @@ export const LIGHTING_CIRCUITS = [
     intensity: 1.8,
     distance: 4.2,
     switches: [
-      { id: 'sw_F14A', x: 14.01, y: 4.35, z: 4.470, wall: 'S', type: 'pojedynczy', group: 'V1 [14A]' },
+      { id: 'sw_F14A', x: 13.95, y: 4.35, z: 4.470, wall: 'S', type: 'pojedynczy', group: 'V1 [14A]' },
     ],
     fixtures: [
       { kind: 'globe-ceiling-white', x: 13.84, y: 5.75, z: 3.87 },

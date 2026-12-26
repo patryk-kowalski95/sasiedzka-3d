@@ -426,10 +426,10 @@ function buildAntresola(root, { mats }) {
   for (const [x0, x1] of southSolids) {
     const w = x1 - x0;
     const cx = (x0 + x1) * 0.5;
-    addBox(g, w, 0.08, 0.014, mats.whiteMdf, cx, Y0 + 0.04, 4.038, { cast: false });
+    addBox(g, w, 0.10, 0.014, mats.whiteMdf, cx, Y0 + 0.05, 4.038, { cast: false });
   }
   // East gallery end wall white MDF skirting (X = 12.388, Z = 2.80..4.05)
-  addBox(g, 0.014, 0.08, 1.25, mats.whiteMdf, 12.388, Y0 + 0.04, 3.425, { cast: false });
+  addBox(g, 0.014, 0.10, 1.25, mats.whiteMdf, 12.388, Y0 + 0.05, 3.425, { cast: false });
 
   // --- East Gallery End (X = 12.298, Z = 3.42): Slim Burgundy 3-Slab Console flush to East wall X = 12.40 ---
   const cons = new THREE.Group();
@@ -658,14 +658,20 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   northWallpaper.receiveShadow = true;
   g.add(northWallpaper);
 
-  // 8 cm crisp white skirting boards (mats.whiteMdf) along wallpapered bedroom walls
-  addBox(g, 0.014, 0.08, 0.28, mats.whiteMdf, 15.134, Y0 + 0.04, 4.73, { cast: false });
-  addBox(g, 0.014, 0.08, 1.73, mats.whiteMdf, 15.134, Y0 + 0.04, 7.235, { cast: false });
-  addBox(g, 0.014, 0.08, 2.88, mats.whiteMdf, 11.116, Y0 + 0.04, 5.61, { cast: false }); // full West wall Z = 4.17..7.05
-  addBox(g, 0.014, 0.08, 0.20, mats.whiteMdf, 11.116, Y0 + 0.04, 8.05, { cast: false });
-  addBox(g, 0.90, 0.08, 0.014, mats.whiteMdf, 11.55, Y0 + 0.04, 8.134, { cast: false });
-  addBox(g, 1.695, 0.08, 0.014, mats.whiteMdf, 13.2475, Y0 + 0.04, 4.602, { cast: false });
-  addBox(g, 0.145, 0.08, 0.014, mats.whiteMdf, 15.0775, Y0 + 0.04, 4.602, { cast: false });
+  // 10 cm crisp white skirting boards (mats.whiteMdf) along wallpapered bedroom walls
+  addBox(g, 0.014, 0.10, 0.28, mats.whiteMdf, 15.134, Y0 + 0.05, 4.73, { cast: false });
+  addBox(g, 0.014, 0.10, 1.762, mats.whiteMdf, 15.134, Y0 + 0.05, 7.251, { cast: false });
+  addBox(g, 0.014, 0.10, 2.88, mats.whiteMdf, 11.116, Y0 + 0.05, 5.61, { cast: false }); // full West wall Z = 4.17..7.05
+  addBox(g, 0.014, 0.10, 0.20, mats.whiteMdf, 11.116, Y0 + 0.05, 8.05, { cast: false });
+  addBox(g, 0.90, 0.10, 0.014, mats.whiteMdf, 11.55, Y0 + 0.05, 8.134, { cast: false });
+  addBox(g, 1.695, 0.10, 0.014, mats.whiteMdf, 13.2475, Y0 + 0.05, 4.602, { cast: false });
+  addBox(g, 0.145, 0.10, 0.014, mats.whiteMdf, 15.0775, Y0 + 0.05, 4.602, { cast: false });
+
+  // Entry neck (X = 11.10..12.40): North wall Z = 4.17 + East wall X = 12.40 (Z = 4.17..4.59) — linen wallpaper + 10 cm white skirting
+  addWallpaperBox(g, 1.30, CLEAR_H, 0.008, mats.wallpaperLinen, 11.75, Y0 + CLEAR_H * 0.5, 4.174);
+  addWallpaperBox(g, 0.008, CLEAR_H, 0.42, mats.wallpaperLinen, 12.396, Y0 + CLEAR_H * 0.5, 4.38);
+  addBox(g, 1.286, 0.10, 0.014, mats.whiteMdf, 11.743, Y0 + 0.05, 4.184, { cast: false });
+  addBox(g, 0.014, 0.10, 0.399, mats.whiteMdf, 12.386, Y0 + 0.05, 4.3905, { cast: false });
 
   // === B. South Headboard Feature Wall (STOLARKA Arkusz 52: X = 12.00..15.15, Z = 8.132..8.150, 18 mm thick, full 260 cm height!) ===
   // Exact 5-panel split: 68 | 60 | 60 | 60 | 68 cm (seams at X = 12.68, 13.28, 13.88, 14.48)
@@ -857,13 +863,13 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   const waveCurvePts = [];
   waveShape.moveTo(-hbW * 0.5, 0.26);
   waveShape.lineTo(hbW * 0.5, 0.26);
-  waveShape.lineTo(hbW * 0.5, 1.12);
+  waveShape.lineTo(hbW * 0.5, 0.87);
   waveCurvePts.push(new THREE.Vector3(hbW * 0.5, 0.26, 0.972));
   const waveSegs = 40;
   for (let i = 0; i <= waveSegs; i++) {
     const t = i / waveSegs;
     const x = hbW * 0.5 - t * hbW;
-    const y = 1.16 + Math.sin(t * Math.PI * 5) * 0.055 - Math.pow((t - 0.5) * 2, 4) * 0.04;
+    const y = 0.91 + Math.sin(t * Math.PI * 5) * 0.055 - Math.pow((t - 0.5) * 2, 4) * 0.04;
     waveShape.lineTo(x, y);
     waveCurvePts.push(new THREE.Vector3(x, y, 0.972));
   }
@@ -1049,18 +1055,18 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   g.add(fCons);
 
   // Rounded-end glossy olive top deck (1.00 x 0.055 x 0.30 m at Y_rel = 0.745..0.80)
-  addBox(fCons, 0.70, 0.055, 0.30, glossOliveMat, 0, 0.772, 0);
-  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, -0.35, 0.772, 0);
-  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, 0.35, 0.772, 0);
+  addBox(fCons, 0.70, 0.055, 0.30, glossOliveMat, 0, 0.822, 0);
+  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, -0.35, 0.822, 0);
+  addCyl(fCons, 0.15, 0.15, 0.055, 22, glossOliveMat, 0.35, 0.822, 0);
 
   // Thicker asymmetric tubular U-legs (r = 0.036 m): West leg parallel to Z, East leg parallel to X (bottom stretcher REMOVED!)
   const westLegPts = [
     new THREE.Vector3(-0.34, 0, -0.10),
-    new THREE.Vector3(-0.34, 0.62, -0.10),
-    new THREE.Vector3(-0.34, 0.73, -0.055),
-    new THREE.Vector3(-0.34, 0.745, 0),
-    new THREE.Vector3(-0.34, 0.73, 0.055),
-    new THREE.Vector3(-0.34, 0.62, 0.10),
+    new THREE.Vector3(-0.34, 0.67, -0.10),
+    new THREE.Vector3(-0.34, 0.78, -0.055),
+    new THREE.Vector3(-0.34, 0.795, 0),
+    new THREE.Vector3(-0.34, 0.78, 0.055),
+    new THREE.Vector3(-0.34, 0.67, 0.10),
     new THREE.Vector3(-0.34, 0, 0.10),
   ];
   const westUTube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(westLegPts), 28, 0.036, 16, false), glossOliveMat);
@@ -1070,11 +1076,11 @@ function buildSypialniaMaster(root, { mats, interactives }) {
 
   const eastLegPts = [
     new THREE.Vector3(0.34 - 0.10, 0, 0),
-    new THREE.Vector3(0.34 - 0.10, 0.62, 0),
-    new THREE.Vector3(0.34 - 0.055, 0.73, 0),
-    new THREE.Vector3(0.34, 0.745, 0),
-    new THREE.Vector3(0.34 + 0.055, 0.73, 0),
-    new THREE.Vector3(0.34 + 0.10, 0.62, 0),
+    new THREE.Vector3(0.34 - 0.10, 0.67, 0),
+    new THREE.Vector3(0.34 - 0.055, 0.78, 0),
+    new THREE.Vector3(0.34, 0.795, 0),
+    new THREE.Vector3(0.34 + 0.055, 0.78, 0),
+    new THREE.Vector3(0.34 + 0.10, 0.67, 0),
     new THREE.Vector3(0.34 + 0.10, 0, 0),
   ];
   const eastUTube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(eastLegPts), 28, 0.036, 16, false), glossOliveMat);
@@ -1083,8 +1089,8 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   fCons.add(eastUTube);
 
   // Minimalist console styling: 2 stacked white hardcover books ONLY
-  addBox(fCons, 0.27, 0.028, 0.19, mats.whiteMdf, 0.14, 0.814, 0.005);
-  const topBook = addBox(fCons, 0.22, 0.024, 0.16, mats.wallWhite, 0.12, 0.840, 0.008);
+  addBox(fCons, 0.27, 0.028, 0.19, mats.whiteMdf, 0.14, 0.864, 0.005);
+  const topBook = addBox(fCons, 0.22, 0.024, 0.16, mats.wallWhite, 0.12, 0.890, 0.008);
   topBook.rotation.y = 0.12;
 
   // Large FRAMELESS Stretched Figurative Canvas Art (80x120 cm, X = 12.85..13.65, Y = 4.15..5.35, sypialniamaster2.jpg)
@@ -1293,6 +1299,10 @@ function buildGarderobaMaster(root, { mats, interactives }) {
     const wLongRod = addCyl(cab, 0.011, 0.011, 0.73, 12, mats.brushedNickel, 12.83, Y0 + 2.01, 4.075);
     wLongRod.rotation.x = Math.PI / 2;
   }
+  {
+    const wLowRod = addCyl(cab, 0.011, 0.011, 0.73, 12, mats.brushedNickel, 12.83, Y0 + 1.10, 4.075);
+    wLowRod.rotation.x = Math.PI / 2;
+  }
   addWardrobeGarment(cab, 12.83, Y0 + 2.01, 3.86, mats.oliveFabric, 0, mats.brushedNickel, 1.12);
   addWardrobeGarment(cab, 12.83, Y0 + 2.01, 4.04, mats.creamBoucle, 0, mats.brushedNickel, 1.24);
   addWardrobeGarment(cab, 12.83, Y0 + 2.01, 4.22, mats.burgundyVelvet, 0, mats.brushedNickel, 1.05);
@@ -1457,18 +1467,24 @@ function buildGarderobaMaster(root, { mats, interactives }) {
 
   // === D. Full-Height Glued Wall Mirror on South Wall beside arch (X = 13.12..13.86, Z = 4.46, Y = 3.15..5.75) ===
   // Narrowed to X <= 13.86 so F_SKT_16 (13.92) & sw_F14A (14.01) sit cleanly on solid wall clear of mirror glass
-  addBox(g, 0.74, CLEAR_H, 0.010, mats.mirror, 13.49, Y0 + CLEAR_H * 0.5, 4.458, { cast: false });
+  addBox(g, 0.98, CLEAR_H, 0.010, mats.mirror, 13.61, Y0 + CLEAR_H * 0.5, 4.458, { cast: false }); // X = 13.12..14.10
+  addBox(g, 0.90, 0.50, 0.010, mats.mirror, 14.55, Y0 + 2.35, 4.458, { cast: false }); // above arch X = 14.10..15.00, Y0+2.10..Y0+2.60
+  addBox(g, 0.15, CLEAR_H, 0.010, mats.mirror, 15.075, Y0 + CLEAR_H * 0.5, 4.458, { cast: false }); // pillar X = 15.00..15.15
+  // 10 cm white skirting in front of mirror (flush) + East window reveal return
+  addBox(g, 0.98, 0.10, 0.012, mats.whiteMdf, 13.61, Y0 + 0.05, 4.447, { cast: false });
+  addBox(g, 0.15, 0.10, 0.012, mats.whiteMdf, 15.075, Y0 + 0.05, 4.447, { cast: false });
+  addBox(g, 0.15, 0.10, 0.012, mats.whiteMdf, 15.075, Y0 + 0.05, 3.876, { cast: false }); // reveal return at ext_f_e2 North jamb (Z = 3.87)
 
   // === E. Olive Velvet Waterfall Bench (62x34x46 cm at X = 13.55, Z = 4.16, mats.oliveFabric) ===
   // Footprint including 1.5 cm bevel: X = 13.24..13.86 (exposes F_SKT_16 at 13.92!), Z = 3.99..4.33, lifted +0.017 so 15 mm bevel sits cleanly on floor_f_gard!
   const bench = new THREE.Group();
   bench.name = 'OliveVelvetWaterfallBench';
-  bench.position.set(13.55, Y0 + 0.017, 4.16);
+  bench.position.set(13.61, Y0 + 0.017, 4.145);
   g.add(bench);
 
   // Continuous waterfall inverted-U silhouette in XY extruded along Z (total width 62 cm, depth 34 cm with bevel)
-  const bw = 0.59;
-  const bh = 0.46;
+  const bw = 0.58;
+  const bh = 0.428;
   const thick = 0.095;
   const rOut = 0.080;
   const rIn = 0.036;
@@ -1487,8 +1503,8 @@ function buildGarderobaMaster(root, { mats, interactives }) {
   wfShape.lineTo(-bw * 0.5 + thick, 0);
   wfShape.closePath();
 
-  const wfGeo = new THREE.ExtrudeGeometry(wfShape, { depth: 0.31, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
-  wfGeo.translate(0, 0, -0.155);
+  const wfGeo = new THREE.ExtrudeGeometry(wfShape, { depth: 0.38, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
+  wfGeo.translate(0, 0, -0.19);
   const wfMesh = new THREE.Mesh(wfGeo, mats.oliveFabric);
   wfMesh.castShadow = true;
   wfMesh.receiveShadow = true;

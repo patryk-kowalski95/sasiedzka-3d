@@ -1114,9 +1114,9 @@ export function buildKitchenAndPantry({ mats, interactives }) {
       g.add(pf);
     }
 
-    // --- 1f. Vertical Cream Glazed Tile Backsplash (Y = 0.90..1.72, tucked cleanly behind scalloped arches to carcass bottom Y=1.71) ---
-    const backsplash = makeTiledPanel(totalLen, 0.82, 0.014, mats.tileCocoWhite, 0.72, 0.50);
-    backsplash.position.set((xStart + xEnd) / 2, 1.31, 8.142);
+    // --- 1f. Vertical Cream Glazed Tile Backsplash (Y = 0.90..1.50, 60 cm, 5x15 cm modules; tucked cleanly behind scalloped arches to carcass bottom Y=1.71) ---
+    const backsplash = makeTiledPanel(totalLen, 0.60, 0.014, mats.tileCocoWhite, 0.96, 0.667); // 5x15 cm modules
+    backsplash.position.set((xStart + xEnd) / 2, 1.20, 8.142);
     g.add(backsplash);
 
     // 60 cm Twin Parallel Stainless Rail Knife Bar + 5 Stylized Knives over prep zone (X = 13.485, Y = 1.25, Z = 8.13)
@@ -1412,12 +1412,17 @@ export function buildKitchenAndPantry({ mats, interactives }) {
       const blindW = 1.08;
       const blindCx = (10.19 + 11.29) / 2; // 10.74
       const blindZ = 8.12;
-      const blindBotY = 1.79;
-      const blindTopY = 2.475;
+      const blindBotY = 2.01;
+      const blindTopY = 2.80;
+
+      // 10 cm white ceiling molding (Y = 2.70..2.80, X = 10.19..11.29, Z = 8.05..8.07)
+      const blindMolding = makeBox(1.10, 0.10, 0.02, mats.wallWhite, true, true);
+      blindMolding.position.set(blindCx, 2.75, 8.06);
+      g.add(blindMolding);
 
       // Headrail & raised bottom weighting bar
       const headrail = makeBox(blindW, 0.042, 0.04, mats.matteBlack, true, true);
-      headrail.position.set(blindCx, blindTopY, blindZ);
+      headrail.position.set(blindCx, blindTopY - 0.021, blindZ);
       g.add(headrail);
 
       const botBar = makeBox(blindW, 0.020, 0.030, mats.matteBlack, true, true);
@@ -1449,7 +1454,7 @@ export function buildKitchenAndPantry({ mats, interactives }) {
         g.add(tapeFront);
       }
       const wand = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.90, 8), mats.matteBlack);
-      wand.position.set(blindCx + 0.49, 2.02, blindZ - 0.025);
+      wand.position.set(blindCx + 0.49, 2.30, blindZ - 0.025);
       g.add(wand);
     }
 
@@ -1497,9 +1502,7 @@ export function buildKitchenAndPantry({ mats, interactives }) {
     // 3. 12 cm North Wall Cladding ("Okładzina na ścianie", Z = 5.35..5.47, full Y = 0..2.80, wrapping 12 cm masonry stub!)
     {
       // Slim 6 mm oak cladding skin wrapping the 12 cm masonry stub (X = 9.49..10.19, Z = 5.35..5.47) cleanly with zero Z-fighting
-      const northFace = makeBox(depth + 0.005, 2.80, 0.006, tallOakMat, true, true);
-      northFace.position.set((xBack + xFront) / 2 + 0.0025, 1.40, 5.347);
-      g.add(northFace);
+      // (North face oak veneer removed: Hol wallpaper runs there)
 
       const eastFace = makeBox(0.006, 2.80, 0.128, tallOakMat, true, true);
       eastFace.position.set(xFront + 0.002, 1.40, 5.408);
@@ -3014,14 +3017,26 @@ export function buildKitchenAndPantry({ mats, interactives }) {
     g.add(ctW);
 
     // Vertical Cream Backsplash Tiles (Y = 0.90..1.50) trimmed around SE shaft & to Z = 6.71..8.15
-    const bsS = makeTiledPanel(shaftX0 - x0, 0.60, 0.014, mats.tileCocoWhite, 0.72, 0.50);
+    const bsS = makeTiledPanel(shaftX0 - x0, 0.60, 0.014, mats.tileCocoWhite, 0.96, 0.667);
     bsS.position.set((x0 + shaftX0) / 2, 1.20, z1 - 0.008);
     g.add(bsS);
 
-    const bsW = makeTiledPanel(z1 - westRunZ0, 0.60, 0.014, mats.tileCocoWhite, 0.72, 0.50);
+    const bsW = makeTiledPanel(z1 - westRunZ0, 0.60, 0.014, mats.tileCocoWhite, 0.96, 0.667);
     bsW.rotation.y = Math.PI / 2;
     bsW.position.set(x0 + 0.008, 1.20, (westRunZ0 + z1) / 2);
     g.add(bsW);
+
+    // 10 cm white baseboards on East partition (X=9.37 face) + 12 cm doorway reveal returns
+    for (const [za, zb] of [[6.07, 6.57], [7.35, 7.60]]) {
+      const bb = makeBox(0.012, 0.10, zb - za, mats.whiteMdf, false, true);
+      bb.position.set(x1 - 0.006, 0.05, (za + zb) / 2);
+      g.add(bb);
+    }
+    for (const zr of [6.576, 7.344]) {
+      const ret = makeBox(0.12, 0.10, 0.012, mats.whiteMdf, false, true);
+      ret.position.set(x1 + 0.06, 0.05, zr);
+      g.add(ret);
+    }
 
     // --- 4c. Three Open Oak Floating Shelves (4 cm thick, 30 cm deep, Y = 1.50..1.54, 1.94..1.98, 2.38..2.42) ---
     // South arm cut cleanly around 19 × 17 cm SE shaft; West arm trimmed to Z = 6.71..7.85 (114 cm clear of South shelf!)

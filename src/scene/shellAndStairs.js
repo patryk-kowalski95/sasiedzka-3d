@@ -4,11 +4,11 @@ import { LEVELS, HOUSE, ROOMS, EXTERIOR_OPENINGS, STAIRCASE } from '../data/blue
 // World-space UV scales calibrated to procedural texture repeat factors in materials.js
 const FLOOR_UV_SCALE = {
   oakHerringbone: 1 / 1.72,
-  tileKasbah: 1 / 3.8,
-  terrazzoGround: 1 / 1.4,
-  terrazzoKids: 1 / 1.6,
+  tileKasbah: 1 / 2.4,
+  terrazzoGround: 1 / 1.2,
+  terrazzoKids: 1 / 1.2,
   terrazzoMaster: 1 / 1.5,
-  tileTesseraeFloor: 1 / 3.2,
+  tileTesseraeFloor: 1 / 1.68,
   outOfScopeFloor: 1,
 };
 
@@ -909,7 +909,7 @@ function buildHolCorridorRoundedPortal({ parent, mats }) {
   const z1 = 5.35;
   const hOpen = 2.48;
   const hTop = LEVELS.PARTER_CEIL; // 2.80
-  const r = 0.22;
+  const r = 0.20;
   const depth = 0.25; // X = 5.30..5.55
 
   const archShape = new THREE.Shape();
@@ -931,7 +931,7 @@ function buildHolCorridorRoundedPortal({ parent, mats }) {
   parent.add(archMesh);
 
   // Subtle concave R=0.25 white plaster corner fillet behind burgundy console at (5.55, 2.80)
-  const fr = 0.25;
+  const fr = 0.15;
   const filletShape = new THREE.Shape();
   filletShape.moveTo(5.55, -2.80);
   filletShape.lineTo(5.55, -(2.80 + fr));
@@ -1966,11 +1966,11 @@ function buildFloorsAndSlab({ parterGroup, pietroGroup, mats }) {
   }));
   // Threshold fills (flush at Y=-0.02..-0.001) so doorways never expose seams
   const parterThresholds = [
-    [5.90, 7.40, 5.35, 5.60, 'oakHerringbone'], // Wiatrołap R20 portal
+    [5.90, 7.40, 5.35, 5.60, 'tileKasbah'], // Wiatrołap R20 portal
     [5.55, 7.50, 8.15, 8.27, 'tileKasbah'],     // Front entry interior reveal to aluminum threshold
     [2.51, 3.41, 5.35, 5.47, 'terrazzoGround'], // Guest Bath door
     [5.45, 5.55, 6.55, 7.35, 'tileKasbah'],     // Garderoba pocket door
-    [9.37, 9.49, 6.45, 7.43, 'oakHerringbone'], // Spiżarnia passage (aligned with Kitchen Hawa portal)
+    [9.37, 9.49, 6.47, 7.35, 'oakHerringbone'], // Spiżarnia passage (aligned with Kitchen Hawa portal)
     [2.30, 2.42, 4.14, 5.04, 'oakHerringbone'], // OOS utility door
     [2.52, 3.42, 3.83, 3.95, 'oakHerringbone'], // OOS NW guest door
     [5.30, 5.55, 1.72, 2.62, 'terrazzoGround'], // Under-stair storage access from Warsztat
@@ -2016,12 +2016,12 @@ function buildFloorsAndSlab({ parterGroup, pietroGroup, mats }) {
     [5.30, 5.55, 2.80, 4.05, 'oakHerringbone'], // Corridor sliding doors
     [4.10, 5.00, 5.35, 5.47, 'terrazzoKids'],   // Kids' Bath door
     [11.30, 12.20, 4.05, 4.17, 'oakHerringbone'], // Master Bedroom door
-    [10.98, 11.10, 7.05, 7.95, 'oakHerringbone'], // Master Bath secret door
+    [11.041, 11.10, 7.10, 7.90, 'oakHerringbone'], // Master Bath secret door
     [14.10, 15.00, 4.47, 4.59, 'oakHerringbone'], // Master Closet R45 arch
     [3.38, 3.50, 2.28, 3.18, 'oakHerringbone'], // OOS NW door (02.pdf)
     [3.38, 3.50, 4.40, 5.30, 'oakHerringbone'], // OOS SW door (opening Z=4.40..5.30)
     [4.20, 5.10, 2.01, 2.13, 'oakHerringbone'], // Schowek door (02.pdf)
-    [6.35, 7.25, 4.05, 4.17, 'oakHerringbone'], // Gabinet door
+    [6.30, 7.20, 4.05, 4.17, 'oakHerringbone'], // Gabinet door
     [8.98, 9.88, 4.05, 4.17, 'oakHerringbone'], // Pralnia door (02.pdf)
   ];
   for (const [x0, x1, z0, z1, matKey] of pietroThresholds) {
@@ -2147,7 +2147,7 @@ function buildParterInteriorWalls({ parterGroup, colliders, mats, interactives }
     parent: parterGroup, colliders, axis: 'Z',
     fixed0: 9.37, fixed1: 9.49, span0: 5.47, span1: 8.15,
     yBase: 0, yTop: H,
-    openings: [{ a0: 6.57, a1: 7.35, y0: 0, y1: 2.20, passable: true }],
+    openings: [{ a0: 6.47, a1: 7.35, y0: 0, y1: 2.20, passable: true }],
     material: mats.wallWhite, floor: 'parter', namePrefix: 'p_spiz_e',
   });
 }
@@ -2238,7 +2238,7 @@ function buildPietroInteriorWalls({ pietroGroup, colliders, mats, interactives }
     fixed0: 4.05, fixed1: 4.17, span0: 5.55, span1: 12.40,
     yBase: y0, yTop: y1,
     openings: [
-      { a0: 6.35, a1: 7.25, y0, y1: y0 + 2.10, passable: true },   // Gabinet
+      { a0: 6.30, a1: 7.20, y0, y1: y0 + 2.10, passable: true },   // Gabinet
       { a0: 8.98, a1: 9.88, y0, y1: y0 + 2.10, passable: true },   // Pralnia (02.pdf)
       { a0: 11.30, a1: 12.20, y0, y1: y0 + 2.10, passable: true }, // Master Bedroom entry
     ],
@@ -2246,7 +2246,7 @@ function buildPietroInteriorWalls({ pietroGroup, colliders, mats, interactives }
   });
   buildSwingInteriorDoor({
     parent: pietroGroup, interactives, id: 'door_oos_f_ms', label: 'Drzwi Gabinet (piętro)',
-    axis: 'X', wall0: 4.05, wall1: 4.17, open0: 6.35, open1: 7.25, yBase: y0,
+    axis: 'X', wall0: 4.05, wall1: 4.17, open0: 6.30, open1: 7.20, yBase: y0,
     hingeAtEnd: false, swingDir: 1,
     leafMat: mats.whiteMdf, frameMat: mats.whiteMdf, handleMat: mats.brushedNickel,
   });
@@ -2281,18 +2281,18 @@ function buildPietroInteriorWalls({ pietroGroup, colliders, mats, interactives }
   });
 
   // 9. Wall between (Pralnia + Master Bath) and Master Bedroom (X=10.98..11.10)
-  // + Secret wallpapered door (door_laz_master, Z=7.05..7.95, swings East)
+  // + Secret wallpapered door (door_laz_master, Z=7.10..7.90, swings East)
   buildSegmentedWall({
     parent: pietroGroup, colliders, axis: 'Z',
     fixed0: 10.98, fixed1: 11.10, span0: 4.17, span1: 8.15,
     yBase: y0, yTop: y1,
-    openings: [{ a0: 7.05, a1: 7.95, y0, y1: y0 + 2.10, passable: true }],
+    openings: [{ a0: 7.10, a1: 7.90, y0, y1: y0 + 2.10, passable: true }],
     material: mats.wallWhite, floor: 'pietro', namePrefix: 'f_laz_syp_div',
   });
   buildSwingInteriorDoor({
     parent: pietroGroup, interactives, id: 'door_laz_master', label: 'Ukryte drzwi Łazienka Master',
-    axis: 'Z', wall0: 10.98, wall1: 11.10, open0: 7.05, open1: 7.95, yBase: y0,
-    hingeAtEnd: true, swingDir: 1, // Swings East into Sypialnia Master
+    axis: 'Z', wall0: 10.98, wall1: 11.10, open0: 7.10, open1: 7.90, yBase: y0,
+    hingeAtEnd: false, swingDir: 1, // Swings East into Sypialnia Master; hinge on NORTH side
     leafMat: mats.wallpaperLinen,
     backMat: mats.wallWhite,
     frameMat: mats.wallWhite,
@@ -2515,16 +2515,15 @@ function buildCeilings({ ceilingParterGroup, ceilingPietroGroup, mats, interacti
   // Kids' Bathroom (Łazienka Dzieci) signature painted sage-green rounded ceiling accent
   // Narrowed strictly to vanity alcove width (Z=5.92..6.84, extending East to X=4.55, R=0.35 per łazienkadzieci1/4.jpg)
   const kbX0 = 3.502;
-  const kbX1 = 4.55;
+  const kbXc = 4.37; // rect to X=4.37 + full half-circle R=0.46 (reach X=4.83)
   const kbZ0 = 5.92;
   const kbZ1 = 6.84;
-  const kbR = 0.35;
+  const kbR = 0.46;
+  const kbZc = 6.38;
   const kbShape = new THREE.Shape();
   kbShape.moveTo(kbX0, kbZ0);
-  kbShape.lineTo(kbX1 - kbR, kbZ0);
-  kbShape.absarc(kbX1 - kbR, kbZ0 + kbR, kbR, -Math.PI / 2, 0, false);
-  kbShape.lineTo(kbX1, kbZ1 - kbR);
-  kbShape.absarc(kbX1 - kbR, kbZ1 - kbR, kbR, 0, Math.PI / 2, false);
+  kbShape.lineTo(kbXc, kbZ0);
+  kbShape.absarc(kbXc, kbZc, kbR, -Math.PI / 2, Math.PI / 2, false);
   kbShape.lineTo(kbX0, kbZ1);
   kbShape.closePath();
 

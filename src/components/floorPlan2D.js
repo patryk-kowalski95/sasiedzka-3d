@@ -51,7 +51,7 @@ const INTERIOR_DOORS = {
     // Garderoba Parter pocket sliding door on East wall (X=545..555, Z=655..735, sliding North)
     { type: 'pocket', x: 550, y0: 655, y1: 735, slideDir: 'N', cut: { x: 544, y: 655, w: 12, h: 80 } },
     // Spiżarnia -> Kuchnia concealed Hawa double pocket doors (78 cm clear passage Z=657..735 + 2×10 cm side pockets)
-    { type: 'hawa-double', x0: 937, x1: 1019, y0: 657, y1: 735, cut: { x: 936, y: 657, w: 14, h: 78 } },
+    { type: 'hawa-double', x0: 937, x1: 1019, y0: 657, y1: 735, cut: { x: 936, y: 647, w: 14, h: 88 } },
     // Gościnny / Craftroom door (Z=414..504, 90 cm swinging West — active in-scope swing!)
     { type: 'hinged', hx: 230, hy: 414, r: 90, startDeg: 90, endDeg: 180, cut: { x: 229, y: 414, w: 15, h: 90 } },
     // Warsztat i Ogród door cleanly West of corridor closet (X=252..342, Z=383..395, 90 cm swinging North into alcove)
@@ -66,15 +66,15 @@ const INTERIOR_DOORS = {
     { type: 'slide', x0: 542, y0: 282, x1: 542, y1: 403 },
     // Sypialnia Master entrance from Antresola (X=1130..1220, 90 cm hinged WEST per #189, swinging South)
     { type: 'hinged', hx: 1130, hy: 417, r: 90, startDeg: 0, endDeg: 90, cut: { x: 1130, y: 404, w: 90, h: 15 } },
-    // Łazienka Master from Sypialnia (Z=705..795, 90 cm hinged SOUTH, swinging EAST outward into Sypialnia Master)
-    { type: 'hinged', hx: 1110, hy: 795, r: 90, startDeg: -90, endDeg: 0, cut: { x: 1097, y: 705, w: 15, h: 90 } },
+    // Łazienka Master from Sypialnia (Z=710..790, 80 cm hinged NORTH, swinging EAST outward into Sypialnia Master)
+    { type: 'hinged', hx: 1110, hy: 710, r: 80, startDeg: 0, endDeg: 90, cut: { x: 1097, y: 710, w: 15, h: 80 } },
     // Garderoba Master R45 open arch (X=1410..1500, Z=447..459, NO sliding door!)
     { type: 'portal', x0: 1410, x1: 1500, y0: 447, y1: 459, r: 45, label: 'R45', cut: { x: 1410, y: 446, w: 90, h: 14 } },
     // Pokój Chłopca 1 (Z=228..318, hinge S), Pokój Chłopca 2 (Z=440..530, hinge N per 02.pdf!), Schowek (outward S), Gabinet, Pralnia (hinge E outward N per 02.pdf!)
     { type: 'hinged', hx: 338, hy: 318, r: 90, startDeg: -90, endDeg: -180, cut: { x: 337, y: 228, w: 15, h: 90 } },
     { type: 'hinged', hx: 338, hy: 440, r: 90, startDeg: 90, endDeg: 180, cut: { x: 337, y: 440, w: 15, h: 90 } },
     { type: 'hinged', hx: 420, hy: 213, r: 90, startDeg: 0, endDeg: 90, cut: { x: 420, y: 200, w: 90, h: 15 } },
-    { type: 'hinged', hx: 635, hy: 417, r: 90, startDeg: 0, endDeg: 90, cut: { x: 635, y: 404, w: 90, h: 15 } },
+    { type: 'hinged', hx: 630, hy: 417, r: 90, startDeg: 0, endDeg: 90, cut: { x: 630, y: 404, w: 90, h: 15 } },
     { type: 'hinged', hx: 988, hy: 405, r: 90, startDeg: 180, endDeg: 270, cut: { x: 898, y: 404, w: 90, h: 15 } },
   ],
 };

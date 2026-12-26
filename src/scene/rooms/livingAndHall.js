@@ -476,6 +476,14 @@ function buildWiatrolap(root, { mats, interactives }) {
   portalOakMesh.receiveShadow = true;
   g.add(portalOakMesh);
 
+  // 10 cm white baseboards (mats.whiteMdf) on Wiatrołap oak cladding: South pillar (X = 7.50..7.75 at Z = 8.15 face), West wall oak segments, North piers
+  addBox(g, 0.25, 0.10, 0.014, mats.whiteMdf, 7.625, 0.05, 8.143, { cast: false });
+  for (const [z0, z1] of westOakSegs) {
+    addBox(g, 0.014, 0.10, z1 - z0, mats.whiteMdf, 5.563, 0.05, (z0 + z1) * 0.5, { cast: false });
+  }
+  addBox(g, 0.35, 0.10, 0.014, mats.whiteMdf, 5.725, 0.05, 5.613, { cast: false });
+  addBox(g, 0.35, 0.10, 0.014, mats.whiteMdf, 7.575, 0.05, 5.613, { cast: false });
+
   // Continuous deep olive upper band around Wiatrołap perimeter (Y = 2.50..2.80)
   addBox(g, 0.010, 0.30, eastLen, mats.wallOliveVestibule, 5.556, 2.65, eastMidZ, { cast: false });
   addBox(g, 2.20, 0.30, 0.010, mats.wallOliveVestibule, 6.65, 2.65, 8.144, { cast: false });
@@ -483,15 +491,15 @@ function buildWiatrolap(root, { mats, interactives }) {
 
   // --- East Wall Tall Rounded Black-Framed Mirror behind Console (W = 1.32, H = 1.94, R = 0.18, Y = 0.44..2.38, X = 7.736) ---
   const mirrorGrp = new THREE.Group();
-  mirrorGrp.position.set(7.736, 1.41, 6.69);
+  mirrorGrp.position.set(7.736, 1.36, 6.875); // 150 x 200 cm, Y = 0.36..2.36
   mirrorGrp.rotation.y = -Math.PI / 2; // Local +Z points toward -X (into Wiatrołap)
-  const frameShape = createRoundedRectShape(1.32, 1.94, 0.18);
+  const frameShape = createRoundedRectShape(1.50, 2.00, 0.20);
   const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: 0.020, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2, curveSegments: 20 });
   const frameMesh = new THREE.Mesh(frameGeo, mats.matteBlack);
   frameMesh.castShadow = true;
   mirrorGrp.add(frameMesh);
 
-  const glassShape = createRoundedRectShape(1.288, 1.908, 0.164);
+  const glassShape = createRoundedRectShape(1.468, 1.968, 0.184);
   const glassMesh = new THREE.Mesh(new THREE.ShapeGeometry(glassShape, 20), mats.mirror);
   glassMesh.position.z = 0.024;
   mirrorGrp.add(glassMesh);
@@ -500,12 +508,12 @@ function buildWiatrolap(root, { mats, interactives }) {
   // --- East Wall Sidney Oak Console (114x43x82 cm, Z = 6.12..7.26, X = 7.275..7.705, clear of front door & mirror!) ---
   // Flush continuous C-curved wrap-around monolith ends (Y = 0..0.82) enclosing 2 handleless drawers & hollow carcass recess
   const cons = new THREE.Group();
-  cons.position.set(7.705, 0, 6.69);
+  cons.position.set(7.715, 0, 6.875); // 120 x 45 cm, Z = 6.275..7.475, X = 7.265..7.715 (clear of mirror)
   g.add(cons);
 
-  const cHalf = 0.57;   // total Z span = 1.14 m (Z = 6.12..7.26)
-  const cDepth = 0.43;  // total X depth = 0.43 m
-  const cR = 0.195;     // sweeping C-curve wrap-around end radius
+  const cHalf = 0.60;   // total Z span = 1.20 m (Z = 6.275..7.475)
+  const cDepth = 0.45;  // total X depth = 0.45 m
+  const cR = 0.205;     // sweeping C-curve wrap-around end radius
   const cavHalf = cHalf - cR; // 0.375 -> 0.75 m open center span between monolith ends
 
   // Flush top slab (Y = 0.790..0.820) matching exact outer C-curved contour
@@ -568,8 +576,8 @@ function buildWiatrolap(root, { mats, interactives }) {
 
   // Two interactive flush HANDLELESS drawers in the flat front span (slideX toward -X)
   const drawerSpecs = [
-    { id: 'wiatrolap_console_drawer_n', label: 'Szuflada konsoli wiatrołapu (L)', z: -0.188 },
-    { id: 'wiatrolap_console_drawer_s', label: 'Szuflada konsoli wiatrołapu (P)', z: 0.188 },
+    { id: 'wiatrolap_console_drawer_n', label: 'Szuflada konsoli wiatrołapu (L)', z: -0.197 },
+    { id: 'wiatrolap_console_drawer_s', label: 'Szuflada konsoli wiatrołapu (P)', z: 0.197 },
   ];
   for (const ds of drawerSpecs) {
     const holder = new THREE.Group();
@@ -579,12 +587,12 @@ function buildWiatrolap(root, { mats, interactives }) {
     const drawer = new THREE.Group();
     holder.add(drawer);
     // Flush handleless oak front face with crisp 3 mm shadow reveal (zero nickel knobs)
-    addBox(drawer, 0.020, 0.162, 0.362, mats.naturalOak, -cDepth + 0.010, 0, 0);
+    addBox(drawer, 0.020, 0.162, 0.380, mats.naturalOak, -cDepth + 0.010, 0, 0);
     // Drawer box interior (clears hollow carcass cleanly when opened)
-    addBox(drawer, 0.34, 0.016, 0.326, mats.naturalOak, -0.24, -0.062, 0);
-    addBox(drawer, 0.34, 0.12, 0.016, mats.naturalOak, -0.24, -0.006, -0.155);
-    addBox(drawer, 0.34, 0.12, 0.016, mats.naturalOak, -0.24, -0.006, 0.155);
-    addBox(drawer, 0.016, 0.12, 0.326, mats.naturalOak, -0.075, -0.006, 0);
+    addBox(drawer, 0.34, 0.016, 0.344, mats.naturalOak, -0.24, -0.062, 0);
+    addBox(drawer, 0.34, 0.12, 0.016, mats.naturalOak, -0.24, -0.006, -0.164);
+    addBox(drawer, 0.34, 0.12, 0.016, mats.naturalOak, -0.24, -0.006, 0.164);
+    addBox(drawer, 0.016, 0.12, 0.344, mats.naturalOak, -0.075, -0.006, 0);
 
     interactives.registerOpenable({
       id: ds.id,
@@ -597,12 +605,12 @@ function buildWiatrolap(root, { mats, interactives }) {
   }
 
   // Console top styling (ceramic tray + olive ceramic vase)
-  addCyl(cons, 0.095, 0.085, 0.018, 20, mats.ceramicWhite, -0.21, 0.829, 0.26);
-  addCyl(cons, 0.032, 0.052, 0.17, 18, mats.ceramicSage, -0.20, 0.905, -0.29);
+  addCyl(cons, 0.095, 0.085, 0.018, 20, mats.ceramicWhite, -0.21, 0.829, 0.28);
+  addCyl(cons, 0.032, 0.052, 0.17, 18, mats.ceramicSage, -0.20, 0.905, -0.31);
 
   // --- 3-Tier Stacked Caramel Round Woven Pouf (mats.caramelWoven) tucked beneath console ---
   const pouf = new THREE.Group();
-  pouf.position.set(7.44, 0, 6.69);
+  pouf.position.set(7.44, 0, 6.875);
   g.add(pouf);
   const tierRadii = [0.225, 0.215, 0.205];
   tierRadii.forEach((r, idx) => {
@@ -735,6 +743,10 @@ function buildGarderobaParter(root, { mats, interactives }) {
     g.add(mesh);
   };
 
+  // --- 10 cm white baseboards on East partition (X = 5.45 face, Garderoba side) ---
+  addBox(g, 0.014, 0.10, 0.48, mats.whiteMdf, 5.443, 0.05, 6.31, { cast: false });  // Z = 6.07..6.55
+  addBox(g, 0.014, 0.10, 0.05, mats.whiteMdf, 5.443, 0.05, 7.375, { cast: false }); // Z = 7.35..7.40
+
   // --- 17 × 19 cm NE Plumbing Shaft Enclosure (X = 5.28..5.45, Z = 5.47..5.66, full height Y = 0..2.80) ---
   addBox(g, 0.17, H, 0.19, mats.greigeMdf, 5.365, H * 0.5, 5.565);
 
@@ -816,7 +828,7 @@ function buildGarderobaParter(root, { mats, interactives }) {
   addBox(g, 0.34, 0.20, 0.24, mats.whiteMdf, 4.39, 2.53, 6.68, { cast: false });
   addBox(g, 0.34, 0.20, 0.24, mats.creamBoucle, 4.39, 2.53, 6.94, { cast: false });
 
-  // --- Aligned Shelves (Y = 0.33, 0.65, 1.95, 2.42) & 128 cm Hanging Rods (Y = 1.84) across ALL 4 Flanking/Wing Zones ---
+  // --- Aligned Shelves (Y = 0.33, 0.65, 1.95, 2.42) & 128 cm Hanging Rods (Y = 1.885) across ALL 4 Flanking/Wing Zones ---
   const alignedYs = [0.33, 0.65, 1.95, 2.42];
   for (const sy of alignedYs) {
     // North wing tapered shelves (Z = 5.49..6.07, X = 4.10..5.43)
@@ -829,32 +841,32 @@ function buildGarderobaParter(root, { mats, interactives }) {
     addBox(g, 1.03, 0.020, 0.58, mats.greigeMdf, 4.615, sy, 7.84);
   }
 
-  // 1) North wing hanging rod (Y = 1.84, 128 cm bay Y = 0.66..1.94) + coats
-  const nRod = addCyl(g, 0.012, 0.012, 1.30, 12, mats.brushedNickel, 4.76, 1.84, 5.77);
+  // 1) North wing hanging rod (Y = 1.885, 128 cm bay Y = 0.66..1.94) + coats
+  const nRod = addCyl(g, 0.012, 0.012, 1.30, 12, mats.brushedNickel, 4.76, 1.885, 5.77);
   nRod.rotation.z = Math.PI / 2;
-  addHangerCoat(g, 4.54, 1.84, 5.77, warmIvoryMat, Math.PI / 2);
-  addHangerCoat(g, 4.74, 1.84, 5.77, mats.creamBoucle, Math.PI / 2);
-  addHangerCoat(g, 4.94, 1.84, 5.77, lightSandMat, Math.PI / 2);
-  addHangerCoat(g, 5.14, 1.84, 5.77, mats.curtainBeige, Math.PI / 2);
+  addHangerCoat(g, 4.54, 1.885, 5.77, warmIvoryMat, Math.PI / 2);
+  addHangerCoat(g, 4.74, 1.885, 5.77, mats.creamBoucle, Math.PI / 2);
+  addHangerCoat(g, 4.94, 1.885, 5.77, lightSandMat, Math.PI / 2);
+  addHangerCoat(g, 5.14, 1.885, 5.77, mats.curtainBeige, Math.PI / 2);
 
-  // 2) NW 42 cm bay hanging rod (Y = 1.84, Z = 6.09..6.51) + coats
-  const nwRod = addCyl(g, 0.012, 0.012, 0.42, 12, mats.brushedNickel, 4.39, 1.84, 6.30);
+  // 2) NW 42 cm bay hanging rod (Y = 1.885, Z = 6.09..6.51) + coats
+  const nwRod = addCyl(g, 0.012, 0.012, 0.42, 12, mats.brushedNickel, 4.39, 1.885, 6.30);
   nwRod.rotation.x = Math.PI / 2;
-  addHangerCoat(g, 4.39, 1.84, 6.23, mats.creamBoucle, 0);
-  addHangerCoat(g, 4.39, 1.84, 6.38, warmIvoryMat, 0);
+  addHangerCoat(g, 4.39, 1.885, 6.23, mats.creamBoucle, 0);
+  addHangerCoat(g, 4.39, 1.885, 6.38, warmIvoryMat, 0);
 
-  // 3) SW 42 cm bay hanging rod (Y = 1.84, Z = 7.11..7.53) + coats
-  const swRod = addCyl(g, 0.012, 0.012, 0.42, 12, mats.brushedNickel, 4.39, 1.84, 7.32);
+  // 3) SW 42 cm bay hanging rod (Y = 1.885, Z = 7.11..7.53) + coats
+  const swRod = addCyl(g, 0.012, 0.012, 0.42, 12, mats.brushedNickel, 4.39, 1.885, 7.32);
   swRod.rotation.x = Math.PI / 2;
-  addHangerCoat(g, 4.39, 1.84, 7.25, lightSandMat, 0);
-  addHangerCoat(g, 4.39, 1.84, 7.40, mats.curtainBeige, 0);
+  addHangerCoat(g, 4.39, 1.885, 7.25, lightSandMat, 0);
+  addHangerCoat(g, 4.39, 1.885, 7.40, mats.curtainBeige, 0);
 
-  // 4) South wing hanging rod (Y = 1.84, X = 4.10..5.13 behind recessed Wiatrołap bench) + coats
-  const sRod = addCyl(g, 0.012, 0.012, 1.03, 12, mats.brushedNickel, 4.615, 1.84, 7.84);
+  // 4) South wing hanging rod (Y = 1.885, X = 4.10..5.13 behind recessed Wiatrołap bench) + coats
+  const sRod = addCyl(g, 0.012, 0.012, 1.03, 12, mats.brushedNickel, 4.615, 1.885, 7.84);
   sRod.rotation.z = Math.PI / 2;
-  addHangerCoat(g, 4.52, 1.84, 7.84, mats.creamBoucle, Math.PI / 2);
-  addHangerCoat(g, 4.74, 1.84, 7.84, warmIvoryMat, Math.PI / 2);
-  addHangerCoat(g, 4.94, 1.84, 7.84, lightSandMat, Math.PI / 2);
+  addHangerCoat(g, 4.52, 1.885, 7.84, mats.creamBoucle, Math.PI / 2);
+  addHangerCoat(g, 4.74, 1.885, 7.84, warmIvoryMat, Math.PI / 2);
+  addHangerCoat(g, 4.94, 1.885, 7.84, lightSandMat, Math.PI / 2);
 
   // Upper shelf storage boxes (resting cleanly on Y = 1.96 & Y = 2.43)
   const boxSpecs = [
@@ -1027,17 +1039,17 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   }
 
   // === A2. Two Vertically Stacked Oak-Framed Square B&W Photos on East Face of Stair Spine Wall (X = 6.652) ===
-  const spinePhotoYs = [1.35, 1.95];
-  spinePhotoYs.forEach((py, idx) => {
+  const spinePhotos = [[1.35, 2.395], [1.60, 1.855], [1.90, 1.315]]; // 30x30 cm, staggered above stairs 2/4/6
+  spinePhotos.forEach(([py, pz], idx) => {
     const pf = new THREE.Group();
-    pf.position.set(6.652, py, 2.05);
+    pf.position.set(6.652, py, pz);
     g.add(pf);
     // Natural oak 38x38 cm frame facing +X (East toward ascending stair flight & Jadalnia)
-    addBox(pf, 0.022, 0.38, 0.38, mats.naturalOak, 0.011, 0, 0);
+    addBox(pf, 0.022, 0.30, 0.30, mats.naturalOak, 0.011, 0, 0);
     // White passe-partout mat
-    addBox(pf, 0.005, 0.34, 0.34, mats.wallWhite, 0.021, 0, 0, { cast: false });
+    addBox(pf, 0.005, 0.26, 0.26, mats.wallWhite, 0.021, 0, 0, { cast: false });
     // High-contrast monochrome B&W photography print
-    addBox(pf, 0.003, 0.26, 0.26, createBWPhotoMaterial(idx), 0.024, 0, 0, { cast: false });
+    addBox(pf, 0.003, 0.20, 0.20, createBWPhotoMaterial(idx), 0.024, 0, 0, { cast: false });
   });
 
   // === B. Full South Hol Dotted-Wave Wallpaper (X = 5.55..9.49, around & above Wiatrołap R20 portal) ===
@@ -1049,8 +1061,8 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   holSouthWallShape.lineTo(7.20, 2.48);
   holSouthWallShape.absarc(7.20, 2.28, 0.20, Math.PI * 0.5, 0, true);
   holSouthWallShape.lineTo(7.40, 0);
-  holSouthWallShape.lineTo(9.49, 0);
-  holSouthWallShape.lineTo(9.49, H);
+  holSouthWallShape.lineTo(10.17, 0);
+  holSouthWallShape.lineTo(10.17, H);
   holSouthWallShape.lineTo(5.55, H);
   holSouthWallShape.closePath();
   const holSouthWallGeo = scaleGeoUVs(
@@ -1064,20 +1076,20 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   holSouthWallpaper.receiveShadow = true;
   g.add(holSouthWallpaper);
 
-  // === B2. 8 cm Matte White Baseboards (mats.whiteMdf) along Hol, Korytarz & Under-Stair Walls ===
+  // === B2. 10 cm Matte White Baseboards (mats.whiteMdf) along Hol, Korytarz & Under-Stair Walls ===
   const addWhiteBaseboardX = (x0, x1, zFace, signZ) => {
     const len = x1 - x0;
     if (len < 0.02) return;
-    addBox(g, len, 0.08, 0.014, mats.whiteMdf, (x0 + x1) * 0.5, 0.04, zFace + signZ * 0.007, { cast: false });
+    addBox(g, len, 0.10, 0.014, mats.whiteMdf, (x0 + x1) * 0.5, 0.05, zFace + signZ * 0.007, { cast: false });
   };
   const addWhiteBaseboardZ = (z0, z1, xFace, signX) => {
     const len = z1 - z0;
     if (len < 0.02) return;
-    addBox(g, 0.014, 0.08, len, mats.whiteMdf, xFace + signX * 0.007, 0.04, (z0 + z1) * 0.5, { cast: false });
+    addBox(g, 0.014, 0.10, len, mats.whiteMdf, xFace + signX * 0.007, 0.05, (z0 + z1) * 0.5, { cast: false });
   };
   // Hol South wall (sideboard wall + West of portal, replacing oak baseboard)
   addWhiteBaseboardX(5.55, 5.90, 5.342, -1);
-  addWhiteBaseboardX(7.40, 9.49, 5.342, -1);
+  addWhiteBaseboardX(7.40, 10.17, 5.342, -1);
   // Hol West wall behind burgundy console (Z = 3.05..3.95, clearing R=0.25 corner fillet at 5.55,2.80) & under-stair South closure wall (X = 5.80..6.65)
   addWhiteBaseboardZ(3.05, 3.95, 5.55, 1);
   addWhiteBaseboardX(5.80, 6.65, 2.80, 1);
@@ -1099,23 +1111,23 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   // Low recessed 4.5 cm dark-oak plinth; handleless doors (Y = 0.06..0.77) with alternating interlocking up-arches & down-arches
   const sb = new THREE.Group();
   sb.name = 'SmokedOakSideboard';
-  sb.position.set(8.62, 0, 5.14);
+  sb.position.set(8.78, 0, 5.14); // 200 x 40 x 80 cm, X = 7.78..9.78
   g.add(sb);
 
   // Low recessed 4.5 cm dark-oak plinth (Y = 0..0.045)
-  addBox(sb, 1.66, 0.045, 0.34, mats.darkOak, 0, 0.0225, 0.02);
+  addBox(sb, 1.94, 0.045, 0.34, mats.darkOak, 0, 0.0225, 0.02);
 
   // Carcass (Y = 0.045..0.80): top, bottom, back, left/right ends, interior divider & shelf
-  addBox(sb, 1.72, 0.026, 0.40, mats.darkOak, 0, 0.787, 0);
-  addBox(sb, 1.72, 0.020, 0.40, mats.darkOak, 0, 0.055, 0);
-  addBox(sb, 1.70, 0.71, 0.02, mats.darkOak, 0, 0.42, 0.19);
-  addBox(sb, 0.024, 0.71, 0.40, mats.darkOak, -0.848, 0.42, 0);
-  addBox(sb, 0.024, 0.71, 0.40, mats.darkOak, 0.848, 0.42, 0);
+  addBox(sb, 2.00, 0.026, 0.40, mats.darkOak, 0, 0.787, 0);
+  addBox(sb, 2.00, 0.020, 0.40, mats.darkOak, 0, 0.055, 0);
+  addBox(sb, 1.98, 0.71, 0.02, mats.darkOak, 0, 0.42, 0.19);
+  addBox(sb, 0.024, 0.71, 0.40, mats.darkOak, -0.988, 0.42, 0);
+  addBox(sb, 0.024, 0.71, 0.40, mats.darkOak, 0.988, 0.42, 0);
   addBox(sb, 0.020, 0.70, 0.36, mats.darkOak, 0, 0.42, 0.01);
-  addBox(sb, 1.66, 0.020, 0.34, mats.darkOak, 0, 0.42, 0.02); // interior shelf
+  addBox(sb, 1.94, 0.020, 0.34, mats.darkOak, 0, 0.42, 0.02); // interior shelf
 
   // Shared carved alternating interlocking UP-arch & DOWN-arch relief geometry (doors Y = 0.06..0.77 -> H = 0.71)
-  const sbDoorW = 0.412;
+  const sbDoorW = 0.484;
   const sbDoorH = 0.71;
   const reliefShape = new THREE.Shape();
   reliefShape.moveTo(-sbDoorW * 0.5 + 0.004, 0.004);
@@ -1163,10 +1175,10 @@ function buildHolAndCorridor(root, { mats, interactives }) {
 
   // 4 Handleless Carved Interlocking-Arch Doors facing -Z (Y = 0.06..0.77, interactive hingeY, zero nickel pulls)
   const sbSpecs = [
-    { id: 'hol_sideboard_door_1', label: 'Komoda w holu — drzwiczki 1', x0: -0.832, hinge: 'L' },
-    { id: 'hol_sideboard_door_2', label: 'Komoda w holu — drzwiczki 2', x0: -0.416, hinge: 'R' },
+    { id: 'hol_sideboard_door_1', label: 'Komoda w holu — drzwiczki 1', x0: -0.972, hinge: 'L' },
+    { id: 'hol_sideboard_door_2', label: 'Komoda w holu — drzwiczki 2', x0: -0.486, hinge: 'R' },
     { id: 'hol_sideboard_door_3', label: 'Komoda w holu — drzwiczki 3', x0: 0.004, hinge: 'L' },
-    { id: 'hol_sideboard_door_4', label: 'Komoda w holu — drzwiczki 4', x0: 0.420, hinge: 'R' },
+    { id: 'hol_sideboard_door_4', label: 'Komoda w holu — drzwiczki 4', x0: 0.490, hinge: 'R' },
   ];
   for (const s of sbSpecs) {
     const piv = new THREE.Group();
@@ -1215,7 +1227,7 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   }
 
   // Sideboard top decor: White-veined marble cylinder lamp + linen drum shade (left) & tall flared brushed-silver goblet vase (right)
-  addMarbleCylinderLamp(sb, -0.56, 0.80, 0.0, 1.0, mats, marbleMat);
+  addMarbleCylinderLamp(sb, -0.66, 0.80, 0.0, 1.0, mats, marbleMat);
 
   // Tall flared brushed-silver goblet vase (right, H = 0.34 m)
   const gobletPts = [
@@ -1234,7 +1246,7 @@ function buildHolAndCorridor(root, { mats, interactives }) {
     new THREE.Vector2(0.0, 0.155),
   ];
   const goblet = new THREE.Mesh(new THREE.LatheGeometry(gobletPts, 28), mats.brushedNickel);
-  goblet.position.set(0.54, 0.80, -0.01);
+  goblet.position.set(0.64, 0.80, -0.01);
   goblet.castShadow = true;
   goblet.receiveShadow = true;
   sb.add(goblet);
@@ -1246,10 +1258,10 @@ function buildHolAndCorridor(root, { mats, interactives }) {
   // 2x2 Grid of Four 60x60 cm Dark-Framed Gallery Frames above Hol Sideboard (Y = 1.15..2.45, Z = 5.325)
   // Genuine Marta Konieczny paintings are mounted flush inside these 4 passe-partout frames by martaKoniecznyArt.js!
   const printCoords = [
-    [8.28, 2.13],
-    [8.96, 2.13],
-    [8.28, 1.45],
-    [8.96, 1.45],
+    [8.44, 2.13],
+    [9.12, 2.13],
+    [8.44, 1.45],
+    [9.12, 1.45],
   ];
   printCoords.forEach(([px, py]) => {
     const fr = new THREE.Group();
@@ -1580,12 +1592,12 @@ function buildSalonAndJadalnia(root, { mats, interactives }) {
   g.name = 'SalonAndJadalnia';
   root.add(g);
 
-  // 8 cm Matte White Baseboards along Salon & Jadalnia solid perimeter wall segments
+  // 10 cm Matte White Baseboards along Salon & Jadalnia solid perimeter wall segments
   const addSalonBaseboardX = (x0, x1, zFace, signZ) => {
-    addBox(g, x1 - x0, 0.08, 0.014, mats.whiteMdf, (x0 + x1) * 0.5, 0.04, zFace + signZ * 0.007, { cast: false });
+    addBox(g, x1 - x0, 0.10, 0.014, mats.whiteMdf, (x0 + x1) * 0.5, 0.05, zFace + signZ * 0.007, { cast: false });
   };
   const addSalonBaseboardZ = (z0, z1, xFace, signX) => {
-    addBox(g, 0.014, 0.08, z1 - z0, mats.whiteMdf, xFace + signX * 0.007, 0.04, (z0 + z1) * 0.5, { cast: false });
+    addBox(g, 0.014, 0.10, z1 - z0, mats.whiteMdf, xFace + signX * 0.007, 0.05, (z0 + z1) * 0.5, { cast: false });
   };
   addSalonBaseboardX(7.75, 8.55, 0.0, 1);   // North wall West of dining window
   addSalonBaseboardX(10.95, 11.15, 0.0, 1); // North wall between dining window & RTV

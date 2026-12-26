@@ -270,31 +270,31 @@ function buildWallHungWC(parent, x, yFloor, z, facingDir, mats) {
   const rimGeo = new THREE.CylinderGeometry(0.18, 0.176, 0.07, 24);
   rimGeo.scale(1.0, 1.0, 1.44);
   const rim = new THREE.Mesh(rimGeo, mats.ceramicWhite);
-  rim.position.set(0, 0.39, 0.285);
+  rim.position.set(0, 0.365, 0.285); // rim top = 40 cm
   setShadows(rim, true, true);
   wc.add(rim);
 
   // Rear AquaClean smooth rectangular neck connecting rim to wall
-  addBox(wc, 0.355, 0.08, 0.22, 0, 0.39, 0.11, mats.ceramicWhite);
+  addBox(wc, 0.355, 0.08, 0.22, 0, 0.365, 0.11, mats.ceramicWhite);
 
   // Subtle dark shadow groove between bowl and lid
   const grooveGeo = new THREE.CylinderGeometry(0.172, 0.172, 0.012, 24);
   grooveGeo.scale(1.0, 1.0, 1.40);
   const groove = new THREE.Mesh(grooveGeo, mats.matteBlack);
-  groove.position.set(0, 0.428, 0.285);
+  groove.position.set(0, 0.406, 0.285);
   wc.add(groove);
 
   // Slim closed AquaClean soft-close lid
   const lidGeo = new THREE.CylinderGeometry(0.176, 0.179, 0.028, 24);
   lidGeo.scale(1.0, 1.0, 1.42);
   const lid = new THREE.Mesh(lidGeo, mats.ceramicWhite);
-  lid.position.set(0, 0.444, 0.285);
+  lid.position.set(0, 0.416, 0.285); // lid top = 43 cm
   setShadows(lid, true, true);
   wc.add(lid);
-  addBox(wc, 0.352, 0.028, 0.19, 0, 0.444, 0.095, mats.ceramicWhite);
+  addBox(wc, 0.352, 0.028, 0.19, 0, 0.416, 0.095, mats.ceramicWhite);
 
   // Chrome AquaClean rear accent bar
-  addBox(wc, 0.24, 0.014, 0.012, 0, 0.448, 0.02, mats.brushedNickel, false, true);
+  addBox(wc, 0.24, 0.014, 0.012, 0, 0.423, 0.02, mats.brushedNickel, false, true);
 
   parent.add(wc);
   return wc;
@@ -475,7 +475,7 @@ function buildParterBathroom(mats, interactives, extraMats) {
   const Y0 = LEVELS.PARTER_FFL;   // 0.00
   const Y1 = LEVELS.PARTER_CEIL;  // 2.80
   const WAIN_H = 1.20;
-  const TRIM_TOP = 1.225;
+  const TRIM_TOP = WAIN_H + 0.02; // Torello profile 2.0 cm
   const T = 0.012; // tile cladding thickness
   const B = 0.020; // bullnose trim thickness
 
@@ -766,7 +766,7 @@ function buildParterBathroom(mats, interactives, extraMats) {
   // G-K cistern box clad in terrazzo (Y = 0..1.20, front face exact X = 3.740)
   addBoxBounds(group, wetX, X1, Y0, WAIN_H, 6.33, 7.25, mats.terrazzoGround);
   // DETAL 6: ONLY the 2 cm half-round Equipe Masia Olive Torello bullnose protrudes past X = 3.740 (to X = 3.720, Y = 1.20..1.22)!
-  addBoxBounds(group, wetX, X1, WAIN_H, 1.22, 6.33, 7.25, extraMats.glossyOliveBullnose, false, true);
+  addBoxBounds(group, wetX, X1, WAIN_H, TRIM_TOP, 6.33, 7.25, extraMats.glossyOliveBullnose, false, true);
   {
     const torello = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.92, 16, 1, false, 0, Math.PI), extraMats.glossyOliveBullnose);
     torello.rotation.x = Math.PI * 0.5;
@@ -777,33 +777,33 @@ function buildParterBathroom(mats, interactives, extraMats) {
     group.add(torello);
   }
 
-  // Ultra-flush hairline terrazzo-inlaid dual-circle flush plate at Z = 6.79, Y = 1.04 (lazienkaparter1/2)
-  addBoxBounds(group, wetX - 0.0025, wetX, 0.968, 1.112, 6.674, 6.906, mats.brushedNickel, false, true);
-  addBoxBounds(group, wetX - 0.0035, wetX - 0.001, 0.971, 1.109, 6.677, 6.903, mats.terrazzoGround, false, true);
+  // Ultra-flush hairline terrazzo-inlaid dual-circle flush plate at Z = 6.79, Y = 1.00 (lazienkaparter1/2)
+  addBoxBounds(group, wetX - 0.0025, wetX, 0.928, 1.072, 6.674, 6.906, mats.brushedNickel, false, true);
+  addBoxBounds(group, wetX - 0.0035, wetX - 0.001, 0.931, 1.069, 6.677, 6.903, mats.terrazzoGround, false, true);
   // Hairline flush dual circular flush rings (large + small) with terrazzo centers
   const btnL = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.002, 24), mats.brushedNickel);
   btnL.rotation.z = Math.PI * 0.5;
-  btnL.position.set(wetX - 0.0042, 1.04, 6.75);
+  btnL.position.set(wetX - 0.0042, 1.00, 6.75);
   group.add(btnL);
   const btnLIn = new THREE.Mesh(new THREE.CylinderGeometry(0.0285, 0.0285, 0.0024, 24), mats.terrazzoGround);
   btnLIn.rotation.z = Math.PI * 0.5;
-  btnLIn.position.set(wetX - 0.0045, 1.04, 6.75);
+  btnLIn.position.set(wetX - 0.0045, 1.00, 6.75);
   group.add(btnLIn);
 
   const btnS = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.002, 24), mats.brushedNickel);
   btnS.rotation.z = Math.PI * 0.5;
-  btnS.position.set(wetX - 0.0042, 1.04, 6.84);
+  btnS.position.set(wetX - 0.0042, 1.00, 6.84);
   group.add(btnS);
   const btnSIn = new THREE.Mesh(new THREE.CylinderGeometry(0.0195, 0.0195, 0.0024, 24), mats.terrazzoGround);
   btnSIn.rotation.z = Math.PI * 0.5;
-  btnSIn.position.set(wetX - 0.0045, 1.04, 6.84);
+  btnSIn.position.set(wetX - 0.0045, 1.00, 6.84);
   group.add(btnSIn);
 
   // Wall-hung white Geberit AquaClean WC
   buildWallHungWC(group, wetX, Y0, 6.79, '-x', mats);
 
   // White wall-mounted Geberit AquaClean remote control left of WC (lazienkaparter1.jpg) with subtle grey dot buttons
-  buildGeberitRemote(group, wetX, 0.93, 6.47, '-x', mats, extraMats.remoteDotGrey);
+  buildGeberitRemote(group, wetX, 1.00, 6.47, '-x', mats, extraMats.remoteDotGrey);
 
   // Above WC (Y = 1.22..2.80, Z = 6.33..7.25): DETAL 5 & red DETAL 6
   // Front face 100% FLUSH with terrazzo tiles at X = 3.740 (doors X = 3.740..3.760, carcass recessed at X = 3.760..3.960!)
@@ -1026,8 +1026,9 @@ function buildKidsBathroom(mats, interactives, extraMats) {
   addBoxBounds(group, X0, 3.65, WIN_SILL, WIN_HEAD, Z1 - T, Z1, mats.tilePillWhite, false, true);
   addBoxBounds(group, 4.25, 4.60, WIN_SILL, WIN_HEAD, Z1 - T, Z1, mats.tilePillWhite, false, true);
   addBoxBounds(group, 5.20, X1, WIN_SILL, WIN_HEAD, Z1 - T, Z1, mats.tilePillWhite, false, true);
-  // West wall south end (tub foot + splash zone Z = 7.29..8.15)
-  addBoxBounds(group, X0, X0 + T, Y0, Y1, 7.29, Z1, mats.tilePillWhite, false, true);
+  // West wall: painted strip Z = 7.29..7.45, tiles only Z = 7.45..8.15 (tub zone)
+  addBoxBounds(group, X0, X0 + T, Y0, Y1, 7.29, 7.45, mats.wallGreyBeigeBath, false, true);
+  addBoxBounds(group, X0, X0 + T, Y0, Y1, 7.45, Z1, mats.tilePillWhite, false, true);
   // East wall south end (tub head + filler splash zone Z = 7.45..8.15, continuous solid pill tiles — zero masonry cutout!)
   addBoxBounds(group, X1 - T, X1, Y0, Y1, 7.45, Z1, mats.tilePillWhite, false, true);
 
@@ -1380,11 +1381,12 @@ function buildKidsBathroom(mats, interactives, extraMats) {
   // SINGLE continuous frameless silver mirror (92 × 152 cm, Y = 4.23..5.75 all the way to ceiling, FLUSH with terrazzo tile at X = 3.512!)
   addBoxBounds(group, X0 + 0.004, X0 + T, 4.23, Y1, 5.92, 6.84, mats.mirror, false, false);
 
-  // --- North-East Plumbing/Ventilation Shaft ("pion" 17×17 cm, X = 5.13..5.30, Z = 5.47..5.64, Arkusz 04 & 49) ---
+  // --- North-East Plumbing/Ventilation Shaft ("pion" 19×17 cm, X = 5.11..5.30, Z = 5.47..5.64) ---
   const shaftZ1 = Z0 + 0.17; // 5.64
-  addBoxBounds(group, X1 - 0.17, X1, Y0, Y1, Z0, shaftZ1, mats.wallWhite);
-  addBoxBounds(group, X1 - 0.17 - T, X1 - 0.17, Y0, Y0 + 0.08, Z0, shaftZ1, mats.terrazzoKids, false, true);
-  addBoxBounds(group, X1 - 0.17, X1, Y0, Y0 + 0.08, shaftZ1, shaftZ1 + T, mats.terrazzoKids, false, true);
+  const shaftX0 = X1 - 0.19; // 5.11
+  addBoxBounds(group, shaftX0, X1, Y0, Y1, Z0, shaftZ1, mats.wallGreyBeigeBath);
+  addBoxBounds(group, shaftX0 - T, shaftX0, Y0, Y0 + 0.08, Z0, shaftZ1, mats.terrazzoKids, false, true);
+  addBoxBounds(group, shaftX0, X1, Y0, Y0 + 0.08, shaftZ1, shaftZ1 + T, mats.terrazzoKids, false, true);
 
   // --- East WC & Urinal Wall (181 × 260 × 15 cm, X = 5.15..5.30, Z = 5.64..7.45 — FLUSH with bathtub at Z = 7.45! Arkusz 04 & 49) ---
   const eastBoxX = 5.15;
@@ -1480,9 +1482,8 @@ function buildKidsBathroom(mats, interactives, extraMats) {
   // --- South Built-in Bathtub (X = 3.50..5.20, Z = 7.45..8.15, 170×70 cm) ---
   const tubZ0 = 7.45;
   const tubYTop = 3.72;
-  // Multicolor terrazzo front apron (with recessed shadow plinth at floor)
-  addBoxBounds(group, X0, X1, Y0, Y0 + 0.05, tubZ0 + 0.04, tubZ0 + 0.07, mats.matteBlack, false, true);
-  addBoxBounds(group, X0, X1, Y0 + 0.05, tubYTop, tubZ0, tubZ0 + 0.045, mats.terrazzoKids);
+  // Multicolor terrazzo front apron, tiled from the floor (no recessed plinth)
+  addBoxBounds(group, X0, X1, Y0, tubYTop, tubZ0, tubZ0 + 0.045, mats.terrazzoKids);
   // Terrazzo East end ledge (X = 5.20..5.30)
   addBoxBounds(group, 5.20, X1, Y0, tubYTop + 0.01, tubZ0, Z1, mats.terrazzoKids);
 
@@ -1635,10 +1636,10 @@ function buildKidsBathroom(mats, interactives, extraMats) {
   // Slim 1.2 cm brushed-nickel OUTER perimeter arched frame (top, bottom, West vertical + West top quarter-arch R = 0.36 m), keeping interior folding leaf seams frameless!
   const bsY0 = tubYTop + 0.01;
   const bsZ = tubZ0 + 0.025; // 7.475 (tub front rim)
-  const bsH = 1.45; // reaches Y = 5.18
-  const bsW1 = 0.22; // Fixed East wall leaf (X = 5.062..5.282)
-  const bsW2 = 0.23; // Middle hinged leaf
-  const bsW3 = 0.36; // Outer hinged leaf with West top quarter-arch R = 0.36 m
+  const bsH = 1.50; // reaches Y = 5.23
+  const bsW1 = 0.13; // Fixed East wall leaf
+  const bsW2 = 0.27; // Middle hinged leaf
+  const bsW3 = 0.40; // Outer hinged leaf with West top quarter-arch R = 0.36 m
   const bsRim = 0.012;
   const bsRimD = 0.014;
   const bsOpts = { frameless: true };
@@ -1718,28 +1719,30 @@ function buildKidsBathroom(mats, interactives, extraMats) {
 
   // Single-collector 5-loop asymmetric white C-bar electric towel warmer on West wall near tub foot
   const radG = new THREE.Group();
-  radG.position.set(X0 + T + 0.035, 4.30, 7.52); // Z = 7.30..7.70 (clear of South tower at 7.29), Y = 3.88..4.72
-  const colZ = 0.165; // single vertical collector on South side
-  addCylinder(radG, 0.017, 0.017, 0.82, 14, 0, 0, colZ, mats.ceramicWhite);
+  radG.position.set(X0 + T + 0.035, 3.15 + 0.80 + 0.70, 7.55); // 50 cm wide: Z = 7.55..8.05 (centre 7.80), Y = 3.95..5.35
+  const colZ = 0.485; // single vertical collector on South side
+  addCylinder(radG, 0.017, 0.017, 1.40, 14, 0, 0, colZ, mats.ceramicWhite);
+  // Electric power point on West wall at H = 118 cm
+  addBoxBounds(group, X0 + T, X0 + T + 0.012, Y0 + 1.18 - 0.04, Y0 + 1.18 + 0.04, 7.47, 7.55, mats.whiteMdf, false, true);
   // Two wall standoffs on single collector
-  for (const ry of [-0.32, 0.32]) {
+  for (const ry of [-0.55, 0.55]) {
     const st = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.04, 10), mats.ceramicWhite);
     st.rotation.z = Math.PI * 0.5;
     st.position.set(-0.02, ry, colZ);
     radG.add(st);
   }
   // 5 asymmetric cantilevered horizontal white C-bar loops extending North (-Z) from single collector
-  for (let i = 0; i < 5; i++) {
-    const yMid = -0.32 + i * 0.16;
+  for (let i = 0; i < 8; i++) {
+    const yMid = -0.56 + i * 0.16;
     const loopHalfH = 0.028;
-    const tipZ = -0.205;
+    const tipZ = 0.015;
     const cPts = [
       new THREE.Vector3(0, yMid + loopHalfH, colZ),
-      new THREE.Vector3(0.018, yMid + loopHalfH, colZ - 0.12),
+      new THREE.Vector3(0.018, yMid + loopHalfH, colZ - 0.30),
       new THREE.Vector3(0.022, yMid + loopHalfH, tipZ + 0.035),
       new THREE.Vector3(0.022, yMid, tipZ),
       new THREE.Vector3(0.022, yMid - loopHalfH, tipZ + 0.035),
-      new THREE.Vector3(0.018, yMid - loopHalfH, colZ - 0.12),
+      new THREE.Vector3(0.018, yMid - loopHalfH, colZ - 0.30),
       new THREE.Vector3(0, yMid - loopHalfH, colZ),
     ];
     const loopMesh = new THREE.Mesh(
@@ -1750,7 +1753,7 @@ function buildKidsBathroom(mats, interactives, extraMats) {
     radG.add(loopMesh);
   }
   // Electric thermostat head at bottom of single collector
-  addCylinder(radG, 0.016, 0.016, 0.075, 12, 0, -0.45, colZ, mats.whiteMdf);
+  addCylinder(radG, 0.016, 0.016, 0.075, 12, 0, -0.64, colZ, mats.whiteMdf);
   group.add(radG);
 
   return group;
@@ -1826,7 +1829,10 @@ function buildMasterBathroom(mats, interactives, extraMats) {
   addBoxBounds(group, 10.62, X1, 3.93, 4.05, Z0, Z0 + T, mats.wallWhite, false, true);
   addBoxBounds(group, 10.96, X1, 3.55, 3.93, Z0, Z0 + T, mats.wallWhite, false, true);
   // 10 cm sage-grey baseboard (#8b9485, Y = 3.15..3.25) along full North wall beneath floating tall cabinet & vanity
-  addBoxBounds(group, 9.08, X1, Y0, Y0 + 0.10, Z0 + T, Z0 + T + 0.010, extraMats.masterBaseboardSage, false, true);
+  // 10 cm sage-green baseboard North wall X = 9.38..10.98 (160 cm, not under the 30 cm tall cabinet)
+  addBoxBounds(group, 9.38, X1, Y0, Y0 + 0.10, Z0 + T, Z0 + T + 0.010, extraMats.masterBaseboardSage, false, true);
+  // 10 cm sage-green baseboard East wall X = 10.98, Z = 6.10..7.08
+  addBoxBounds(group, X1 - T - 0.010, X1 - T, Y0, Y0 + 0.10, Z0, 7.08, extraMats.masterBaseboardSage, false, true);
 
   // --- West Walk-in Shower (X = 8.12..9.08, Z = 6.32..8.15, 185×94 cm) ---
   // North tiled G-K hydro niche wall (Z = 6.10..6.32, X = 8.12..9.08, depth 22 cm)
@@ -1849,14 +1855,14 @@ function buildMasterBathroom(mats, interactives, extraMats) {
   addWaveScallopTop(bayX1 - bayX0, 0.012, bayX0, TILE_TOP, Z0 + 0.010, 0);
   // Warm recessed LED strip tucked at ceiling top of open full-height niche
   addBoxBounds(group, bayX0 + 0.02, bayX1 - 0.02, Y1 - 0.012, Y1 - 0.002, Z0 + 0.04, Z0 + 0.07, extraMats.warmLed, false, false);
-  // 3 clear glass shelves at Y = 3.98, 4.34, 4.70
-  for (const sy of [3.98, 4.34, 4.70]) {
+  // 3 clear glass shelves at Y = 3.15 + 0.98, +1.29, +1.61
+  for (const sy of [Y0 + 0.98, Y0 + 1.29, Y0 + 1.61]) {
     addBoxBounds(group, bayX0 + 0.004, bayX1 - 0.004, sy, sy + 0.010, Z0 + 0.024, nhZ1 - 0.015, mats.clearGlass, false, false);
     addBox(group, 0.010, 0.010, 0.022, bayX0 + 0.007, sy - 0.005, 6.21, mats.brushedNickel, false, false);
     addBox(group, 0.010, 0.010, 0.022, bayX1 - 0.007, sy - 0.005, 6.21, mats.brushedNickel, false, false);
   }
-  buildAmenityBottles(group, 8.85, 3.99, 6.21, mats, extraMats.amberGlass);
-  buildAmenityBottles(group, 8.87, 4.35, 6.21, mats, extraMats.amberGlass);
+  buildAmenityBottles(group, 8.85, Y0 + 0.99, 6.21, mats, extraMats.amberGlass);
+  buildAmenityBottles(group, 8.87, Y0 + 1.30, 6.21, mats, extraMats.amberGlass);
 
   // Full-height G-K return arm (X = 8.98..9.08, Z = 6.32..6.60) closing the shower from the 30 cm hanging cabinet (sheet 04/08)
   addBoxBounds(group, bayX1, 9.08, Y0, TILE_TOP, nhZ1, 6.60, mats.tileWaveMoodyBlue);
@@ -1864,19 +1870,19 @@ function buildMasterBathroom(mats, interactives, extraMats) {
   // Linear floor drain (100 cm, lifted +2 mm above floor_f_laz_master Y=3.152 to avoid z-shimmer)
   buildLinearDrain(group, 8.60, Y0 + 0.002, 7.22, 1.00, 'z', mats); // shower axis X = 8.60 (48 cm from West wall) per WOD-KAN sheet 16
 
-  // Exposed brushed-nickel thermostatic rain shower column on West wall (X = 8.14, Z = 7.20)
-  buildShowerColumn(group, X0 + T, Y0, 7.20, '+x', mats, 2.20);
+  // Exposed brushed-nickel thermostatic rain shower column on West wall (X = 8.14, Z = 7.23)
+  buildShowerColumn(group, X0 + T, Y0, 7.23, '+x', mats, 2.20);
 
-  // Clear opti-white 3-pane frameless glass enclosure along X = 9.08, H = 2.36 m (Y = 3.15..5.51, clears F1_15A at Y = 5.544!)
-  // Split into 3 frameless panes: narrow North fixed + center inward-swinging hinged door + narrow South fixed, slim top bar
+  // Clear opti-white 3-pane frameless glass enclosure along X = 9.08, H = 2.00 m (Y = 3.15..5.15)
+  // Split into 3 frameless panes along Z: North fixed 6.60..6.74 + hinged door 6.74..7.44 + South fixed 7.44..8.14, slim top bar
   const encX = 9.08;
-  const encH = 2.36; // reaches Y = 5.51 (< F1_15A 5.544)
-  const northPaneZ1 = 6.86;
-  const southPaneZ0 = 7.66;
-  // 1) Narrow North fixed frameless clear glass pane (Z = 6.60..6.86)
+  const encH = 2.00;
+  const northPaneZ1 = 6.74;
+  const southPaneZ0 = 7.44;
+  // 1) Narrow North fixed frameless clear glass pane (Z = 6.60..6.74)
   addBoxBounds(group, encX - 0.004, encX + 0.004, Y0 + 0.01, Y0 + encH - 0.01, 6.60, northPaneZ1, mats.clearGlass, false, false);
   addBoxBounds(group, encX - 0.008, encX + 0.008, Y0, Y0 + 0.012, 6.60, northPaneZ1, mats.brushedNickel);
-  // 2) Narrow South fixed frameless clear glass pane (Z = 7.66..8.14)
+  // 2) Narrow South fixed frameless clear glass pane (Z = 7.44..8.14)
   addBoxBounds(group, encX - 0.004, encX + 0.004, Y0 + 0.01, Y0 + encH - 0.01, southPaneZ0, Z1 - T, mats.clearGlass, false, false);
   addBoxBounds(group, encX - 0.008, encX + 0.008, Y0, Y0 + encH, Z1 - T - 0.012, Z1 - T, mats.brushedNickel);
   addBoxBounds(group, encX - 0.008, encX + 0.008, Y0, Y0 + 0.012, southPaneZ0, Z1 - T, mats.brushedNickel);
@@ -1884,19 +1890,19 @@ function buildMasterBathroom(mats, interactives, extraMats) {
   addBoxBounds(group, encX - 0.008, encX + 0.008, Y0 + encH - 0.012, Y0 + encH, 6.60, Z1 - T, mats.brushedNickel);
   addBoxBounds(group, X0 + T, encX, Y0 + encH - 0.012, Y0 + encH, southPaneZ0, southPaneZ0 + 0.014, mats.brushedNickel);
 
-  // 3) Center interactive hinged frameless clear glass shower door (Z = 6.86..7.66, width 0.80 m, hinged at Z = 6.86)
+  // 3) Center interactive hinged frameless clear glass shower door (Z = 6.74..7.44, width 0.70 m, hinged at Z = 6.74)
   const shDoorPivot = new THREE.Group();
   shDoorPivot.position.set(encX, Y0, northPaneZ1);
   group.add(shDoorPivot);
-  // Frameless glass leaf (local Z = 0.004..0.796)
-  addBoxBounds(shDoorPivot, -0.004, 0.004, 0.014, encH - 0.014, 0.004, 0.796, mats.clearGlass, false, false);
+  // Frameless glass leaf (local Z = 0.004..0.696)
+  addBoxBounds(shDoorPivot, -0.004, 0.004, 0.014, encH - 0.014, 0.004, 0.696, mats.clearGlass, false, false);
   // Two slim glass-to-glass brushed-nickel hinges
-  addBox(shDoorPivot, 0.018, 0.055, 0.042, 0, 0.36, 0.020, mats.brushedNickel);
-  addBox(shDoorPivot, 0.018, 0.055, 0.042, 0, 2.02, 0.020, mats.brushedNickel);
+  addBox(shDoorPivot, 0.018, 0.055, 0.042, 0, 0.30, 0.020, mats.brushedNickel);
+  addBox(shDoorPivot, 0.018, 0.055, 0.042, 0, 1.70, 0.020, mats.brushedNickel);
   // Minimal flush finger-pull knob only (bulky tubular pull handle removed!)
   const shKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.036, 14), mats.brushedNickel);
   shKnob.rotation.z = Math.PI * 0.5;
-  shKnob.position.set(0, 1.05, 0.74);
+  shKnob.position.set(0, 1.10, 0.64);
   shDoorPivot.add(shKnob);
 
   interactives.registerOpenable({
