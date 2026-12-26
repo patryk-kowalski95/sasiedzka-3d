@@ -667,11 +667,15 @@ function buildSypialniaMaster(root, { mats, interactives }) {
   addBox(g, 1.695, 0.10, 0.014, mats.whiteMdf, 13.2475, Y0 + 0.05, 4.602, { cast: false });
   addBox(g, 0.145, 0.10, 0.014, mats.whiteMdf, 15.0775, Y0 + 0.05, 4.602, { cast: false });
 
-  // Entry neck (X = 11.10..12.40): North wall Z = 4.17 + East wall X = 12.40 (Z = 4.17..4.59) — linen wallpaper + 10 cm white skirting
-  addWallpaperBox(g, 1.30, CLEAR_H, 0.008, mats.wallpaperLinen, 11.75, Y0 + CLEAR_H * 0.5, 4.174);
-  addWallpaperBox(g, 0.008, CLEAR_H, 0.42, mats.wallpaperLinen, 12.396, Y0 + CLEAR_H * 0.5, 4.38);
-  addBox(g, 1.286, 0.10, 0.014, mats.whiteMdf, 11.743, Y0 + 0.05, 4.184, { cast: false });
-  addBox(g, 0.014, 0.10, 0.399, mats.whiteMdf, 12.386, Y0 + 0.05, 4.3905, { cast: false });
+  // Entry neck (X = 11.10..12.40): North wall Z = 4.17 cut cleanly around door_syp_master (X = 11.30..12.20, Y = 3.15..5.25)
+  // + East wall X = 12.40 (Z = 4.17..4.59) — linen wallpaper + 10 cm white skirting on solid piers only!
+  addWallpaperBox(g, 0.20, CLEAR_H, 0.008, mats.wallpaperLinen, 11.20, Y0 + CLEAR_H * 0.5, 4.174);   // West pier X = 11.10..11.30
+  addWallpaperBox(g, 0.20, CLEAR_H, 0.008, mats.wallpaperLinen, 12.30, Y0 + CLEAR_H * 0.5, 4.174);   // East pier X = 12.20..12.40
+  addWallpaperBox(g, 0.90, 0.50, 0.008, mats.wallpaperLinen, 11.75, Y_CEIL - 0.25, 4.174);           // Header above door Y = 5.25..5.75
+  addWallpaperBox(g, 0.008, CLEAR_H, 0.42, mats.wallpaperLinen, 12.396, Y0 + CLEAR_H * 0.5, 4.38);   // East neck wall Z = 4.17..4.59
+  addBox(g, 0.19, 0.10, 0.014, mats.whiteMdf, 11.195, Y0 + 0.05, 4.184, { cast: false });            // Skirting West pier
+  addBox(g, 0.19, 0.10, 0.014, mats.whiteMdf, 12.305, Y0 + 0.05, 4.184, { cast: false });            // Skirting East pier
+  addBox(g, 0.014, 0.10, 0.399, mats.whiteMdf, 12.386, Y0 + 0.05, 4.3905, { cast: false });          // Skirting East neck wall
 
   // === B. South Headboard Feature Wall (STOLARKA Arkusz 52: X = 12.00..15.15, Z = 8.132..8.150, 18 mm thick, full 260 cm height!) ===
   // Exact 5-panel split: 68 | 60 | 60 | 60 | 68 cm (seams at X = 12.68, 13.28, 13.88, 14.48)
@@ -1465,15 +1469,30 @@ function buildGarderobaMaster(root, { mats, interactives }) {
     });
   }
 
-  // === D. Full-Height Glued Wall Mirror on South Wall beside arch (X = 13.12..13.86, Z = 4.46, Y = 3.15..5.75) ===
-  // Narrowed to X <= 13.86 so F_SKT_16 (13.92) & sw_F14A (14.01) sit cleanly on solid wall clear of mirror glass
-  addBox(g, 0.98, CLEAR_H, 0.010, mats.mirror, 13.61, Y0 + CLEAR_H * 0.5, 4.458, { cast: false }); // X = 13.12..14.10
-  addBox(g, 0.90, 0.50, 0.010, mats.mirror, 14.55, Y0 + 2.35, 4.458, { cast: false }); // above arch X = 14.10..15.00, Y0+2.10..Y0+2.60
-  addBox(g, 0.15, CLEAR_H, 0.010, mats.mirror, 15.075, Y0 + CLEAR_H * 0.5, 4.458, { cast: false }); // pillar X = 15.00..15.15
-  // 10 cm white skirting in front of mirror (flush) + East window reveal return
-  addBox(g, 0.98, 0.10, 0.012, mats.whiteMdf, 13.61, Y0 + 0.05, 4.447, { cast: false });
-  addBox(g, 0.15, 0.10, 0.012, mats.whiteMdf, 15.075, Y0 + 0.05, 4.447, { cast: false });
-  addBox(g, 0.15, 0.10, 0.012, mats.whiteMdf, 15.075, Y0 + 0.05, 3.876, { cast: false }); // reveal return at ext_f_e2 North jamb (Z = 3.87)
+  // === D. Full-Height Glued Wall Mirror on South Wall of Garderoba Master (X = 13.12..15.15, Z = 4.46, Y = 3.15..5.75) ===
+  // Single continuous ExtrudeGeometry mirror panel with exact R45 semicircular cutout around the arched doorway (X = 14.10..15.00)!
+  const gardMirrorShape = new THREE.Shape();
+  gardMirrorShape.moveTo(13.12, 0);
+  gardMirrorShape.lineTo(14.095, 0);
+  gardMirrorShape.lineTo(14.095, 1.65);
+  gardMirrorShape.absarc(14.55, 1.65, 0.455, Math.PI, 0, true);
+  gardMirrorShape.lineTo(15.005, 0);
+  gardMirrorShape.lineTo(15.15, 0);
+  gardMirrorShape.lineTo(15.15, CLEAR_H);
+  gardMirrorShape.lineTo(13.12, CLEAR_H);
+  gardMirrorShape.closePath();
+
+  const gardMirrorGeo = new THREE.ExtrudeGeometry(gardMirrorShape, { depth: 0.008, bevelEnabled: false, curveSegments: 28 });
+  const gardMirrorMesh = new THREE.Mesh(gardMirrorGeo, mats.mirror);
+  gardMirrorMesh.position.set(0, Y0, 4.456);
+  gardMirrorMesh.castShadow = false;
+  gardMirrorMesh.receiveShadow = true;
+  gardMirrorMesh.name = 'GarderobaMaster_SouthMirror';
+  g.add(gardMirrorMesh);
+
+  // 10 cm white skirting flush in front of South mirror piers (clear of arched doorway X = 14.10..15.00!)
+  addBox(g, 0.975, 0.10, 0.012, mats.whiteMdf, 13.6075, Y0 + 0.05, 4.448, { cast: false });
+  addBox(g, 0.145, 0.10, 0.012, mats.whiteMdf, 15.0775, Y0 + 0.05, 4.448, { cast: false });
 
   // === E. Olive Velvet Waterfall Bench (62x34x46 cm at X = 13.55, Z = 4.16, mats.oliveFabric) ===
   // Footprint including 1.5 cm bevel: X = 13.24..13.86 (exposes F_SKT_16 at 13.92!), Z = 3.99..4.33, lifted +0.017 so 15 mm bevel sits cleanly on floor_f_gard!
